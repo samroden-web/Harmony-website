@@ -9,7 +9,7 @@ export default function HomeCard({ home, headingLevel = 3 }) {
   return (
     <article className="home-card">
       <div className="home-card-media">
-        <Photo src={home.hero.src} alt="" sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+        <Photo src={(home.card || home.hero).src} alt="" sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 25vw" />
         {home.opening && <span className="home-card-flag">Opening soon</span>}
         {home.solo && !home.opening && <span className="home-card-flag">Solo home</span>}
       </div>

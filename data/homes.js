@@ -36,6 +36,8 @@ export const HOMES = [
     placesLabel: 'Up to 3 children',
     manager: { name: 'Lyndsey Page', role: 'Registered Manager' },
     hero: { src: '/images/homes/the-hollies/photo-8534.webp', alt: 'The front of The Hollies, a large detached red-brick house' },
+    // Homepage card photo (Sam, 5 Dec 2026): the garden view reads better than the front.
+    card: { src: '/images/homes/the-hollies/photo-8569.webp', alt: 'The Hollies seen from its large back garden' },
     summary:
       'A large detached family house with a big garden, for up to three children aged 8 to 18 who need a settled, medium to long-term home.',
     glance: [
@@ -182,6 +184,8 @@ export const HOMES = [
     placesLabel: 'Up to 3 children',
     manager: { name: 'Steph Page', role: 'Registered Manager' },
     hero: { src: '/images/homes/the-willows/photo-8895.webp', alt: 'The front of The Willows, a red-brick end-terrace house' },
+    // Homepage card photo (Sam, 5 Dec 2026): the garden view reads better than the front.
+    card: { src: '/images/homes/the-willows/photo-8795.webp', alt: 'The back of The Willows and its lawned garden' },
     summary:
       'A homely house in Stafford with a bright kitchen and dining area and a lawned garden, for up to three children aged 8 to 18.',
     glance: [
@@ -336,6 +340,8 @@ export const HOMES = [
     opening: true,
     solo: true,
     hero: { src: '/images/homes/oak-house/front.webp', alt: 'The front of Oak House, a detached two-storey home' },
+    // Homepage card photo (Sam, 5 Dec 2026): the garden view reads better than the front.
+    card: { src: '/images/homes/oak-house/photo-8741.webp', alt: 'The back of Oak House and its large private garden' },
     summary:
       'A spacious, newly refurbished detached home for up to three young people aged 8 to 18, or one young person with complex needs as a solo home.',
     glance: [

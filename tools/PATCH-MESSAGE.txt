@@ -1,38 +1,33 @@
-Harmony website: five homes, rebuilt home pages (5 December 2026)
-
-Second build. Still not live: deploys to the Vercel project address with noindex
-until SITE_LIVE=true is set at the domain switch.
+Homepage: care pathway, therapeutic care, Ofsted Good for The Willows, new card photos (5 December 2026)
 
 What changed
-- Cherry Blossom House (Cannock) added as Harmony's solo home, opening soon,
-  with Ofsted registration in progress. Content from Alex's commissioner page as
-  edited with Sam: no staffing specifics, no named partners.
-- Every home page rebuilt in the format of Alex's commissioner pages: at a
-  glance, about and key features, a filterable photo gallery with a full-screen
-  viewer, floor plans, who the home is for, Ofsted, location, other homes.
-- Oak House and Cherry Blossom House keep tap-a-room floor plans; Oak House shows
-  Bedroom 4 as the staff room (approved C2 drawings) and offers solo placements
-  (wording from the priority registration form).
-- The Hollies, The Willows, Brook House and Oak House now use the Viewber photo
-  sets, floor plans and 360 tours. Fronts of houses and tours are shown (Sam).
-- Brook House no longer claims "six en-suite bedrooms": the Viewber plans do not
-  show that. It now says room for up to six young people.
+- New "One pathway" section after the hero: solo home, shared children's home,
+  16+ supported accommodation, independence, with the homes at each stage and
+  what it means for the child, families and local authorities. States that a
+  child moves on only when ready and the placing authority agrees.
+- Hero now says "therapeutic" and explains the pathway in the opening paragraph.
+- "How we care" on the homepage rewritten as "More than a place to live", with
+  what the clinical model actually involves (from data room 5.1): monthly
+  reflective practice, formulation and plan reviews, monthly progress review,
+  PEP and multi-agency input, incident debriefs, training, CAMHS referral.
+  How we care page updated to match, plus a pathway paragraph.
+- Ofsted: hero shows "The Willows is rated Good by Ofsted, July 2026" linked to
+  the report. The official Good logo shows automatically once saved as
+  public/images/ofsted/good-the-willows.png (downloaded from logos.ofsted.gov.uk
+  with URN 2799023).
+- Homepage Ofsted intro no longer says every home is registered (Oak House and
+  Cherry Blossom House are in registration).
+- Home cards use garden photos for The Hollies, The Willows and Oak House (new
+  optional "card" field; each home page hero is unchanged). check:data checks
+  the card photo exists.
 
-Deliberately left out
-- Viewber photos of occupied children's bedrooms with personal belongings,
-  offices with noticeboards, and The Willows hallway photo wall.
-- Cherry Blossom House's Registered Manager is not named until confirmed.
+Asked for and not done as asked
+- A group-wide "Ofsted Good provider" badge. Ofsted's logo guidance says a site
+  covering several settings must make clear which setting a logo relates to, and
+  must not show it site-wide where other settings lack that grade. Built per home
+  instead (The Willows). Recorded in components/OfstedAward.jsx.
 
-Checks
-- check:data now checks every home's hero, gallery, floor plans and room photo
-  links, and the tour link format. check:fit waits for page structure rather
-  than every image, so the 15-width run no longer times out.
-- Gallery tiles: one label per photo (axe flagged the caption repeating the alt).
-
-Still open (team tracker)
-- Floor plans use the survey's room names: The Willows shows five bedrooms and
-  The Hollies two offices. Confirm which rooms are staff rooms so they can be
-  relabelled, as Oak House was.
-- Brook House bedroom count and en-suites to confirm.
-- ICO register still shows the old Shrewsbury address (ZB552968, renews 31 May 2027).
-- Everything else on the tracker before go-live, plus a preview stage in deploy.sh.
+Open
+- Download the official Good logo for The Willows.
+- Confirm independence stage wording (what support Harmony gives after 18).
+- Whether the home page heroes should also switch to the garden photos.

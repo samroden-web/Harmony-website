@@ -49,6 +49,7 @@ for (const h of HOMES) {
   for (const f of ['about', 'features', 'glance', 'whoFor', 'photos', 'floors']) if (!h[f]?.length) fail(`${h.slug}: empty ${f}`);
   if (!h.hero?.src || !h.hero?.alt) fail(`${h.slug}: hero photo or alt missing`);
   if (h.hero?.src && !fs.existsSync(path.join('public', h.hero.src))) fail(`${h.slug}: hero ${h.hero.src} not in /public`);
+  if (h.card && !fs.existsSync(path.join('public', h.card.src))) fail(`${h.slug}: card photo ${h.card.src} not in /public`);
   if (h.tour && !/^https:\/\/app\.immoviewer\.com\/portal\/tour\//.test(h.tour)) fail(`${h.slug}: unexpected tour link ${h.tour}`);
   const ids = new Set(h.photos.map((p) => p.id));
   if (ids.size !== h.photos.length) fail(`${h.slug}: duplicate photo ids`);

@@ -24,10 +24,11 @@ const SECTIONS = [
   },
   {
     id: 'therapeutic',
-    title: 'A trauma-informed approach',
+    title: 'Therapeutic, trauma-informed care',
     body: [
       'We understand behaviour as communication. Our approach is trauma-informed and attachment-based: we focus on safety, routine and relationships, and help children make sense of their feelings rather than simply managing their behaviour.',
-      'Our children’s homes have regular input from a qualified clinical psychologist, who runs reflective practice sessions with each team and helps us review each child’s plans. Where a child needs more specialist help, we work with CAMHS and other services.',
+      'A qualified clinical psychologist works alongside each of our children’s home teams every month. They lead reflective practice for the team, write a psychological formulation for each child, review each child’s placement and behaviour support plans, and help us review every child’s progress each month.',
+      'They also give clinical input to education (PEP) meetings, placement planning and multi-agency reviews, lead reflective debriefs after incidents, and train our staff in trauma and attachment, self-harm and emotional regulation, and neurodiversity. Where a child needs direct therapy, we refer to CAMHS and specialist services.',
     ],
   },
   {
@@ -62,8 +63,9 @@ const SECTIONS = [
   },
   {
     id: 'independence',
-    title: 'Getting ready for adult life',
+    title: 'One pathway, through to adult life',
     body: [
+      'Because we run solo homes, shared children’s homes and 16+ supported accommodation, a child can move on with us as their needs change, with a planned move to a team who already know them, when they are ready and their placing authority agrees.',
       'As young people get older, we help them build the practical skills they will need: cooking, budgeting, travelling on their own and looking after a home. At Brook House, our 16+ supported accommodation, this becomes the main focus, with support built around each young person’s pathway plan.',
     ],
   },
