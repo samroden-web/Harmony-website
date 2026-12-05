@@ -9,7 +9,7 @@ export const ROLES = [
   {
     id: 'residential-care-worker',
     title: 'Residential Care Worker',
-    where: 'Rugeley or Stafford',
+    where: 'Rugeley, Stafford or Cannock',
     pattern: 'Shift work, two days on and three days off',
     about:
       'Look after children day to day: helping them settle, get to school, enjoy activities and feel safe at home.',
@@ -21,7 +21,7 @@ export const ROLES = [
   {
     id: 'senior-residential-care-worker',
     title: 'Senior Residential Care Worker',
-    where: 'Rugeley or Stafford',
+    where: 'Rugeley, Stafford or Cannock',
     pattern: 'Shift work, two days on and three days off',
     about: 'Lead shifts, guide the team on shift and support the managers with planning and records.',
     needs: ['Experience in residential childcare', 'A Level 3 qualification in residential childcare, or equivalent'],
@@ -29,7 +29,7 @@ export const ROLES = [
   {
     id: 'deputy-manager',
     title: 'Deputy Manager',
-    where: 'Rugeley or Stafford',
+    where: 'Rugeley, Stafford or Cannock',
     pattern: 'Weekdays, with some shifts and on-call',
     about: 'Work alongside the Registered Manager to run the home, lead the team and keep standards high.',
     needs: [

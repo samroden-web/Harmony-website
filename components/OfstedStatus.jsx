@@ -13,7 +13,7 @@ export default function OfstedStatus({ home, compact = false }) {
       {!compact && o.url && (
         <p className="ofsted-link">
           <a href={o.url} rel="noopener" target="_blank">
-            Read the full reports for {home.name} on the Ofsted website<span className="visually-hidden"> (opens in a new tab)</span>
+            {o.linkLabel || `Read the full reports for ${home.name} on the Ofsted website`}<span className="visually-hidden"> (opens in a new tab)</span>
           </a>
         </p>
       )}

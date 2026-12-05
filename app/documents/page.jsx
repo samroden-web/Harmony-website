@@ -14,9 +14,9 @@ export const metadata = {
 export default function DocumentsPage() {
   return (
     <>
-      <PageHero kicker="Ofsted reports and documents" title="Inspection reports for every home">
+      <PageHero kicker="Ofsted reports and documents" title="Where each home stands with Ofsted">
         <p>
-          Each of our homes is registered with Ofsted. Here is where each one stands today. The links go to Ofsted’s own
+          Here is where each of our homes stands with Ofsted today, including the two going through registration. The links go to Ofsted’s own
           website, which always shows the latest full report.
         </p>
       </PageHero>

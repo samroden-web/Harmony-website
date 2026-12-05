@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Photo from '@/components/Photo';
 import Pathway from '@/components/Pathway';
 import CtaBand from '@/components/CtaBand';
+import Icon from '@/components/Icon';
 import { SITE } from '@/data/site';
 
 export const metadata = {
@@ -31,22 +32,29 @@ const NEEDS = [
   'Young people aged 16 to 18 getting ready to live independently',
 ];
 
+const STRIP = [
+  { src: '/images/homes/the-hollies/photo-8569.webp', alt: 'The Hollies and its large back garden', cap: 'The Hollies, Rugeley' },
+  { src: '/images/homes/cherry-blossom-house/photo-a56c73.webp', alt: 'Open-plan living and dining room at Cherry Blossom House', cap: 'Cherry Blossom House, Cannock' },
+  { src: '/images/homes/the-willows/photo-8848.webp', alt: 'Lounge at The Willows with doors to the garden', cap: 'The Willows, Stafford' },
+  { src: '/images/homes/poppy-house/dressed-family-room.webp', alt: 'Family room at Poppy House, shown furnished', cap: 'Poppy House, Stafford (shown furnished)' },
+];
+
 const VALUES = [
-  { title: 'More than their difficulties', text: 'We see the whole child: their interests, strengths and hopes, not only the reasons they came into care.' },
-  { title: 'Education matters', text: 'Every child has the right to an education, and we help each one attend, settle and make progress.' },
-  { title: 'Good role models', text: 'Our staff show children what healthy routines, respect and kindness look like, every day.' },
-  { title: 'Skills for life', text: 'From cooking a meal to managing money, we help young people build the skills they will need as adults.' },
-  { title: 'A voice that counts', text: 'Children help shape how their home is run, know their rights and know how to raise a concern.' },
-  { title: 'Family and belonging', text: 'We help children stay in touch with the people who matter to them, in line with their care plan.' },
+  { icon: 'child', title: 'More than their difficulties', text: 'We see the whole child: their interests, strengths and hopes, not only the reasons they came into care.' },
+  { icon: 'book', title: 'Education matters', text: 'Every child has the right to an education, and we help each one attend, settle and make progress.' },
+  { icon: 'star', title: 'Good role models', text: 'Our staff show children what healthy routines, respect and kindness look like, every day.' },
+  { icon: 'key', title: 'Skills for life', text: 'From cooking a meal to managing money, we help young people build the skills they will need as adults.' },
+  { icon: 'speech', title: 'A voice that counts', text: 'Children help shape how their home is run, know their rights and know how to raise a concern.' },
+  { icon: 'heart', title: 'Family and belonging', text: 'We help children stay in touch with the people who matter to them, in line with their care plan.' },
 ];
 
 // Roles only (no names). From data room 5.2 Service Models and 5.1 Clinical
 // Model. Hours, costs and the clinical provider's name are not shown.
 const ROLES = [
-  { title: 'A team for every home', text: 'Each children’s home is led by its own Registered Manager and Deputy Manager, with a permanent care team who get to know every child.' },
-  { title: 'Clinical psychology', text: 'A qualified clinical psychologist works with each children’s home team every month, on reflective practice and every child’s plans.' },
-  { title: '16+ service managers', text: 'Our supported accommodation has its own service managers, so young people aged 16 to 18 get support built for their stage.' },
-  { title: 'Senior oversight', text: 'Our Responsible Individual and operations team oversee care quality, safeguarding and placements across every home, and our link with Ofsted.' },
+  { icon: 'home', title: 'A team for every home', text: 'Each children’s home is led by its own Registered Manager and Deputy Manager, with a permanent care team who get to know every child.' },
+  { icon: 'mind', title: 'Clinical psychology', text: 'A qualified clinical psychologist works with each children’s home team every month, on reflective practice and every child’s plans.' },
+  { icon: 'steps', title: '16+ service managers', text: 'Our supported accommodation has its own service managers, so young people aged 16 to 18 get support built for their stage.' },
+  { icon: 'shield', title: 'Senior oversight', text: 'Our Responsible Individual and operations team oversee care quality, safeguarding and placements across every home, and our link with Ofsted.' },
 ];
 
 export default function AboutPage() {
@@ -79,8 +87,8 @@ export default function AboutPage() {
         <div className="wrap">
           <ul className="ab-facts" aria-label="Harmony at a glance">
             <li>
-              <span className="ab-fact-big">3</span>
-              <span>children at most in each shared home</span>
+              <span className="ab-fact-big">1 to 3</span>
+              <span>children in each children’s home, from solo homes to shared homes of three</span>
             </li>
             <li>
               <span className="ab-fact-big">8 to 18</span>
@@ -122,6 +130,20 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Sam, 5 Dec 2026: break up the text with real homes. */}
+      <section className="ab-strip" aria-label="Inside our homes">
+        <div className="wrap">
+          <ul className="ab-photos">
+            {STRIP.map((p) => (
+              <li key={p.src}>
+                <Photo src={p.src} alt={p.alt} sizes="(max-width: 600px) 50vw, 25vw" />
+                <span>{p.cap}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className="section" aria-labelledby="ab-pathway-title">
         <div className="wrap">
           <div className="section-head">
@@ -142,10 +164,10 @@ export default function AboutPage() {
             <h2 id="values-title">What we believe</h2>
           </div>
           <ol className="ab-values">
-            {VALUES.map((v, i) => (
+            {VALUES.map((v) => (
               <li key={v.title}>
-                <span className="ab-value-num" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
+                <span className="ab-icon">
+                  <Icon name={v.icon} />
                 </span>
                 <h3>{v.title}</h3>
                 <p>{v.text}</p>
@@ -167,6 +189,9 @@ export default function AboutPage() {
           <ul className="ab-roles">
             {ROLES.map((r) => (
               <li key={r.title}>
+                <span className="ab-icon">
+                  <Icon name={r.icon} />
+                </span>
                 <h3>{r.title}</h3>
                 <p>{r.text}</p>
               </li>

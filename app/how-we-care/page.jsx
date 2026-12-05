@@ -1,112 +1,212 @@
 import Link from 'next/link';
-import PageHero from '@/components/PageHero';
+import PhotoHero from '@/components/PhotoHero';
 import Quote from '@/components/Quote';
+import Icon from '@/components/Icon';
+import Pathway from '@/components/Pathway';
 import CtaBand from '@/components/CtaBand';
 
 export const metadata = {
   title: 'How we care',
   description:
-    'Our trauma-informed, relationship-based approach: key workers, clinical psychology input, careful matching, education, and keeping social workers involved.',
+    'Our therapeutic, trauma-informed approach: consistent adults, monthly clinical psychology input, careful matching, education and a planned pathway to independence.',
 };
 
-// Substance from the old "Our Practice" page and the data room Clinical &
-// Therapeutic Model note. The clinical psychology provider is not named
-// (Sam, 4 Nov 2026). Deliberately not claimed: "no agency staff" (Sam,
-// 5 Nov 2026: don't over-promise; a website need not mention it).
-const SECTIONS = [
+// Rebuilt 5 Dec 2026 (Sam: improve layout and design). This is the detailed
+// "practice" page: the homepage summarises the clinical model in three cards,
+// so here it is shown as the monthly cycle it actually follows.
+//
+// Facts from data room 5.1 Clinical & Therapeutic Model (Oct 2026) and the old
+// "Our Practice" page. Provider not named; hours and costs not shown. Direct
+// therapy is not claimed: treatment is by referral. Not claimed: "no agency
+// staff" (Sam, 5 Nov 2026: don't over-promise).
+
+const PILLARS = [
   {
-    id: 'relationships',
-    title: 'Relationships come first',
-    body: [
-      'Children who have been let down need adults they can rely on. Every child has a key worker who gets to know them well, works with them on their plan and is a steady point of contact for their social worker and family.',
-      'Our staff work as one team with a shared way of responding, so children get the same calm, consistent care whichever adult is on shift.',
-    ],
+    icon: 'heart',
+    title: 'Relationships first',
+    text: 'Every child has a key worker who gets to know them well, and a team who respond in the same calm, consistent way whoever is on shift.',
   },
   {
-    id: 'therapeutic',
-    title: 'Therapeutic, trauma-informed care',
-    body: [
-      'We understand behaviour as communication. Our approach is trauma-informed and attachment-based: we focus on safety, routine and relationships, and help children make sense of their feelings rather than simply managing their behaviour.',
-      'A qualified clinical psychologist works alongside each of our children’s home teams every month. They lead reflective practice for the team, write a psychological formulation for each child, review each child’s placement and behaviour support plans, and help us review every child’s progress each month.',
-      'They also give clinical input to education (PEP) meetings, placement planning and multi-agency reviews, lead reflective debriefs after incidents, and train our staff in trauma and attachment, self-harm and emotional regulation, and neurodiversity. Where a child needs direct therapy, we refer to CAMHS and specialist services.',
-    ],
+    icon: 'mind',
+    title: 'Therapeutic, trauma-informed',
+    text: 'We understand behaviour as communication. We focus on safety, routine and relationships, and help children make sense of their feelings rather than simply managing behaviour.',
   },
   {
-    id: 'planning',
-    title: 'Careful matching and planning',
-    body: [
-      'Before a child moves in, we look closely at their needs and risks and at the children already living in the home. We only offer a place when we believe it is right for everyone.',
-      'Each child is assessed when they are referred, when they arrive and at key points during their stay. Those assessments shape their placement plan, covering education, health, behaviour, relationships and the goals we are working towards together, and we plan for moving on from the start.',
-    ],
+    icon: 'compass',
+    title: 'A plan for every child',
+    text: 'Each child’s placement plan covers education, health, behaviour, relationships and the goals we are working towards, and we plan for moving on from the start.',
+  },
+];
+
+const CYCLE = [
+  {
+    title: 'Understand',
+    text: 'The clinical psychologist writes a psychological formulation for each child: what has happened to them, and what they need from the adults around them.',
   },
   {
-    id: 'education',
-    title: 'Education and health',
-    body: [
-      'Education is part of every child’s placement plan. We work with schools and the local authority’s virtual school to help each child attend, settle and make progress, and we push for the right support when a school is not meeting a child’s needs.',
-      'We register children with local health services, support them to attend appointments and help them understand and look after their own health.',
-    ],
+    title: 'Plan',
+    text: 'Placement and behaviour support plans are reviewed with that understanding, so the team knows how to respond, not just what to do.',
   },
   {
-    id: 'voice',
+    title: 'Support the team',
+    text: 'Monthly reflective practice for every team, reflective debriefs after incidents, and training in trauma and attachment, self-harm and regulation, and neurodiversity.',
+  },
+  {
+    title: 'Review',
+    text: 'Every child’s progress is reviewed each month, and the plan changes when the child does.',
+  },
+];
+
+const DAILY = [
+  {
+    icon: 'grad',
+    title: 'Education',
+    text: 'Education is part of every placement plan. We work with schools and the virtual school to help each child attend, settle and make progress, and push for the right support when a school is not meeting a child’s needs.',
+  },
+  {
+    icon: 'heart',
+    title: 'Health',
+    text: 'We register children with local health services, support them to appointments and help them understand and look after their own health. Where a child needs direct therapy, we refer to CAMHS and specialist services.',
+  },
+  {
+    icon: 'speech',
     title: 'Children have a say',
-    body: [
-      'Children take part in regular house meetings and help make decisions about life at home. Each child has a children’s guide that explains their rights, how to complain and how to get an independent advocate.',
-    ],
+    text: 'Children take part in house meetings and help make decisions about life at home. Each child has a children’s guide that explains their rights, how to complain and how to get an independent advocate.',
   },
   {
-    id: 'working-together',
-    title: 'Working with placing authorities',
-    body: [
-      'We keep social workers updated regularly, provide written reports for reviews and tell the local authority straight away about anything significant. Families are kept involved in line with each child’s care plan.',
-    ],
-  },
-  {
-    id: 'independence',
-    title: 'One pathway, through to adult life',
-    body: [
-      'Because we run solo homes, shared children’s homes and 16+ supported accommodation, a child can move on with us as their needs change, with a planned move to a team who already know them, when they are ready and their placing authority agrees.',
-      'As young people get older, we help them build the practical skills they will need: cooking, budgeting, travelling on their own and looking after a home. In our 16+ supported accommodation, this becomes the main focus, with support built around each young person’s pathway plan.',
-    ],
+    icon: 'network',
+    title: 'Working with you',
+    text: 'We keep social workers updated, give clinical input to PEP meetings, placement planning and multi-agency reviews, write reports for reviews, and tell the local authority straight away about anything significant.',
   },
 ];
 
 export default function HowWeCarePage() {
   return (
     <>
-      <PageHero kicker="How we care" title="Calm homes, consistent adults, a plan for every child">
+      <PhotoHero
+        kicker="How we care"
+        title="Calm homes, consistent adults, a plan for every child"
+        photo="/images/homes/the-willows/photo-8912.webp"
+        alt="The lawned back garden at The Willows, with a football goal and trampoline"
+      >
         <p>
-          Our homes are small on purpose. With no more than three children in each children’s home, staff have the time
-          to understand each child and help them feel safe enough to move forward.
+          Many of the children we care for have lived through trauma, loss and several moves. Our homes are small on
+          purpose, so staff have the time to understand each child and help them feel safe enough to move forward.
         </p>
-      </PageHero>
+      </PhotoHero>
 
-      <section className="section">
-        <div className="wrap layout-sidebar">
-          <nav className="toc" aria-label="On this page">
-            <p className="toc-title">On this page</p>
-            <ul>
-              {SECTIONS.map((s) => (
-                <li key={s.id}>
-                  <a href={`#${s.id}`}>{s.title}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="prose-block">
-            {SECTIONS.map((s) => (
-              <section key={s.id} id={s.id} className="care-section">
-                <h2>{s.title}</h2>
-                {s.body.map((p) => (
-                  <p key={p.slice(0, 24)}>{p}</p>
-                ))}
-              </section>
+      <section className="section section-tint" aria-labelledby="pillars-title">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="pillars-title">Our approach</h2>
+          </div>
+          <ul className="hw-pillars">
+            {PILLARS.map((p) => (
+              <li key={p.title}>
+                <span className="ab-icon">
+                  <Icon name={p.icon} />
+                </span>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </li>
             ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section care-band" aria-labelledby="cycle-title">
+        <div className="wrap">
+          <div className="care-head">
+            <div>
+              <p className="care-kicker">Clinical psychology, built in</p>
+              <h2 id="cycle-title">A clinical psychologist works with every children’s home team, every month</h2>
+              <p className="care-lead">
+                Clinical thinking is part of how each home runs day to day, not something we call on in a crisis. The
+                work follows a simple cycle.
+              </p>
+            </div>
             <Quote id="willows-advocacy" />
+          </div>
+          <ol className="hw-cycle">
+            {CYCLE.map((c, i) => (
+              <li key={c.title}>
+                <span className="hw-cycle-num" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="matching-title">
+        <div className="wrap ab-split">
+          <div>
+            <h2 id="matching-title">Careful matching</h2>
             <p>
-              Read more about <Link href="/our-homes">our homes</Link> or <Link href="/referrals">how referrals work</Link>.
+              Before a child moves in, we look closely at their needs and risks and at the children already living in
+              the home. We only offer a place when we believe it is right for everyone.
+            </p>
+            <p>
+              Each child is assessed when they are referred, when they arrive and at key points during their stay, and
+              those assessments shape their placement plan.
+            </p>
+            <Link href="/referrals" className="text-link">
+              How referrals work
+            </Link>
+          </div>
+          <ul className="hw-checks">
+            <li>
+              <Icon name="file" /> We read the referral paperwork in full
+            </li>
+            <li>
+              <Icon name="team" /> We think about the children already at home
+            </li>
+            <li>
+              <Icon name="chat" /> We ask questions before we decide
+            </li>
+            <li>
+              <Icon name="check" /> We tell you clearly, and why
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="section section-tint" aria-labelledby="daily-title">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="daily-title">Day to day</h2>
+          </div>
+          <ul className="hw-daily">
+            {DAILY.map((d) => (
+              <li key={d.title}>
+                <span className="ab-icon">
+                  <Icon name={d.icon} />
+                </span>
+                <div>
+                  <h3>{d.title}</h3>
+                  <p>{d.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="hw-pathway-title">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="kicker">One pathway</p>
+            <h2 id="hw-pathway-title">Getting ready for adult life</h2>
+            <p>
+              As young people get older, we help them build the practical skills they will need: cooking, budgeting,
+              travelling on their own and looking after a home. In our 16+ supported accommodation this becomes the main
+              focus, built around each young person’s pathway plan.
             </p>
           </div>
+          <Pathway />
         </div>
       </section>
 

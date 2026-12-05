@@ -1,6 +1,20 @@
-Homepage round 2 and About page: Poppy House and Burton, Ofsted logo, therapeutic care redesign, Poppy dressed photos and plans (5 December 2026)
+Homepage, About, Our homes, How we care, Referrals and Careers: Poppy House and Burton, Ofsted logo, therapeutic care redesign, Poppy dressed photos and plans (5 December 2026)
 
 What changed
+- Our homes: one grid of all seven (incl. planned Burton) with filters, no
+  Ofsted boxes on cards, compact header with counts taken from the data.
+- Home pages lead with the same photo as their card; galleries open with it.
+  Hollies, Willows and Oak lead with garden views; Poppy with the dressed
+  family room.
+- Homepage hero photo top-aligned so it sits above the fold on laptops.
+- About: photo strip, icons on values and roles, "1 to 3 children" fact.
+- How we care, Referrals and Careers rebuilt (photo heroes, icon cards, the
+  clinical cycle, placement types, roles as cards, how to apply). Shared
+  Icon and PhotoHero components. Careers roles now include Cannock.
+- Safeguarding: framed photos on the Willows dining wall blurred; that photo
+  no longer used on the homepage or Careers (Oak dining room instead).
+- Ofsted page: title and intro no longer say every home is registered; the
+  16+ homes link to the service's Ofsted page, not "reports for Poppy House".
 - deploy.sh: stops any leftover Next server before serving, and on exit.
   A second deploy in the same Codespace was checking the previous build.
 - About page rebuilt: photo hero, four at-a-glance facts, who we care for

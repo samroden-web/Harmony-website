@@ -1,53 +1,56 @@
-import PageHero from '@/components/PageHero';
-import HomeCard from '@/components/HomeCard';
+import Link from 'next/link';
+import HomesBrowser from '@/components/HomesBrowser';
 import CtaBand from '@/components/CtaBand';
-import { CHILDRENS_HOMES, SUPPORTED, PLANNED } from '@/data/homes';
-import PlannedCard from '@/components/PlannedCard';
+import { HOMES, CHILDRENS_HOMES, SUPPORTED, PLANNED } from '@/data/homes';
+
+const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
+const TOWNS = [...new Set(HOMES.map((h) => h.town))];
+const listOf = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}` : a[0]);
 
 export const metadata = {
   title: 'Our homes',
   description:
-    'Four children’s homes for ages 8 to 18, including a solo home, and one 16+ supported home in Stafford, Rugeley and Cannock, with each home’s Ofsted position.',
+    'Therapeutic children’s homes, solo homes and 16+ supported accommodation in Stafford, Rugeley and Cannock. Photos, floor plans and tours for each home.',
 };
 
+// Rebuilt 5 Dec 2026 (Sam: too much space at the top, and the split into two
+// sections made it look like four homes, not seven). Compact header, one grid.
 export default function OurHomesPage() {
   return (
     <>
-      <PageHero kicker="Our homes" title="Our homes in Staffordshire">
-        <p>
-          Each of our homes is a normal family house in a residential area. To keep children safe, we do not publish
-          addresses. Placing authorities can ask us for full details.
-        </p>
-      </PageHero>
-
-      <section className="section" aria-labelledby="ch-title">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="ch-title">Children’s homes</h2>
-            <p>For children aged 8 to 18: up to three children in each home, and Cherry Blossom House as a solo home for one young person.</p>
+      <section className="oh-head">
+        <div className="wrap oh-head-grid">
+          <div>
+            <p className="kicker">Our homes</p>
+            <h1>Homes across Staffordshire</h1>
+            <p className="oh-lead">
+              Normal family houses in residential areas, each with its own team. Choose a home to see photos, floor plans
+              and, for most, a 360° tour. To keep children safe, we do not publish addresses; placing authorities can ask us for
+              full details.
+            </p>
           </div>
-          <div className="home-grid">
-            {CHILDRENS_HOMES.map((h) => (
-              <HomeCard key={h.slug} home={h} />
-            ))}
-          </div>
+          <ul className="oh-stats" aria-label="Our homes in numbers">
+            <li>
+              <span className="oh-stat-big">{CHILDRENS_HOMES.length}</span> children’s homes, including solo placements
+            </li>
+            <li>
+              <span className="oh-stat-big">{SUPPORTED.length}</span> 16+ supported homes
+              {PLANNED.length > 0 && `, and ${WORDS[PLANNED.length]} more planned`}
+            </li>
+            <li>
+              <span className="oh-stat-big">{TOWNS.length}</span> towns: {listOf(TOWNS)}
+            </li>
+          </ul>
         </div>
       </section>
 
-      <section className="section section-tint" aria-labelledby="sa-title">
+      <section className="section oh-list" aria-label="All homes">
         <div className="wrap">
-          <div className="section-head">
-            <h2 id="sa-title">16+ supported accommodation</h2>
-            <p>For young people aged 16 to 18 who are looked after or leaving care, getting ready to live independently.</p>
-          </div>
-          <div className="home-grid">
-            {SUPPORTED.map((h) => (
-              <HomeCard key={h.slug} home={h} />
-            ))}
-            {PLANNED.map((p) => (
-              <PlannedCard key={p.key} plan={p} />
-            ))}
-          </div>
+          <HomesBrowser />
+          <p className="oh-note">
+            Not sure which home would suit a child? Tell us about them and we will suggest where they might fit.{' '}
+            <Link href="/referrals">How referrals work</Link>.
+          </p>
         </div>
       </section>
 

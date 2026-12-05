@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import PageHero from '@/components/PageHero';
+import Icon from '@/components/Icon';
 import Steps from '@/components/Steps';
 import { CONTACT } from '@/data/site';
-import { HOMES } from '@/data/homes';
+import { CHILDRENS_HOMES, SUPPORTED, HOMES } from '@/data/homes';
 
 export const metadata = {
   title: 'Make a referral',
@@ -16,6 +16,9 @@ export const metadata = {
 // abandoning it after the first few fields. Referrals come by phone and
 // secure email instead. No response time is published until the team agrees
 // one it can always meet (tracker: Referrals).
+//
+// Layout rebuilt 5 Dec 2026 (Sam): contact first, then the three kinds of
+// placement, then the process and the checklist side by side.
 const STEPS = [
   {
     title: 'Talk to us',
@@ -48,42 +51,94 @@ const WHAT_TO_SEND = [
   'Details of any court orders',
 ];
 
+const names = (list) => list.map((h) => h.name);
+const join = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}` : a[0]);
+
 export default function ReferralsPage() {
-  const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
-  const childrensHomes = WORDS[HOMES.filter((h) => h.service === 'childrens-home').length];
+  const shared = CHILDRENS_HOMES.filter((h) => h.places > 1);
+  const solo = HOMES.filter((h) => h.solo);
+  const TYPES = [
+    {
+      icon: 'home',
+      title: 'Shared children’s homes',
+      who: 'Ages 8 to 18, up to three children in each home',
+      homes: join(names(shared)),
+    },
+    {
+      icon: 'heart',
+      title: 'Solo placements',
+      who: 'Ages 8 to 18, one child with complex needs and a dedicated team',
+      homes: join(names(solo)),
+    },
+    {
+      icon: 'steps',
+      title: '16+ supported accommodation',
+      who: 'Ages 16 to 18, looked after or leaving care',
+      homes: join(names(SUPPORTED)),
+    },
+  ];
   return (
     <>
-      <PageHero kicker="Referrals" title="Making a referral">
-        <p>
-          We take referrals from local authorities for children aged 8 to 18 and for young people aged 16 to 18 who are
-          looked after or leaving care. The quickest way to start is to call us.
-        </p>
-      </PageHero>
-
-      <section className="section">
-        <div className="wrap contact-cards">
-          <div className="contact-card contact-card-primary">
-            <h2>Call our referrals team</h2>
-            <p>
-              <a className="contact-big" href={`tel:${CONTACT.referrals.tel}`}>
-                {CONTACT.referrals.phone}
-              </a>
+      <section className="rf-hero">
+        <div className="wrap rf-hero-grid">
+          <div>
+            <p className="kicker">Referrals</p>
+            <h1>Making a referral</h1>
+            <p className="rf-lead">
+              We take referrals from local authorities for children aged 8 to 18, and for young people aged 16 to 18 who
+              are looked after or leaving care. The quickest way to start is to call us. You do not need to choose a
+              home: tell us about the child and we will suggest where they might fit.
             </p>
-            <p>Talk through a child’s needs before you send anything.</p>
           </div>
-          <div className="contact-card">
-            <h2>Send a referral by secure email</h2>
-            <p>
-              <a className="contact-big contact-email" href={`mailto:${CONTACT.referrals.email}`}>
-                {CONTACT.referrals.email}
-              </a>
-            </p>
-            <p>Please send referral paperwork by secure email only.</p>
+          <div className="rf-contact">
+            <a className="rf-contact-card rf-contact-primary" href={`tel:${CONTACT.referrals.tel}`}>
+              <span className="ab-icon">
+                <Icon name="phone" />
+              </span>
+              <span>
+                <span className="rf-contact-label">Call our referrals team</span>
+                <span className="rf-contact-big">{CONTACT.referrals.phone}</span>
+              </span>
+            </a>
+            <a className="rf-contact-card" href={`mailto:${CONTACT.referrals.email}`}>
+              <span className="ab-icon">
+                <Icon name="mail" />
+              </span>
+              <span>
+                <span className="rf-contact-label">Send paperwork by secure email</span>
+                <span className="rf-contact-big rf-contact-email">{CONTACT.referrals.email}</span>
+              </span>
+            </a>
           </div>
         </div>
       </section>
 
-      <section className="section section-tint" aria-labelledby="process-title">
+      <section className="section section-tint" aria-labelledby="types-title">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="types-title">What we can offer</h2>
+          </div>
+          <ul className="rf-types">
+            {TYPES.map((t) => (
+              <li key={t.title}>
+                <span className="ab-icon">
+                  <Icon name={t.icon} />
+                </span>
+                <h3>{t.title}</h3>
+                <p className="rf-type-who">{t.who}</p>
+                <p>{t.homes}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="rf-more">
+            <Link href="/our-homes" className="text-link">
+              See all our homes
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="process-title">
         <div className="wrap">
           <div className="section-head">
             <h2 id="process-title">What happens after you contact us</h2>
@@ -92,32 +147,20 @@ export default function ReferralsPage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap split">
-          <div className="prose-block">
-            <h2>What to send us</h2>
-            <p>To help us make a decision quickly, please send as much of the following as you can:</p>
-            <ul className="tick-list">
-              {WHAT_TO_SEND.map((w) => (
-                <li key={w}>{w}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="prose-block">
-            <h2>Which home?</h2>
-            <p>
-              We have {childrensHomes} children’s homes, including Cherry Blossom House as a solo home, and 16+ supported accommodation at Brook House and Poppy House for young people aged
-              16 to 18. You do not need to choose a home: tell us about the child and we will suggest where they might fit.
-            </p>
-            <p>
-              <Link href="/our-homes" className="text-link">
-                See our homes
-              </Link>
-            </p>
+      <section className="section section-tint" aria-labelledby="send-title">
+        <div className="wrap ab-split rf-send">
+          <div>
+            <h2 id="send-title">What to send us</h2>
+            <p>To help us make a decision quickly, please send as much of the following as you can, by secure email.</p>
             <p className="small">
               If you are a parent or family member, please speak to your child’s social worker, who can make a referral.
             </p>
           </div>
+          <ul className="ab-needs">
+            {WHAT_TO_SEND.map((w) => (
+              <li key={w}>{w}</li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

@@ -34,6 +34,8 @@ const SUPPORTED_OFSTED = {
   date: null,
   url: OFSTED_PROVIDER('2763061'),
   note: 'Our 16+ supported accommodation is registered and inspected by Ofsted as one service, Harmony 16+ Supported Accommodation, covering each of our supported homes.',
+  // The URN page is the service's, not one home's (audit, 5 Dec 2026).
+  linkLabel: 'See Harmony 16+ Supported Accommodation on the Ofsted website',
 };
 
 export const HOMES = [
@@ -48,9 +50,8 @@ export const HOMES = [
     places: 3,
     placesLabel: 'Up to 3 children',
     manager: { name: 'Lyndsey Page', role: 'Registered Manager' },
-    hero: { src: '/images/homes/the-hollies/photo-8534.webp', alt: 'The front of The Hollies, a large detached red-brick house' },
-    // Homepage card photo (Sam, 5 Dec 2026): the garden view reads better than the front.
-    card: { src: '/images/homes/the-hollies/photo-8569.webp', alt: 'The Hollies seen from its large back garden' },
+    // Sam (5 Dec 2026): the garden view leads, on the card and the home page.
+    hero: { src: '/images/homes/the-hollies/photo-8569.webp', alt: 'The Hollies seen from its large back garden' },
     summary:
       'A large detached family house with a big garden, for up to three children aged 8 to 18 who need a settled, medium to long-term home.',
     glance: [
@@ -196,9 +197,8 @@ export const HOMES = [
     places: 3,
     placesLabel: 'Up to 3 children',
     manager: { name: 'Steph Page', role: 'Registered Manager' },
-    hero: { src: '/images/homes/the-willows/photo-8895.webp', alt: 'The front of The Willows, a red-brick end-terrace house' },
-    // Homepage card photo (Sam, 5 Dec 2026): the garden view reads better than the front.
-    card: { src: '/images/homes/the-willows/photo-8795.webp', alt: 'The back of The Willows and its lawned garden' },
+    // Sam (5 Dec 2026): the garden view leads, on the card and the home page.
+    hero: { src: '/images/homes/the-willows/photo-8795.webp', alt: 'The back of The Willows and its lawned garden' },
     summary:
       'A homely house in Stafford with a bright kitchen and dining area and a lawned garden, for up to three children aged 8 to 18.',
     glance: [
@@ -352,9 +352,8 @@ export const HOMES = [
     // Registration in progress. Update `ofsted` and remove `opening` the day it lands.
     opening: true,
     solo: true,
-    hero: { src: '/images/homes/oak-house/front.webp', alt: 'The front of Oak House, a detached two-storey home' },
-    // Homepage card photo (Sam, 5 Dec 2026): the garden view reads better than the front.
-    card: { src: '/images/homes/oak-house/photo-8741.webp', alt: 'The back of Oak House and its large private garden' },
+    // Sam (5 Dec 2026): the garden view leads, on the card and the home page.
+    hero: { src: '/images/homes/oak-house/photo-8741.webp', alt: 'The back of Oak House and its large private garden' },
     summary:
       'A spacious, newly refurbished detached home for up to three young people aged 8 to 18, or one young person with complex needs as a solo home.',
     glance: [
@@ -1231,9 +1230,8 @@ export const HOMES = [
     manager: null,
     opening: true,
     openingNote: 'Opening soon',
-    // Sam (5 Dec 2026): lead with the dressed family room; the card keeps the front.
+    // Sam (5 Dec 2026): lead with the dressed kitchen and family room, on the card too.
     hero: { src: '/images/homes/poppy-house/dressed-family-room.webp', alt: 'The open-plan kitchen and family room at Poppy House, shown furnished' },
-    card: { src: '/images/homes/poppy-house/front.webp', alt: 'The front of Poppy House' },
     summary:
       'A newly renovated house in Stafford, being set up as our second 16+ supported home, a few doors from Brook House.',
     glance: [
@@ -1288,6 +1286,13 @@ export const HOMES = [
     floorsNote: 'Proposed layout after our works, including the new extension. Approximate, for illustration only and not to scale; the finished layout may change.',
   },
 ];
+
+// Each gallery opens with the same photo as the home's hero and card (Sam,
+// 5 Dec 2026), so the order stays in step if a hero is changed.
+for (const h of HOMES) {
+  const i = h.photos.findIndex((p) => p.src === h.hero.src);
+  if (i > 0) h.photos.unshift(...h.photos.splice(i, 1));
+}
 
 export const getHome = (slug) => {
   const home = HOMES.find((h) => h.slug === slug);

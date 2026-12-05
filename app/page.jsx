@@ -228,7 +228,7 @@ export default function HomePage() {
       <section className="section section-tint" aria-labelledby="careers-title">
         <div className="wrap split split-media">
           <div className="split-photo">
-            <Photo src="/images/homes/the-willows/photo-8802.webp" alt="A bright dining area at The Willows" sizes="(max-width: 900px) 100vw, 40vw" />
+            <Photo src="/images/homes/oak-house/photo-8721.webp" alt="The dining room at Oak House, opening to the garden" sizes="(max-width: 900px) 100vw, 40vw" />
           </div>
           <div>
             <h2 id="careers-title">Work with us</h2>
