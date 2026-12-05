@@ -1,0 +1,235 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import Photo from '@/components/Photo';
+import OfstedStatus from '@/components/OfstedStatus';
+import Quote from '@/components/Quote';
+import HomeGallery from '@/components/HomeGallery';
+import FloorPlans from '@/components/FloorPlans';
+import { HOMES } from '@/data/homes';
+import { QUOTES } from '@/data/quotes';
+import { CONTACT } from '@/data/site';
+
+// Home page layout follows Alex's commissioner pages (Dec 2026): hero, at a
+// glance, about and key features, gallery, floor plans, who it is for, where
+// it is, then the referral call to action.
+
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return HOMES.map((h) => ({ slug: h.slug }));
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const home = HOMES.find((h) => h.slug === slug);
+  if (!home) return {};
+  return {
+    title: `${home.name}, ${home.town}`,
+    description: `${home.name}: ${home.serviceLabel.toLowerCase()} in ${home.town}, ${home.county}, for ${home.placesLabel.toLowerCase()} aged ${home.ages}. Photos, floor plans and how to make a referral.`,
+  };
+}
+
+export default async function HomeDetail({ params }) {
+  const { slug } = await params;
+  const home = HOMES.find((h) => h.slug === slug);
+  if (!home) notFound();
+  const quote = QUOTES.find((q) => q.home === home.slug);
+  const others = HOMES.filter((h) => h.slug !== home.slug);
+
+  return (
+    <>
+      <section className="home-hero">
+        <div className="wrap home-hero-grid">
+          <div>
+            <p className="kicker">
+              <Link href="/our-homes">Our homes</Link> · {home.serviceLabel} · {home.town}
+            </p>
+            <h1>{home.name}</h1>
+            <p className="home-hero-summary">{home.summary}</p>
+            <ul className="chip-list" aria-label="Key facts">
+              <li>Ages {home.ages}</li>
+              <li>{home.placesLabel}</li>
+              {home.solo && <li>{home.places === 1 ? 'Solo placement' : 'Solo placements considered'}</li>}
+              {home.opening && <li>Opening soon: Ofsted registration in progress</li>}
+            </ul>
+            <div className="hero-actions">
+              <a className="btn btn-primary" href="#refer">
+                Discuss a placement
+              </a>
+              {home.tour && (
+                <a className="btn btn-secondary" href={home.tour} target="_blank" rel="noopener">
+                  Take the 360° tour<span className="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              )}
+            </div>
+          </div>
+          <div className="home-hero-photo">
+            <Photo src={home.hero.src} alt={home.hero.alt} sizes="(max-width: 900px) 100vw, 50vw" priority />
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-tint" aria-labelledby="glance-title">
+        <div className="wrap">
+          <h2 id="glance-title" className="glance-title">
+            At a glance
+          </h2>
+          <ul className="glance">
+            {home.glance.map((g) => (
+              <li key={g.label} className="glance-tile">
+                <span className="glance-big">{g.big}</span>
+                <span className="glance-label">{g.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="about-title">
+        <div className="wrap split">
+          <div className="prose-block">
+            <h2 id="about-title">{home.aboutTitle}</h2>
+            {home.about.map((p) => (
+              <p key={p.slice(0, 30)}>{p}</p>
+            ))}
+          </div>
+          <div className="panel">
+            <h2 className="panel-title">Key features</h2>
+            <ul className="tick-list">
+              {home.features.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-tint" id="gallery" aria-labelledby="gallery-title">
+        <div className="wrap">
+          <h2 id="gallery-title">Take a look inside</h2>
+          <HomeGallery photos={home.photos} homeName={home.name} />
+          {home.photosNote && <p className="small hg-note">{home.photosNote}</p>}
+        </div>
+      </section>
+
+      <section className="section" id="plans" aria-labelledby="plans-title">
+        <div className="wrap">
+          <h2 id="plans-title">Floor plans</h2>
+          {home.floors.some((f) => f.rooms) && <p>Choose a floor, then a room, to find out more and see its photos.</p>}
+          <FloorPlans floors={home.floors} photos={home.photos} homeName={home.name} />
+          <p className="small">{home.floorsNote}</p>
+        </div>
+      </section>
+
+      <section className="section section-tint" aria-labelledby="who-title">
+        <div className="wrap split">
+          <div>
+            <h2 id="who-title">Who {home.name} is for</h2>
+            <ul className="tick-list">
+              {home.whoFor.map((w) => (
+                <li key={w}>{w}</li>
+              ))}
+            </ul>
+            <h3 className="sub-head-plain">How placements work</h3>
+            <p>
+              Every placement plan is agreed in full with the placing authority, and every{' '}
+              {home.service === 'supported-accommodation' ? 'young person' : 'child'} has a key worker. Before we offer a
+              place, we think carefully about the{' '}
+              {home.places > 1 ? `mix of ${home.service === 'supported-accommodation' ? 'young people' : 'children'} already living there` : 'young person’s needs and the support around them'}, so
+              that everyone can feel safe and settled.
+            </p>
+            {home.soloText && <p>{home.soloText}</p>}
+            <p>
+              <Link href="/how-we-care" className="text-link">
+                How we care
+              </Link>
+            </p>
+          </div>
+          <aside className="panel" aria-labelledby="ofsted-panel-title">
+            <h2 id="ofsted-panel-title" className="panel-title">
+              Ofsted
+            </h2>
+            <OfstedStatus home={home} />
+            {home.ofsted.urn && <p className="small">Ofsted reference (URN): {home.ofsted.urn}</p>}
+            {home.manager && (
+              <p className="small">
+                {home.manager.role}: {home.manager.name}
+              </p>
+            )}
+          </aside>
+        </div>
+      </section>
+
+      {home.safeguards && (
+        <section className="section" aria-labelledby="safe-title">
+          <div className="wrap">
+            <h2 id="safe-title">Safeguards and support</h2>
+            <ul className="card-grid card-grid-2">
+              {home.safeguards.map((s) => (
+                <li key={s.title} className="card">
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      <section className="section" aria-labelledby="area-title">
+        <div className="wrap split">
+          <div className="prose-block">
+            <h2 id="area-title">{home.area.title}</h2>
+            <p>{home.area.text}</p>
+            <ul className="tick-list">
+              {home.area.points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+            <p className="small">To protect the privacy of the young people who live here, the full address is shared with placing authorities on referral.</p>
+          </div>
+          {quote ? <Quote id={quote.id} /> : <div />}
+        </div>
+      </section>
+
+      <section className="cta-band" id="refer">
+        <div className="wrap cta-band-inner">
+          <div>
+            <h2>Considering {home.name} for a young person?</h2>
+            <p>
+              Our referrals team will talk you through current availability, matching and the support package we can offer.
+              {home.solo && ' Ask for our Responsible Individual if you would like to talk through a complex or solo referral.'}
+            </p>
+          </div>
+          <div className="cta-band-actions">
+            <a className="btn btn-primary" href={`tel:${CONTACT.referrals.tel}`}>
+              Call {CONTACT.referrals.phone}
+            </a>
+            <Link className="btn btn-light" href="/referrals">
+              How referrals work
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="others-title">
+        <div className="wrap">
+          <h2 id="others-title" className="glance-title">
+            Our other homes
+          </h2>
+          <ul className="other-homes">
+            {others.map((o) => (
+              <li key={o.slug}>
+                <Link href={`/our-homes/${o.slug}`} className="other-home">
+                  <span className="other-home-name">{o.name}</span>
+                  <span className="other-home-meta">
+                    {o.serviceLabel} · {o.town}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
+  );
+}

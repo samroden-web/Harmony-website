@@ -1,0 +1,107 @@
+// Facts about the company and how to reach it. Pages read from here; nothing in
+// this file should be typed into a page by hand.
+//
+// Email addresses: referrals@, careers@ and hello@ do not exist yet. Sam's call
+// (5 Nov 2026): build the site as it should be and track the set-up on the team
+// tracker (Harmony Website - Team Query Tracker), rather than leave gaps. They
+// must all be live before the domain is switched.
+
+export const SITE = {
+  name: 'Harmony',
+  fullName: 'Harmony Childcare Residential Homes',
+  legalName: 'Harmony Childcare Residential Homes Ltd',
+  companyNumber: '10946489',
+  // Changed at Companies House on 16 Sep 2026 (the old site still shows Shrewsbury).
+  registeredOffice: 'Oakridge Business Centre, Weston Road, Stafford ST16 3RS',
+  region: 'Staffordshire',
+  url: 'https://www.harmonycrh.co.uk',
+  // Set SITE_LIVE=true in Vercel only when the site moves to harmonycrh.co.uk.
+  // Until then robots.txt and every page carry noindex.
+  live: process.env.SITE_LIVE === 'true',
+};
+
+export const CONTACT = {
+  referrals: {
+    phone: '07874 846292',
+    tel: '+447874846292',
+    // Must be a secure inbox (child information). Tracker: "Secure referrals email".
+    email: 'referrals@harmonycrh.co.uk',
+  },
+  careers: {
+    phone: '07526 565748',
+    tel: '+447526565748',
+    email: 'careers@harmonycrh.co.uk',
+  },
+  general: {
+    email: 'hello@harmonycrh.co.uk',
+  },
+  office: {
+    lines: ['Oakridge Business Centre', 'Weston Road', 'Stafford', 'ST16 3RS'],
+  },
+};
+
+// Outside bodies quoted on the complaints and safeguarding pages. Checked 5 Nov 2026.
+// Ofsted: 0300 123 1231, Piccadilly Gate, Store Street, Manchester M1 2WD
+//   (as published by Trafford Council's "complaints to Ofsted" page).
+// Children's Commissioner Help at Hand: 0800 528 0731, help.team@childrenscommissioner.gov.uk
+//   (childrenscommissioner.gov.uk). For children in care and care leavers up to 25.
+export const OUTSIDE_HELP = {
+  ofsted: {
+    name: 'Ofsted',
+    phone: '0300 123 1231',
+    tel: '+443001231231',
+    address: 'Ofsted, Piccadilly Gate, Store Street, Manchester M1 2WD',
+  },
+  helpAtHand: {
+    name: "Help at Hand (Children's Commissioner for England)",
+    phone: '0800 528 0731',
+    tel: '+448005280731',
+    email: 'help.team@childrenscommissioner.gov.uk',
+  },
+};
+
+export const NAV = [
+  { href: '/about', label: 'About us' },
+  { href: '/our-homes', label: 'Our homes' },
+  { href: '/how-we-care', label: 'How we care' },
+  { href: '/referrals', label: 'Referrals' },
+  { href: '/careers', label: 'Careers' },
+  { href: '/contact', label: 'Contact' },
+];
+
+export const FOOTER_NAV = [
+  {
+    heading: 'Harmony',
+    links: [
+      { href: '/about', label: 'About us' },
+      { href: '/how-we-care', label: 'How we care' },
+      { href: '/about#our-team', label: 'Our team' },
+      { href: '/careers', label: 'Careers' },
+    ],
+  },
+  {
+    heading: 'Our homes',
+    links: [
+      { href: '/our-homes/the-hollies', label: 'The Hollies' },
+      { href: '/our-homes/the-willows', label: 'The Willows' },
+      { href: '/our-homes/oak-house', label: 'Oak House' },
+      { href: '/our-homes/cherry-blossom-house', label: 'Cherry Blossom House' },
+      { href: '/our-homes/brook-house', label: 'Brook House' },
+    ],
+  },
+  {
+    heading: 'Information',
+    links: [
+      { href: '/referrals', label: 'Make a referral' },
+      { href: '/documents', label: 'Ofsted reports and documents' },
+      { href: '/faqs', label: 'Questions and answers' },
+      { href: '/safeguarding', label: 'Safeguarding' },
+      { href: '/complaints', label: 'Complaints' },
+    ],
+  },
+];
+
+export const LEGAL_NAV = [
+  { href: '/privacy', label: 'Privacy notice' },
+  { href: '/accessibility', label: 'Accessibility' },
+];

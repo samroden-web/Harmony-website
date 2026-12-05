@@ -1,0 +1,30 @@
+{
+  "name": "harmony-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Harmony Childcare Residential Homes website (harmonycrh.co.uk)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start -p 3100",
+    "check:data": "node tools/checks/check-data.mjs",
+    "check": "node tools/checks/check-site.mjs",
+    "check:layout": "node tools/checks/check-layout.mjs",
+    "check:mobile": "node tools/checks/check-mobile.mjs",
+    "check:fit": "node tools/checks/check-fit.mjs",
+    "check:nav": "node tools/checks/check-nav.mjs",
+    "check:final": "node tools/checks/check-final.mjs",
+    "check:all": "node tools/checks/run-all.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/nunito": "5.3.0",
+    "next": "15.5.29",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.0",
+    "playwright": "1.63.0"
+  },
+  "type": "module"
+}
