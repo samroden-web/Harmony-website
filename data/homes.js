@@ -23,6 +23,19 @@
 
 const OFSTED_PROVIDER = (urn) => `https://reports.ofsted.gov.uk/provider/2/${urn}`;
 
+// 16+ supported accommodation is registered with Ofsted as one service
+// (Harmony 16+ Supported Accommodation, URN 2763061), not home by home, and is
+// inspected as a service. Sam (5 Dec 2026): say that, and no more detail on
+// the first inspection. No grade is claimed because none has been given yet.
+const SUPPORTED_OFSTED = {
+  urn: '2763061',
+  grade: 'Registered with Ofsted',
+  tone: 'pending',
+  date: null,
+  url: OFSTED_PROVIDER('2763061'),
+  note: 'Our 16+ supported accommodation is registered and inspected by Ofsted as one service, Harmony 16+ Supported Accommodation, covering each of our supported homes.',
+};
+
 export const HOMES = [
   {
     slug: 'the-hollies',
@@ -1085,7 +1098,7 @@ export const HOMES = [
       points: ['Good bus routes into and around Stafford', 'Colleges, training and leisure facilities nearby', 'Clubs and activities within walking distance or a short bus ride'],
     },
     tour: 'https://app.immoviewer.com/portal/tour/3167845?accessKey=6a88',
-    ofsted: { urn: '2763061', grade: 'Registered, not yet inspected', tone: 'pending', date: null, url: OFSTED_PROVIDER('2763061'), note: 'Registered with Ofsted in July 2024 as Harmony 16+ Supported Accommodation. Brook House has not yet had its first Ofsted inspection.' },
+    ofsted: SUPPORTED_OFSTED,
     photos: [
       {
         "id": "8242",
@@ -1200,6 +1213,73 @@ export const HOMES = [
     ],
     floorsNote: 'Floor plans are for illustration only and not to scale. Room names come from the survey; some rooms are used as offices or bedrooms.',
   },
+  {
+    // Poppy House (39 Rising Brook): Sam, 5 Dec 2026. Six-bed 16+ home after
+    // works; photos are the Rightmove sale listing (agent logo cropped off),
+    // taken before our works, and say so. No floor plan or tour until the
+    // works are done, because the layout is changing. Opening date TBC.
+    slug: 'poppy-house',
+    name: 'Poppy House',
+    town: 'Stafford',
+    county: 'Staffordshire',
+    service: 'supported-accommodation',
+    serviceLabel: '16+ supported accommodation',
+    ages: '16 to 18',
+    places: 6,
+    placesLabel: 'Up to 6 young people',
+    manager: null,
+    opening: true,
+    openingNote: 'Opening soon',
+    hero: { src: '/images/homes/poppy-house/front.webp', alt: 'The front of Poppy House, a large semi-detached red-brick and render house' },
+    summary:
+      'A newly renovated house in Stafford, being set up as our second 16+ supported home, a few doors from Brook House.',
+    glance: [
+      { big: '6', label: 'young people, each with their own room' },
+      { big: '16 to 18', label: 'looked after and care leavers' },
+      { big: 'New', label: 'kitchen and bathrooms' },
+      { big: 'Long', label: 'rear garden with decking' },
+    ],
+    aboutTitle: 'Our second 16+ home in Stafford',
+    about: [
+      'Poppy House is a large, newly renovated semi-detached house in Stafford, a few doors from Brook House. We are adapting it into a home for up to six young people, each with their own room, with shared living space and a modern kitchen where they can learn to cook and run a home.',
+      'Like Brook House, it will support young people aged 16 to 18 who are looked after or leaving care, with support built around each young person’s pathway plan. Being so close to Brook House means young people and staff can share activities, and moving between the two can be easy when that is right for a young person.',
+    ],
+    features: [
+      'Room for up to six young people',
+      'Open-plan kitchen and family room with doors to the garden',
+      'Newly fitted kitchen and bathroom',
+      'A key worker for every young person',
+      'Long private rear garden with decking',
+      'Off-road parking',
+    ],
+    whoFor: ['Young people aged 16 to 18', 'Looked after children and care leavers', 'Young people getting ready to live independently', 'Young people moving on from one of our children’s homes'],
+    area: {
+      title: 'Well placed in Stafford',
+      text: 'Poppy House is in a residential area of Stafford with good bus routes, so young people can get to college, work and activities on their own.',
+      points: ['Good bus routes into and around Stafford', 'Colleges, training and leisure facilities nearby', 'A few doors from Brook House'],
+    },
+    tour: null,
+    ofsted: SUPPORTED_OFSTED,
+    photos: [
+      { id: 'front', src: '/images/homes/poppy-house/front.webp', cap: 'Front of Poppy House', cat: 'Outside' },
+      { id: '22', src: '/images/homes/poppy-house/photo-22.webp', cap: 'Decking off the kitchen', cat: 'Outside' },
+      { id: '21', src: '/images/homes/poppy-house/photo-21.webp', cap: 'Long rear garden', cat: 'Outside' },
+      { id: '03', src: '/images/homes/poppy-house/photo-03.webp', cap: 'Rear garden', cat: 'Outside' },
+      { id: '01', src: '/images/homes/poppy-house/photo-01.webp', cap: 'Open-plan kitchen and family room', cat: 'Living spaces' },
+      { id: '02', src: '/images/homes/poppy-house/photo-02.webp', cap: 'Kitchen', cat: 'Living spaces' },
+      { id: '08', src: '/images/homes/poppy-house/photo-08.webp', cap: 'Kitchen island', cat: 'Living spaces' },
+      { id: '09', src: '/images/homes/poppy-house/photo-09.webp', cap: 'Utility room', cat: 'Living spaces' },
+      { id: '04', src: '/images/homes/poppy-house/photo-04.webp', cap: 'Front reception room', cat: 'Living spaces' },
+      { id: '06', src: '/images/homes/poppy-house/photo-06.webp', cap: 'Bay-fronted reception room', cat: 'Living spaces' },
+      { id: '05', src: '/images/homes/poppy-house/photo-05.webp', cap: 'Hallway', cat: 'Living spaces' },
+      { id: '12', src: '/images/homes/poppy-house/photo-12.webp', cap: 'Bedroom', cat: 'Bedrooms' },
+      { id: '14', src: '/images/homes/poppy-house/photo-14.webp', cap: 'Bedroom', cat: 'Bedrooms' },
+      { id: '18', src: '/images/homes/poppy-house/photo-18.webp', cap: 'Bathroom', cat: 'Bathrooms' },
+    ],
+    photosNote: 'Photos taken before our works. Some rooms are being reconfigured to make six bedrooms, so the layout will change.',
+    floors: [],
+    floorsNote: null,
+  },
 ];
 
 export const getHome = (slug) => {
@@ -1207,6 +1287,20 @@ export const getHome = (slug) => {
   if (!home) throw new Error(`Unknown home slug: ${slug}`);
   return home;
 };
+
+// Planned homes: shown as a card only, with no home page, until a property is
+// secured (Sam, 5 Dec 2026). Burton: commissioners asked for a 16+ home there;
+// no property is under offer yet, so it says "planned", not "opening".
+export const PLANNED = [
+  {
+    key: 'burton',
+    name: 'Burton upon Trent',
+    serviceLabel: '16+ supported accommodation',
+    ages: '16 to 18',
+    placesLabel: 'Up to 6 young people',
+    summary: 'We are planning a third 16+ supported home, in Burton upon Trent, to extend our service across Staffordshire.',
+  },
+];
 
 export const CHILDRENS_HOMES = HOMES.filter((h) => h.service === 'childrens-home');
 export const SUPPORTED = HOMES.filter((h) => h.service === 'supported-accommodation');

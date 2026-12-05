@@ -16,7 +16,7 @@ import { HOME_DOCUMENTS } from '../../data/documents.js';
 import { IMAGE_SIZES } from '../../data/images.js';
 import { CONTACT, SITE, NAV, FOOTER_NAV } from '../../data/site.js';
 
-const EXPECTED = { homes: 5, quotes: 5, people: 7, faqs: 10, roles: 4, documents: 5 };
+const EXPECTED = { homes: 6, quotes: 5, people: 7, faqs: 10, roles: 4, documents: 6 };
 const sets = { homes: HOMES, quotes: QUOTES, people: PEOPLE, faqs: FAQS, roles: ROLES, documents: HOME_DOCUMENTS };
 
 for (const [k, n] of Object.entries(EXPECTED)) {
@@ -46,7 +46,9 @@ Object.entries({ ...sets, CONTACT, NAV, FOOTER_NAV }).forEach(([k, v]) => walk(v
 const slugs = HOMES.map((h) => h.slug);
 for (const h of HOMES) {
   for (const f of ['name', 'town', 'serviceLabel', 'ages', 'placesLabel', 'summary', 'aboutTitle']) if (!h[f]) fail(`${h.slug}: missing ${f}`);
-  for (const f of ['about', 'features', 'glance', 'whoFor', 'photos', 'floors']) if (!h[f]?.length) fail(`${h.slug}: empty ${f}`);
+  for (const f of ['about', 'features', 'glance', 'whoFor', 'photos']) if (!h[f]?.length) fail(`${h.slug}: empty ${f}`);
+  // Floors may be empty only for a home still being fitted out (Poppy House).
+  if (!h.floors?.length && !h.opening) fail(`${h.slug}: empty floors`);
   if (!h.hero?.src || !h.hero?.alt) fail(`${h.slug}: hero photo or alt missing`);
   if (h.hero?.src && !fs.existsSync(path.join('public', h.hero.src))) fail(`${h.slug}: hero ${h.hero.src} not in /public`);
   if (h.card && !fs.existsSync(path.join('public', h.card.src))) fail(`${h.slug}: card photo ${h.card.src} not in /public`);
@@ -69,7 +71,8 @@ for (const h of HOMES) {
   if (o.urn && o.url !== `https://reports.ofsted.gov.uk/provider/2/${o.urn}`) fail(`${h.slug}: Ofsted link does not match URN ${o.urn}`);
   if (o.tone === 'good' && !/^Good$/.test(o.grade)) fail(`${h.slug}: tone "good" but grade "${o.grade}"`);
   if (o.tone === 'ri' && !/requires improvement/i.test(o.grade)) fail(`${h.slug}: tone "ri" but grade "${o.grade}"`);
-  if (h.opening && o.urn) fail(`${h.slug}: marked opening but has a URN; remove "opening" now it is registered`);
+  // Children's homes are registered one by one; 16+ homes sit under one service URN, so the rule is children's homes only.
+  if (h.opening && o.urn && h.service === 'childrens-home') fail(`${h.slug}: marked opening but has a URN; remove "opening" now it is registered`);
   // A description must not contradict its own figures.
   const n = h.places;
   const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'];

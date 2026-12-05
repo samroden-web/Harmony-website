@@ -106,7 +106,7 @@ export default function ReferralsPage() {
           <div className="prose-block">
             <h2>Which home?</h2>
             <p>
-              We have {childrensHomes} children’s homes, including Cherry Blossom House as a solo home, and Brook House for young people aged
+              We have {childrensHomes} children’s homes, including Cherry Blossom House as a solo home, and 16+ supported accommodation at Brook House and Poppy House for young people aged
               16 to 18. You do not need to choose a home: tell us about the child and we will suggest where they might fit.
             </p>
             <p>

@@ -209,6 +209,62 @@ export const IMAGE_SIZES = {
     "w": 1600,
     "h": 1067
   },
+  "/images/homes/poppy-house/front.webp": {
+    "w": 1024,
+    "h": 652
+  },
+  "/images/homes/poppy-house/photo-01.webp": {
+    "w": 1024,
+    "h": 652
+  },
+  "/images/homes/poppy-house/photo-02.webp": {
+    "w": 1024,
+    "h": 652
+  },
+  "/images/homes/poppy-house/photo-03.webp": {
+    "w": 1024,
+    "h": 652
+  },
+  "/images/homes/poppy-house/photo-04.webp": {
+    "w": 1024,
+    "h": 652
+  },
+  "/images/homes/poppy-house/photo-05.webp": {
+    "w": 1024,
+    "h": 652
+  },
+  "/images/homes/poppy-house/photo-06.webp": {
+    "w": 1024,
+    "h": 652
+  },
+  "/images/homes/poppy-house/photo-08.webp": {
+    "w": 1024,
+    "h": 652
+  },
+  "/images/homes/poppy-house/photo-09.webp": {
+    "w": 1024,
+    "h": 652
+  },
+  "/images/homes/poppy-house/photo-12.webp": {
+    "w": 1024,
+    "h": 652
+  },
+  "/images/homes/poppy-house/photo-14.webp": {
+    "w": 1024,
+    "h": 652
+  },
+  "/images/homes/poppy-house/photo-18.webp": {
+    "w": 1024,
+    "h": 652
+  },
+  "/images/homes/poppy-house/photo-21.webp": {
+    "w": 1024,
+    "h": 652
+  },
+  "/images/homes/poppy-house/photo-22.webp": {
+    "w": 1024,
+    "h": 652
+  },
   "/images/homes/the-hollies/photo-8412.webp": {
     "w": 1600,
     "h": 1067

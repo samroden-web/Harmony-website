@@ -1,7 +1,8 @@
 import PageHero from '@/components/PageHero';
 import HomeCard from '@/components/HomeCard';
 import CtaBand from '@/components/CtaBand';
-import { CHILDRENS_HOMES, SUPPORTED } from '@/data/homes';
+import { CHILDRENS_HOMES, SUPPORTED, PLANNED } from '@/data/homes';
+import PlannedCard from '@/components/PlannedCard';
 
 export const metadata = {
   title: 'Our homes',
@@ -12,7 +13,7 @@ export const metadata = {
 export default function OurHomesPage() {
   return (
     <>
-      <PageHero kicker="Our homes" title="Five homes in Stafford, Rugeley and Cannock">
+      <PageHero kicker="Our homes" title="Our homes in Staffordshire">
         <p>
           Each of our homes is a normal family house in a residential area. To keep children safe, we do not publish
           addresses. Placing authorities can ask us for full details.
@@ -42,6 +43,9 @@ export default function OurHomesPage() {
           <div className="home-grid">
             {SUPPORTED.map((h) => (
               <HomeCard key={h.slug} home={h} />
+            ))}
+            {PLANNED.map((p) => (
+              <PlannedCard key={p.key} plan={p} />
             ))}
           </div>
         </div>

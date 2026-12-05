@@ -12,6 +12,8 @@ import { getHome } from '@/data/homes';
 // homes have no grade yet, so a group-wide badge is not allowed. The Willows
 // (URN 2799023) can carry it, named beside the logo.
 //
+// Logo in use (5 Dec 2026): the old site's copy of the official artwork,
+// unedited. Replace with the copy downloaded for URN 2799023.
 // The official logo must be downloaded by Harmony from logos.ofsted.gov.uk using
 // The Willows' URN (it cannot be edited or recreated). Save it as
 // public/images/ofsted/good-the-willows.png and it appears automatically. Until
@@ -20,17 +22,17 @@ import { getHome } from '@/data/homes';
 // Remove the logo if The Willows is re-inspected and the grade changes.
 const LOGO = '/images/ofsted/good-the-willows.png';
 
-export default function OfstedAward({ slug = 'the-willows' }) {
+export default function OfstedAward({ slug = 'the-willows', large = false }) {
   const home = getHome(slug);
   const o = home?.ofsted;
   if (!o || o.tone !== 'good') return null;
   const hasLogo = fs.existsSync(path.join(process.cwd(), 'public', LOGO));
   return (
-    <a className="ofsted-award" href={o.url} target="_blank" rel="noopener">
+    <a className={`ofsted-award${large ? ' ofsted-award-large' : ''}`} href={o.url} target="_blank" rel="noopener">
       {hasLogo && (
         // Fixed-size official artwork; plain img so it is never resampled or cropped.
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={LOGO} alt="Ofsted Good provider" width="88" height="88" />
+        <img src={LOGO} alt="Ofsted Good provider" width="120" height="120" />
       )}
       <span className="ofsted-award-text">
         <strong>{home.name} is rated Good by Ofsted</strong>

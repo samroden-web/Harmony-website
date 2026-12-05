@@ -49,7 +49,7 @@ export default async function HomeDetail({ params }) {
               <li>Ages {home.ages}</li>
               <li>{home.placesLabel}</li>
               {home.solo && <li>{home.places === 1 ? 'Solo placement' : 'Solo placements considered'}</li>}
-              {home.opening && <li>Opening soon: Ofsted registration in progress</li>}
+              {home.opening && <li>{home.openingNote || 'Opening soon: Ofsted registration in progress'}</li>}
             </ul>
             <div className="hero-actions">
               <a className="btn btn-primary" href="#refer">
@@ -111,6 +111,7 @@ export default async function HomeDetail({ params }) {
         </div>
       </section>
 
+      {home.floors.length > 0 && (
       <section className="section" id="plans" aria-labelledby="plans-title">
         <div className="wrap">
           <h2 id="plans-title">Floor plans</h2>
@@ -119,6 +120,7 @@ export default async function HomeDetail({ params }) {
           <p className="small">{home.floorsNote}</p>
         </div>
       </section>
+      )}
 
       <section className="section section-tint" aria-labelledby="who-title">
         <div className="wrap split">

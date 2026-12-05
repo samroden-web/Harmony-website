@@ -15,4 +15,5 @@ export const HOME_DOCUMENTS = [
   { home: 'oak-house', statementOfPurpose: null, childrensGuide: null },
   { home: 'cherry-blossom-house', statementOfPurpose: null, childrensGuide: null },
   { home: 'brook-house', statementOfPurpose: null, childrensGuide: null },
+  { home: 'poppy-house', statementOfPurpose: null, childrensGuide: null },
 ];

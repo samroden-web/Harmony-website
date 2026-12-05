@@ -1,33 +1,28 @@
-Homepage: care pathway, therapeutic care, Ofsted Good for The Willows, new card photos (5 December 2026)
+Homepage round 2: Poppy House and Burton, Ofsted logo, therapeutic care redesign (5 December 2026)
 
 What changed
-- New "One pathway" section after the hero: solo home, shared children's home,
-  16+ supported accommodation, independence, with the homes at each stage and
-  what it means for the child, families and local authorities. States that a
-  child moves on only when ready and the placing authority agrees.
-- Hero now says "therapeutic" and explains the pathway in the opening paragraph.
-- "How we care" on the homepage rewritten as "More than a place to live", with
-  what the clinical model actually involves (from data room 5.1): monthly
-  reflective practice, formulation and plan reviews, monthly progress review,
-  PEP and multi-agency input, incident debriefs, training, CAMHS referral.
-  How we care page updated to match, plus a pathway paragraph.
-- Ofsted: hero shows "The Willows is rated Good by Ofsted, July 2026" linked to
-  the report. The official Good logo shows automatically once saved as
-  public/images/ofsted/good-the-willows.png (downloaded from logos.ofsted.gov.uk
-  with URN 2799023).
-- Homepage Ofsted intro no longer says every home is registered (Oak House and
-  Cherry Blossom House are in registration).
-- Home cards use garden photos for The Hollies, The Willows and Oak House (new
-  optional "card" field; each home page hero is unchanged). check:data checks
-  the card photo exists.
+- Poppy House (39 Rising Brook) added as our second 16+ home: its own page,
+  card, footer link, pathway link, FAQs and referrals copy. Photos are the
+  Rightmove sale listing with the agent logo cropped off, captioned as taken
+  before our works. No floor plan or 360 tour until the layout is finished.
+- Burton upon Trent shown as a "Planned" 16+ home: a card only, no page and
+  no photo, because no property is secured yet (PLANNED in data/homes.js).
+- Homepage "Our homes": seven cards in two rows of four, without the Ofsted
+  boxes. Ofsted is still shown on each home page and the Our homes page.
+- 16+ supported accommodation now shows Ofsted registration at service level
+  (Harmony 16+ Supported Accommodation, URN 2763061) for Brook House and
+  Poppy House. No grade is claimed; the first-inspection detail is removed.
+- Ofsted Good Provider logo shown beside "The Willows is rated Good by
+  Ofsted", in the hero and in the Ofsted section. Uses the old site's copy of
+  the official artwork; replace with the copy downloaded for URN 2799023.
+- Ofsted section redesigned; the link to every home's reports removed for now.
+- Therapeutic care section redesigned as a purple band with three cards:
+  understanding each child, supporting the team, working with the network.
+- Checks: 6 homes and 6 document entries expected; floors may be empty only
+  for an opening home; the opening-without-URN rule applies to children's
+  homes only.
 
-Asked for and not done as asked
-- A group-wide "Ofsted Good provider" badge. Ofsted's logo guidance says a site
-  covering several settings must make clear which setting a logo relates to, and
-  must not show it site-wide where other settings lack that grade. Built per home
-  instead (The Willows). Recorded in components/OfstedAward.jsx.
-
-Open
-- Download the official Good logo for The Willows.
-- Confirm independence stage wording (what support Harmony gives after 18).
-- Whether the home page heroes should also switch to the garden photos.
+Still open
+- Download the official Good logo for The Willows from logos.ofsted.gov.uk.
+- Poppy House opening date (TBC) and dressed photos once works are done.
+- Independence stage wording: support after 18.

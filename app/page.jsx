@@ -5,7 +5,8 @@ import Quote from '@/components/Quote';
 import CtaBand from '@/components/CtaBand';
 import Pathway from '@/components/Pathway';
 import OfstedAward from '@/components/OfstedAward';
-import { HOMES } from '@/data/homes';
+import { HOMES, PLANNED } from '@/data/homes';
+import PlannedCard from '@/components/PlannedCard';
 import { CONTACT } from '@/data/site';
 
 export const metadata = {
@@ -119,70 +120,108 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Sam, 5 Dec 2026: show every home including Poppy House and the planned
+          Burton home, in two rows, without the Ofsted boxes (each home page and
+          the Our homes page still show them). */}
       <section className="section" aria-labelledby="homes-title">
         <div className="wrap">
           <div className="section-head">
             <h2 id="homes-title">Our homes</h2>
-            <p>Small children’s homes for up to three children, a solo home for one young person with complex needs, and supported accommodation for 16 to 18 year olds, in Stafford, Rugeley and Cannock.</p>
+            <p>
+              Small children’s homes for up to three children, solo homes for one child with complex needs, and 16+
+              supported accommodation, across Staffordshire.
+            </p>
           </div>
-          <div className="home-grid">
+          <div className="home-grid home-grid-4">
             {HOMES.map((h) => (
-              <HomeCard key={h.slug} home={h} />
+              <HomeCard key={h.slug} home={h} showOfsted={false} />
+            ))}
+            {PLANNED.map((p) => (
+              <PlannedCard key={p.key} plan={p} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* Sam, 5 Dec 2026: make more of the therapeutic model. Facts from data room
-          5.1 Clinical & Therapeutic Model (Oct 2026). Provider not named; hours,
-          costs and staffing not shown. Direct therapy is not claimed: the model
-          is clinical input to the team, so direct treatment is by referral. */}
-      <section className="section section-tint" aria-labelledby="care-title">
-        <div className="wrap split">
-          <div>
-            <p className="kicker">Therapeutic care</p>
-            <h2 id="care-title">More than a place to live</h2>
-            <p>
-              Many of the children we care for have lived through trauma, loss and several moves. Our children’s homes
-              work to a trauma-informed, attachment-based model, with a qualified clinical psychologist working alongside
-              each team every month. Clinical thinking shapes how each home runs day to day, not just what happens in a
-              crisis.
-            </p>
-            <ul className="tick-list">
-              <li>Monthly reflective practice for every team, led by the clinical psychologist</li>
-              <li>A psychological formulation for each child, and clinical review of their placement and behaviour support plans</li>
-              <li>Each child’s progress reviewed every month</li>
-              <li>Clinical input to education (PEP) meetings, placement planning and multi-agency reviews</li>
-              <li>Reflective debriefs after incidents, so the team understands what the child was communicating</li>
-              <li>Training in trauma and attachment, self-harm and emotional regulation, and neurodiversity</li>
-              <li>Referral to CAMHS and specialist therapy when a child needs direct treatment</li>
-            </ul>
-            <Link href="/how-we-care" className="text-link">
+      {/* Sam, 5 Dec 2026: make more of the therapeutic model, and design it well.
+          Facts from data room 5.1 Clinical & Therapeutic Model (Oct 2026).
+          Provider not named; hours, costs and staffing not shown. Direct therapy
+          is not claimed: the model is clinical input to the team, so direct
+          treatment is by referral. */}
+      <section className="section care-band" aria-labelledby="care-title">
+        <div className="wrap">
+          <div className="care-head">
+            <div>
+              <p className="care-kicker">Therapeutic care</p>
+              <h2 id="care-title">More than a place to live</h2>
+              <p className="care-lead">
+                Many of the children we care for have lived through trauma, loss and several moves. Our children’s homes
+                work to a trauma-informed, attachment-based model, with a qualified clinical psychologist working
+                alongside each team every month. Clinical thinking shapes how each home runs day to day, not just what
+                happens in a crisis.
+              </p>
+            </div>
+            <Quote id="hollies-care" />
+          </div>
+          <ul className="care-grid">
+            <li className="care-card">
+              <span className="care-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" /></svg>
+              </span>
+              <h3>Understanding each child</h3>
+              <ul>
+                <li>A psychological formulation for each child</li>
+                <li>Clinical review of their placement and behaviour support plans</li>
+                <li>Progress reviewed every month</li>
+              </ul>
+            </li>
+            <li className="care-card">
+              <span className="care-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28"><circle cx="8" cy="8" r="3" /><circle cx="16" cy="8" r="3" /><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M10 20c0-3.3 2.7-6 6-6s6 2.7 6 6" /></svg>
+              </span>
+              <h3>Supporting the team</h3>
+              <ul>
+                <li>Monthly reflective practice, led by the clinical psychologist</li>
+                <li>Reflective debriefs after incidents, to understand what the child was communicating</li>
+                <li>Training in trauma and attachment, self-harm and emotional regulation, and neurodiversity</li>
+              </ul>
+            </li>
+            <li className="care-card">
+              <span className="care-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28"><circle cx="5" cy="12" r="2.5" /><circle cx="19" cy="5" r="2.5" /><circle cx="19" cy="19" r="2.5" /><path d="M7.2 11 16.8 6M7.2 13l9.6 5" /></svg>
+              </span>
+              <h3>Working with the network</h3>
+              <ul>
+                <li>Clinical input to education (PEP) meetings and placement planning</li>
+                <li>A clinical voice in multi-agency reviews</li>
+                <li>Referral to CAMHS and specialist therapy when a child needs direct treatment</li>
+              </ul>
+            </li>
+          </ul>
+          <p className="care-more">
+            <Link href="/how-we-care" className="btn btn-light">
               More about how we care
             </Link>
-          </div>
-          <Quote id="hollies-care" />
+          </p>
         </div>
       </section>
 
+      {/* Sam, 5 Dec 2026: Ofsted logo here, named to The Willows (see
+          OfstedAward), and no link to every home's reports for now. */}
       <section className="section" aria-labelledby="ofsted-title">
-        <div className="wrap">
-          <div className="section-head">
+        <div className="wrap ofsted-feature">
+          <div>
             <h2 id="ofsted-title">Inspected by Ofsted</h2>
             <p>
               Our homes are registered and inspected by Ofsted, and Oak House and Cherry Blossom House are going through
-              registration now. We show each home’s latest result as it stands, with a link to the full reports.
+              registration now. Here is what inspectors said about The Willows.
             </p>
+            <OfstedAward large />
           </div>
-          <div className="quote-row">
+          <div className="quote-stack">
             <Quote id="willows-relationships" />
             <Quote id="willows-aspirations" />
           </div>
-          <p className="center">
-            <Link href="/documents" className="text-link">
-              Ofsted reports for every home
-            </Link>
-          </p>
         </div>
       </section>
 

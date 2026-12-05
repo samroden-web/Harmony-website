@@ -11,12 +11,12 @@ export const FAQS = [
   {
     id: 'ages',
     q: 'Which ages do you care for?',
-    a: 'Our children’s homes care for children aged 8 to 18. Brook House, our supported accommodation, is for young people aged 16 to 18 who are looked after or leaving care.',
+    a: 'Our children’s homes care for children aged 8 to 18. Brook House and Poppy House, our supported accommodation, are for young people aged 16 to 18 who are looked after or leaving care.',
   },
   {
     id: 'how-many',
     q: 'How many children live in each home?',
-    a: 'Our children’s homes care for up to three children each, and Cherry Blossom House is a solo home for one young person. Oak House can also be offered as a solo home where there is local need. Brook House has room for up to six young people, each with their own room.',
+    a: 'Our children’s homes care for up to three children each, and Cherry Blossom House is a solo home for one young person. Oak House can also be offered as a solo home where there is local need. Brook House and Poppy House each have room for up to six young people, each with their own room.',
   },
   {
     id: 'where',

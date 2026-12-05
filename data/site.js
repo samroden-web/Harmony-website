@@ -87,6 +87,7 @@ export const FOOTER_NAV = [
       { href: '/our-homes/oak-house', label: 'Oak House' },
       { href: '/our-homes/cherry-blossom-house', label: 'Cherry Blossom House' },
       { href: '/our-homes/brook-house', label: 'Brook House' },
+      { href: '/our-homes/poppy-house', label: 'Poppy House' },
     ],
   },
   {

@@ -1818,3 +1818,162 @@ address {
 .ofsted-award:hover .ofsted-award-text strong {
   text-decoration: underline;
 }
+
+/* Homepage: four-column home grid (two rows of cards) */
+.home-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+@media (max-width: 1100px) {
+  .home-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .home-grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Planned home card: no photo yet */
+.planned-card-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--tint);
+  overflow: hidden;
+}
+.planned-card-ring {
+  position: absolute;
+  width: 70%;
+  aspect-ratio: 1;
+  right: -14%;
+  bottom: -30%;
+  border: 14px solid var(--yellow);
+  border-radius: 50%;
+  opacity: 0.85;
+}
+.planned-card .home-card-title {
+  color: var(--purple-ink);
+}
+
+/* Therapeutic care band (homepage). Text on purple is white only:
+   yellow on this purple is 4.4:1 and is not used for text. */
+.care-band {
+  background: var(--purple);
+  color: var(--white);
+}
+.care-band h2,
+.care-band h3 {
+  color: var(--white);
+}
+.care-head {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+  margin-bottom: 36px;
+}
+.care-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.care-lead {
+  font-size: 1.12rem;
+  max-width: 60ch;
+}
+.care-band .quote {
+  color: var(--ink);
+}
+.care-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.care-card {
+  background: var(--white);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+.care-band .care-card h3 {
+  color: var(--purple-ink);
+  font-size: 1.15rem;
+  margin: 12px 0 10px;
+}
+.care-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--yellow-soft);
+}
+.care-icon svg {
+  fill: none;
+  stroke: var(--purple);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.care-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.care-card li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+.care-card li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.6em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--yellow);
+}
+.care-more {
+  margin: 28px 0 0;
+}
+@media (max-width: 900px) {
+  .care-head,
+  .care-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Ofsted feature (homepage) */
+.ofsted-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+}
+.quote-stack {
+  display: grid;
+  gap: 16px;
+}
+.ofsted-award-large {
+  padding: 16px 20px;
+  gap: 18px;
+}
+.ofsted-award-large img {
+  width: 104px;
+}
+@media (max-width: 900px) {
+  .ofsted-feature {
+    grid-template-columns: 1fr;
+  }
+}

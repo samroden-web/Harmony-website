@@ -66,7 +66,7 @@ const SECTIONS = [
     title: 'One pathway, through to adult life',
     body: [
       'Because we run solo homes, shared children’s homes and 16+ supported accommodation, a child can move on with us as their needs change, with a planned move to a team who already know them, when they are ready and their placing authority agrees.',
-      'As young people get older, we help them build the practical skills they will need: cooking, budgeting, travelling on their own and looking after a home. At Brook House, our 16+ supported accommodation, this becomes the main focus, with support built around each young person’s pathway plan.',
+      'As young people get older, we help them build the practical skills they will need: cooking, budgeting, travelling on their own and looking after a home. In our 16+ supported accommodation, this becomes the main focus, with support built around each young person’s pathway plan.',
     ],
   },
 ];
