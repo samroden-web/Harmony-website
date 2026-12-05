@@ -75,7 +75,6 @@ export const FOOTER_NAV = [
     links: [
       { href: '/about', label: 'About us' },
       { href: '/how-we-care', label: 'How we care' },
-      { href: '/about#our-team', label: 'Our team' },
       { href: '/careers', label: 'Careers' },
     ],
   },

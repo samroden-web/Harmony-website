@@ -152,11 +152,7 @@ export default async function HomeDetail({ params }) {
             </h2>
             <OfstedStatus home={home} />
             {home.ofsted.urn && <p className="small">Ofsted reference (URN): {home.ofsted.urn}</p>}
-            {home.manager && (
-              <p className="small">
-                {home.manager.role}: {home.manager.name}
-              </p>
-            )}
+            {/* Manager names no longer shown (Sam, 5 Dec 2026: other providers do not name staff). */}
           </aside>
         </div>
       </section>

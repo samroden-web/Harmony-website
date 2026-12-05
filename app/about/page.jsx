@@ -1,125 +1,203 @@
 import Link from 'next/link';
-import PageHero from '@/components/PageHero';
-import PersonCard from '@/components/PersonCard';
+import Photo from '@/components/Photo';
+import Pathway from '@/components/Pathway';
 import CtaBand from '@/components/CtaBand';
-import { PEOPLE } from '@/data/people';
 import { SITE } from '@/data/site';
 
 export const metadata = {
   title: 'About us',
   description:
-    'Harmony Childcare Residential Homes runs small children’s homes and 16+ supported accommodation in Staffordshire. Our values, our purpose and our team.',
+    'Harmony runs therapeutic children’s homes, solo homes and 16+ supported accommodation in Staffordshire. Who we care for, what we believe and how we are organised.',
 };
 
-// Values rewritten from the old About page in plain English (InSynch audit:
-// "be a little less formal"). Same substance, nothing added.
+// Rebuilt 5 Dec 2026 (Sam: too much blank space, little design; bring in the
+// homepage content; drop named staff if other providers do not name them).
+//
+// Named staff removed. Checked 5 Dec 2026: Amegreen, Heart & Home and Stepping
+// Stones name only founders or directors, never managers or care staff. Roles
+// are described instead. data/people.js is kept, unused, in case Sam wants
+// named directors back later. Registered Managers' names are also no longer
+// shown on the home pages (they are in each home's Ofsted report).
+//
+// This page is the "who we are" page; practice detail stays on How we care, so
+// the two do not repeat each other or the homepage word for word.
+
+const NEEDS = [
+  'Children who have experienced trauma, neglect or loss',
+  'Children who have had several placement moves or breakdowns',
+  'Emotional and behavioural needs, and difficulty managing feelings',
+  'Some children with learning needs',
+  'Complex needs that call for a solo home and one-to-one care',
+  'Young people aged 16 to 18 getting ready to live independently',
+];
+
 const VALUES = [
-  {
-    title: 'Every child is more than their difficulties',
-    text: 'We see the whole child: their interests, strengths and hopes, not only the reasons they came into care.',
-  },
-  {
-    title: 'Education matters',
-    text: 'Every child has the right to an education, and we help each one attend, settle and make progress.',
-  },
-  {
-    title: 'Good role models',
-    text: 'Our staff show children what healthy routines, respect and kindness look like, every day.',
-  },
-  {
-    title: 'Skills for life',
-    text: 'From cooking a meal to managing money, we help young people build the skills they will need as adults.',
-  },
-  {
-    title: 'Children have a voice',
-    text: 'Children help shape how their home is run, know their rights and know how to raise a concern.',
-  },
-  {
-    title: 'Family and belonging',
-    text: 'We help children stay in touch with the people who matter to them, in line with their care plan.',
-  },
+  { title: 'More than their difficulties', text: 'We see the whole child: their interests, strengths and hopes, not only the reasons they came into care.' },
+  { title: 'Education matters', text: 'Every child has the right to an education, and we help each one attend, settle and make progress.' },
+  { title: 'Good role models', text: 'Our staff show children what healthy routines, respect and kindness look like, every day.' },
+  { title: 'Skills for life', text: 'From cooking a meal to managing money, we help young people build the skills they will need as adults.' },
+  { title: 'A voice that counts', text: 'Children help shape how their home is run, know their rights and know how to raise a concern.' },
+  { title: 'Family and belonging', text: 'We help children stay in touch with the people who matter to them, in line with their care plan.' },
+];
+
+// Roles only (no names). From data room 5.2 Service Models and 5.1 Clinical
+// Model. Hours, costs and the clinical provider's name are not shown.
+const ROLES = [
+  { title: 'A team for every home', text: 'Each children’s home is led by its own Registered Manager and Deputy Manager, with a permanent care team who get to know every child.' },
+  { title: 'Clinical psychology', text: 'A qualified clinical psychologist works with each children’s home team every month, on reflective practice and every child’s plans.' },
+  { title: '16+ service managers', text: 'Our supported accommodation has its own service managers, so young people aged 16 to 18 get support built for their stage.' },
+  { title: 'Senior oversight', text: 'Our Responsible Individual and operations team oversee care quality, safeguarding and placements across every home, and our link with Ofsted.' },
 ];
 
 export default function AboutPage() {
-  const leadership = PEOPLE.filter((p) => p.group === 'leadership');
-  const managers = PEOPLE.filter((p) => p.group === 'managers');
   return (
     <>
-      <PageHero kicker="About us" title="Small homes, built around each child">
-        <p>
-          Harmony Childcare Residential Homes cares for children and young people who cannot live with their families. We
-          run small children’s homes for children aged 8 to 18, and supported accommodation for young people aged 16 to 18
-          who are looked after or leaving care. All of our homes are in {SITE.region}.
-        </p>
-      </PageHero>
-
-      <section className="section">
-        <div className="wrap prose-block">
-          <h2>Who we care for</h2>
-          <p>
-            Most of the children we look after have had a difficult start in life. Many have experienced trauma, loss or
-            several placement moves, and some find it hard to manage their feelings and behaviour. Some also have learning
-            needs.
-          </p>
-          <p>
-            We offer medium and long-term homes. Because each children’s home has no more than three children, we can take
-            care over who lives together, and every child gets the time and attention they need.
-          </p>
+      <section className="ab-hero">
+        <div className="wrap ab-hero-grid">
+          <div>
+            <p className="kicker">About us</p>
+            <h1>Small homes, built around each child</h1>
+            <p className="ab-lead">
+              Harmony cares for children and young people who cannot live with their families. We run small therapeutic
+              children’s homes, solo homes for children who need one-to-one care, and 16+ supported accommodation, all in{' '}
+              {SITE.region}.
+            </p>
+            <p className="ab-lead">
+              Our homes are small on purpose. With no more than three children in a shared home, staff have the time to
+              understand each child and help them feel safe enough to move forward.
+            </p>
+          </div>
+          <div className="ab-hero-photo">
+            <Photo
+              src="/images/homes/the-willows/photo-8848.webp"
+              alt="A bright lounge at The Willows with doors to the garden"
+              sizes="(max-width: 900px) 100vw, 45vw"
+              priority
+            />
+          </div>
+        </div>
+        <div className="wrap">
+          <ul className="ab-facts" aria-label="Harmony at a glance">
+            <li>
+              <span className="ab-fact-big">3</span>
+              <span>children at most in each shared home</span>
+            </li>
+            <li>
+              <span className="ab-fact-big">8 to 18</span>
+              <span>ages in our children’s homes</span>
+            </li>
+            <li>
+              <span className="ab-fact-big">16+</span>
+              <span>supported accommodation for care leavers</span>
+            </li>
+            <li>
+              <span className="ab-fact-big">Monthly</span>
+              <span>clinical psychology input in every children’s home</span>
+            </li>
+          </ul>
         </div>
       </section>
 
-      <section className="section section-tint" aria-labelledby="values-title">
+      <section className="section section-tint" aria-labelledby="who-title">
+        <div className="wrap ab-split">
+          <div>
+            <h2 id="who-title">Who we care for</h2>
+            <p>
+              Most of the children we look after have had a difficult start in life. Many come to us after other
+              placements have broken down. We take care over who lives together, and we only offer a place when we believe
+              it is right for the child and for the children already living in the home.
+            </p>
+            <p>
+              We offer medium and long-term homes, and we plan for moving on from the start.
+            </p>
+            <Link href="/referrals" className="text-link">
+              How referrals work
+            </Link>
+          </div>
+          <ul className="ab-needs">
+            {NEEDS.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="ab-pathway-title">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="kicker">One pathway</p>
+            <h2 id="ab-pathway-title">A home for each stage</h2>
+            <p>
+              Because we have homes at each stage, a child can move on with us as their needs change, to a team who
+              already know them, when they are ready and their placing authority agrees.
+            </p>
+          </div>
+          <Pathway />
+        </div>
+      </section>
+
+      <section className="section ab-values-band" aria-labelledby="values-title">
         <div className="wrap">
           <div className="section-head">
             <h2 id="values-title">What we believe</h2>
           </div>
-          <ul className="card-grid">
-            {VALUES.map((v) => (
-              <li key={v.title} className="card">
+          <ol className="ab-values">
+            {VALUES.map((v, i) => (
+              <li key={v.title}>
+                <span className="ab-value-num" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
                 <h3>{v.title}</h3>
                 <p>{v.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="org-title">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="org-title">How we are organised</h2>
+            <p>
+              Every home has its own team, and every team is backed by clinical and senior support.{' '}
+              <Link href="/how-we-care">See how we care</Link>.
+            </p>
+          </div>
+          <ul className="ab-roles">
+            {ROLES.map((r) => (
+              <li key={r.title}>
+                <h3>{r.title}</h3>
+                <p>{r.text}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="section" id="our-team" aria-labelledby="team-title">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="team-title">Our team</h2>
-            <p>
-              Each children’s home has a Registered Manager, a Deputy Manager and its own permanent care team, supported by
-              our central team.
-            </p>
-          </div>
-          <h3 className="sub-head">Leadership</h3>
-          <div className="people-grid">
-            {leadership.map((p) => (
-              <PersonCard key={p.id} person={p} />
-            ))}
-          </div>
-          <h3 className="sub-head">Registered Managers</h3>
-          <div className="people-grid">
-            {managers.map((p) => (
-              <PersonCard key={p.id} person={p} />
-            ))}
-          </div>
-          <p>
-            Want to join us? <Link href="/careers">See our roles</Link>.
-          </p>
-        </div>
-      </section>
-
-      <section className="section section-tint">
-        <div className="wrap prose-block">
-          <h2>Registration</h2>
-          <p>
-            {SITE.legalName} (company number {SITE.companyNumber}) is the registered provider for each of our homes. Our
-            children’s homes are registered with Ofsted under the Children’s Homes (England) Regulations 2015, and Brook
-            House is registered as supported accommodation. You can read each home’s latest Ofsted position on our{' '}
-            <Link href="/documents">Ofsted reports page</Link>.
-          </p>
+      <section className="section section-tint" aria-labelledby="reg-title">
+        <div className="wrap ab-reg">
+          <h2 id="reg-title">Registration</h2>
+          <dl className="ab-reg-list">
+            <div>
+              <dt>Registered provider</dt>
+              <dd>
+                {SITE.legalName}, company number {SITE.companyNumber}
+              </dd>
+            </div>
+            <div>
+              <dt>Children’s homes</dt>
+              <dd>Each registered with Ofsted under the Children’s Homes (England) Regulations 2015</dd>
+            </div>
+            <div>
+              <dt>16+ supported accommodation</dt>
+              <dd>Registered with Ofsted as one service, Harmony 16+ Supported Accommodation</dd>
+            </div>
+            <div>
+              <dt>Registered office</dt>
+              <dd>{SITE.registeredOffice}</dd>
+            </div>
+          </dl>
         </div>
       </section>
 

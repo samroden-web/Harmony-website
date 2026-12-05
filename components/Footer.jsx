@@ -38,7 +38,7 @@ export default function Footer() {
         <div className="footer-legal-inner">
         <p>
           {SITE.legalName}. Registered in England and Wales, company number {SITE.companyNumber}. Registered office:{' '}
-          {SITE.registeredOffice}. Our homes are registered with and inspected by Ofsted.
+          {SITE.registeredOffice}. Our open homes are registered with and inspected by Ofsted; new homes open once registered.
         </p>
         <ul>
           {LEGAL_NAV.map((l) => (

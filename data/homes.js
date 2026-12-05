@@ -1231,7 +1231,9 @@ export const HOMES = [
     manager: null,
     opening: true,
     openingNote: 'Opening soon',
-    hero: { src: '/images/homes/poppy-house/front.webp', alt: 'The front of Poppy House, a large semi-detached red-brick and render house' },
+    // Sam (5 Dec 2026): lead with the dressed family room; the card keeps the front.
+    hero: { src: '/images/homes/poppy-house/dressed-family-room.webp', alt: 'The open-plan kitchen and family room at Poppy House, shown furnished' },
+    card: { src: '/images/homes/poppy-house/front.webp', alt: 'The front of Poppy House' },
     summary:
       'A newly renovated house in Stafford, being set up as our second 16+ supported home, a few doors from Brook House.',
     glance: [

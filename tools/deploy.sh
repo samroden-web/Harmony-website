@@ -21,9 +21,16 @@ echo "== build"
 NEXT_TELEMETRY_DISABLED=1 npm run -s build
 
 echo "== serve"
+# Stop any server left over from an earlier run first. `npx next start` runs a
+# child next-server process that killing npx does not stop, so a second deploy
+# in the same Codespace found the old server still holding port 3100, serving
+# the previous build, and every page check failed (5 Dec 2026).
+pkill -f next-server 2>/dev/null || true
+pkill -f "next start -p 3100" 2>/dev/null || true
+sleep 1
 npx next start -p 3100 > /tmp/harmony-server.log 2>&1 &
 SERVER=$!
-trap 'kill $SERVER 2>/dev/null || true' EXIT
+trap 'kill $SERVER 2>/dev/null || true; pkill -f next-server 2>/dev/null || true' EXIT
 for i in $(seq 1 30); do curl -sf http://localhost:3100/ > /dev/null && break; sleep 1; done
 
 echo "== checks"

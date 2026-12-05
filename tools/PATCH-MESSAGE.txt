@@ -1,6 +1,19 @@
-Homepage round 2: Poppy House and Burton, Ofsted logo, therapeutic care redesign, Poppy dressed photos and plans (5 December 2026)
+Homepage round 2 and About page: Poppy House and Burton, Ofsted logo, therapeutic care redesign, Poppy dressed photos and plans (5 December 2026)
 
 What changed
+- deploy.sh: stops any leftover Next server before serving, and on exit.
+  A second deploy in the same Codespace was checking the previous build.
+- About page rebuilt: photo hero, four at-a-glance facts, who we care for
+  (with a needs list), the care pathway, values on a purple band, how we are
+  organised (roles, not names) and a registration panel.
+- Named staff removed from About and from each home page. Checked 5 Dec 2026:
+  Amegreen, Heart & Home and Stepping Stones name only founders or
+  directors. data/people.js kept, unused. Footer "Our team" link removed.
+- Poppy House page now leads with the dressed family room; its homepage
+  card keeps the front of the house.
+- Footer: "Our open homes are registered with and inspected by Ofsted; new
+  homes open once registered" (Oak House and Cherry Blossom House are not yet
+  registered).
 - Poppy House: Sam's dressed images replace the empty family room, two
   bedrooms and decking; undressed kitchen, utility, reception and bedroom
   photos removed (deleted files are removed by the deploy block). Captions say
