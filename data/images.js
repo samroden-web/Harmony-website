@@ -209,15 +209,23 @@ export const IMAGE_SIZES = {
     "w": 1600,
     "h": 1067
   },
+  "/images/homes/poppy-house/dressed-bedroom-1.webp": {
+    "w": 1448,
+    "h": 1086
+  },
+  "/images/homes/poppy-house/dressed-bedroom-2.webp": {
+    "w": 1448,
+    "h": 1086
+  },
+  "/images/homes/poppy-house/dressed-decking.webp": {
+    "w": 1448,
+    "h": 1086
+  },
+  "/images/homes/poppy-house/dressed-family-room.webp": {
+    "w": 1448,
+    "h": 1086
+  },
   "/images/homes/poppy-house/front.webp": {
-    "w": 1024,
-    "h": 652
-  },
-  "/images/homes/poppy-house/photo-01.webp": {
-    "w": 1024,
-    "h": 652
-  },
-  "/images/homes/poppy-house/photo-02.webp": {
     "w": 1024,
     "h": 652
   },
@@ -225,31 +233,7 @@ export const IMAGE_SIZES = {
     "w": 1024,
     "h": 652
   },
-  "/images/homes/poppy-house/photo-04.webp": {
-    "w": 1024,
-    "h": 652
-  },
   "/images/homes/poppy-house/photo-05.webp": {
-    "w": 1024,
-    "h": 652
-  },
-  "/images/homes/poppy-house/photo-06.webp": {
-    "w": 1024,
-    "h": 652
-  },
-  "/images/homes/poppy-house/photo-08.webp": {
-    "w": 1024,
-    "h": 652
-  },
-  "/images/homes/poppy-house/photo-09.webp": {
-    "w": 1024,
-    "h": 652
-  },
-  "/images/homes/poppy-house/photo-12.webp": {
-    "w": 1024,
-    "h": 652
-  },
-  "/images/homes/poppy-house/photo-14.webp": {
     "w": 1024,
     "h": 652
   },
@@ -258,10 +242,6 @@ export const IMAGE_SIZES = {
     "h": 652
   },
   "/images/homes/poppy-house/photo-21.webp": {
-    "w": 1024,
-    "h": 652
-  },
-  "/images/homes/poppy-house/photo-22.webp": {
     "w": 1024,
     "h": 652
   },
@@ -388,6 +368,14 @@ export const IMAGE_SIZES = {
   "/images/plans/oak-house-floor1.webp": {
     "w": 791,
     "h": 399
+  },
+  "/images/plans/poppy-house-1st-floor.webp": {
+    "w": 970,
+    "h": 660
+  },
+  "/images/plans/poppy-house-ground-floor.webp": {
+    "w": 1460,
+    "h": 640
   },
   "/images/plans/the-hollies-1st-floor.webp": {
     "w": 626,

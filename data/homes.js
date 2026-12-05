@@ -1216,8 +1216,9 @@ export const HOMES = [
   {
     // Poppy House (39 Rising Brook): Sam, 5 Dec 2026. Six-bed 16+ home after
     // works; photos are the Rightmove sale listing (agent logo cropped off),
-    // taken before our works, and say so. No floor plan or tour until the
-    // works are done, because the layout is changing. Opening date TBC.
+    // taken before our works, and say so, plus Sam's dressed images. Floor
+    // plans are the proposed layout. No tour until the works are done.
+    // Opening date TBC.
     slug: 'poppy-house',
     name: 'Poppy House',
     town: 'Stafford',
@@ -1236,7 +1237,7 @@ export const HOMES = [
     glance: [
       { big: '6', label: 'young people, each with their own room' },
       { big: '16 to 18', label: 'looked after and care leavers' },
-      { big: 'New', label: 'kitchen and bathrooms' },
+      { big: '4', label: 'bedrooms with en-suite shower rooms' },
       { big: 'Long', label: 'rear garden with decking' },
     ],
     aboutTitle: 'Our second 16+ home in Stafford',
@@ -1247,7 +1248,9 @@ export const HOMES = [
     features: [
       'Room for up to six young people',
       'Open-plan kitchen and family room with doors to the garden',
-      'Newly fitted kitchen and bathroom',
+      'Four en-suite bedrooms, plus a shared bathroom',
+      'Ground-floor bedroom in a new extension',
+      'Newly fitted kitchen',
       'A key worker for every young person',
       'Long private rear garden with decking',
       'Off-road parking',
@@ -1262,23 +1265,25 @@ export const HOMES = [
     ofsted: SUPPORTED_OFSTED,
     photos: [
       { id: 'front', src: '/images/homes/poppy-house/front.webp', cap: 'Front of Poppy House', cat: 'Outside' },
-      { id: '22', src: '/images/homes/poppy-house/photo-22.webp', cap: 'Decking off the kitchen', cat: 'Outside' },
+      { id: 'ddeck', src: '/images/homes/poppy-house/dressed-decking.webp', cap: 'Decking and patio off the kitchen, shown furnished', cat: 'Outside' },
       { id: '21', src: '/images/homes/poppy-house/photo-21.webp', cap: 'Long rear garden', cat: 'Outside' },
       { id: '03', src: '/images/homes/poppy-house/photo-03.webp', cap: 'Rear garden', cat: 'Outside' },
-      { id: '01', src: '/images/homes/poppy-house/photo-01.webp', cap: 'Open-plan kitchen and family room', cat: 'Living spaces' },
-      { id: '02', src: '/images/homes/poppy-house/photo-02.webp', cap: 'Kitchen', cat: 'Living spaces' },
-      { id: '08', src: '/images/homes/poppy-house/photo-08.webp', cap: 'Kitchen island', cat: 'Living spaces' },
-      { id: '09', src: '/images/homes/poppy-house/photo-09.webp', cap: 'Utility room', cat: 'Living spaces' },
-      { id: '04', src: '/images/homes/poppy-house/photo-04.webp', cap: 'Front reception room', cat: 'Living spaces' },
-      { id: '06', src: '/images/homes/poppy-house/photo-06.webp', cap: 'Bay-fronted reception room', cat: 'Living spaces' },
+      { id: 'dfam', src: '/images/homes/poppy-house/dressed-family-room.webp', cap: 'Open-plan kitchen and family room, shown furnished', cat: 'Living spaces' },
       { id: '05', src: '/images/homes/poppy-house/photo-05.webp', cap: 'Hallway', cat: 'Living spaces' },
-      { id: '12', src: '/images/homes/poppy-house/photo-12.webp', cap: 'Bedroom', cat: 'Bedrooms' },
-      { id: '14', src: '/images/homes/poppy-house/photo-14.webp', cap: 'Bedroom', cat: 'Bedrooms' },
+      { id: 'dbed1', src: '/images/homes/poppy-house/dressed-bedroom-1.webp', cap: 'Bedroom, shown furnished', cat: 'Bedrooms' },
+      { id: 'dbed2', src: '/images/homes/poppy-house/dressed-bedroom-2.webp', cap: 'Bay-fronted bedroom, shown furnished', cat: 'Bedrooms' },
       { id: '18', src: '/images/homes/poppy-house/photo-18.webp', cap: 'Bathroom', cat: 'Bathrooms' },
     ],
-    photosNote: 'Photos taken before our works. Some rooms are being reconfigured to make six bedrooms, so the layout will change.',
-    floors: [],
-    floorsNote: null,
+    // Sam, 5 Dec 2026: his dressed images replace the empty family room and two
+    // bedrooms; undressed bedrooms, kitchen, utility and reception photos removed.
+    photosNote: 'Some rooms are shown furnished to illustrate how they will look. Photos were taken before our works, and some rooms are being reconfigured to make six bedrooms, so the layout will change.',
+    // Proposed layout (Carbonwise tender docs, 19 Nov 2026), cropped to the two
+    // floors: the drawing's title block (street address, file path) is left off.
+    floors: [
+      { name: 'Ground floor', img: { src: '/images/plans/poppy-house-ground-floor.webp' } },
+      { name: 'First floor', img: { src: '/images/plans/poppy-house-1st-floor.webp' } },
+    ],
+    floorsNote: 'Proposed layout after our works, including the new extension. Approximate, for illustration only and not to scale; the finished layout may change.',
   },
 ];
 

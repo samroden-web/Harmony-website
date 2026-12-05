@@ -1,6 +1,13 @@
-Homepage round 2: Poppy House and Burton, Ofsted logo, therapeutic care redesign (5 December 2026)
+Homepage round 2: Poppy House and Burton, Ofsted logo, therapeutic care redesign, Poppy dressed photos and plans (5 December 2026)
 
 What changed
+- Poppy House: Sam's dressed images replace the empty family room, two
+  bedrooms and decking; undressed kitchen, utility, reception and bedroom
+  photos removed (deleted files are removed by the deploy block). Captions say
+  "shown furnished". Floor plans added from the proposed layout (Carbonwise
+  tender docs, 19 Nov 2026): six bedrooms, four en-suite, new ground-floor
+  extension; title block with the street address left off.
+- Hero: small "Latest Ofsted inspection" label above The Willows badge (Sam).
 - Poppy House (39 Rising Brook) added as our second 16+ home: its own page,
   card, footer link, pathway link, FAQs and referrals copy. Photos are the
   Rightmove sale listing with the agent logo cropped off, captioned as taken
@@ -24,5 +31,5 @@ What changed
 
 Still open
 - Download the official Good logo for The Willows from logos.ofsted.gov.uk.
-- Poppy House opening date (TBC) and dressed photos once works are done.
+- Poppy House opening date (TBC), and a Viewber shoot and 360 tour once works are done.
 - Independence stage wording: support after 18.

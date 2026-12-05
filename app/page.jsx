@@ -44,7 +44,7 @@ export default function HomePage() {
             <p className="hero-call">
               Placement enquiries: <a href={`tel:${CONTACT.referrals.tel}`}>{CONTACT.referrals.phone}</a>
             </p>
-            <OfstedAward />
+            <OfstedAward label="Latest Ofsted inspection" />
           </div>
           <div className="hero-media">
             <Photo

@@ -1977,3 +1977,18 @@ address {
     grid-template-columns: 1fr;
   }
 }
+
+.ofsted-award-wrap {
+  margin-top: 22px;
+}
+.ofsted-award-wrap .ofsted-award {
+  margin-top: 6px;
+}
+.ofsted-award-label {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}

@@ -22,12 +22,15 @@ import { getHome } from '@/data/homes';
 // Remove the logo if The Willows is re-inspected and the grade changes.
 const LOGO = '/images/ofsted/good-the-willows.png';
 
-export default function OfstedAward({ slug = 'the-willows', large = false }) {
+// label: small heading above the badge. Sam (5 Dec 2026) asked for one so the
+// hero does not read as singling out one home. "Latest inspection" is accurate:
+// The Willows (July 2026) is our most recent graded inspection.
+export default function OfstedAward({ slug = 'the-willows', large = false, label = null }) {
   const home = getHome(slug);
   const o = home?.ofsted;
   if (!o || o.tone !== 'good') return null;
   const hasLogo = fs.existsSync(path.join(process.cwd(), 'public', LOGO));
-  return (
+  const badge = (
     <a className={`ofsted-award${large ? ' ofsted-award-large' : ''}`} href={o.url} target="_blank" rel="noopener">
       {hasLogo && (
         // Fixed-size official artwork; plain img so it is never resampled or cropped.
@@ -41,5 +44,12 @@ export default function OfstedAward({ slug = 'the-willows', large = false }) {
         </span>
       </span>
     </a>
+  );
+  if (!label) return badge;
+  return (
+    <div className="ofsted-award-wrap">
+      <p className="ofsted-award-label">{label}</p>
+      {badge}
+    </div>
   );
 }
