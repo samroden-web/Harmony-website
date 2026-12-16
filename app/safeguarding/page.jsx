@@ -19,12 +19,12 @@ export default function SafeguardingPage() {
           <div className="prose-block">
             <h2>How we keep children safe</h2>
             <ul className="tick-list">
-              <li>Safer recruitment, including enhanced DBS checks and references for every member of staff</li>
-              <li>Safeguarding training for all staff, refreshed regularly</li>
-              <li>An up-to-date risk assessment and plan for every child</li>
+              <li>Safer recruitment, including enhanced DBS checks and references for every member of our team</li>
+              <li>Safeguarding training for everyone, refreshed regularly</li>
+              <li>An up-to-date risk assessment and plan for every child and young person</li>
               <li>Close work with social workers, the police and local safeguarding partners</li>
               <li>Independent visits to each children’s home every month, as the regulations require</li>
-              <li>Children know how to raise a worry, and have access to independent advocates</li>
+              <li>Children and young people know how to raise a worry, and have access to independent advocates</li>
             </ul>
           </div>
           <aside className="panel panel-alert" aria-labelledby="worried-title">
@@ -35,7 +35,7 @@ export default function SafeguardingPage() {
               <strong>If a child is in immediate danger, call 999.</strong>
             </p>
             <p>
-              If you are worried about a child living in one of our homes, call us on{' '}
+              If you are worried about a child or young person living in one of our homes, call us on{' '}
               <a href={`tel:${CONTACT.referrals.tel}`}>{CONTACT.referrals.phone}</a> and ask for the manager on duty. You can
               also contact the child’s local authority children’s services, or {OUTSIDE_HELP.ofsted.name} on{' '}
               <a href={`tel:${OUTSIDE_HELP.ofsted.tel}`}>{OUTSIDE_HELP.ofsted.phone}</a>.

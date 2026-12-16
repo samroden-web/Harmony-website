@@ -25,9 +25,15 @@ export default function PrivacyPage() {
 
           <h2>This website</h2>
           <p>
-            This website does not use cookies, analytics or tracking tools, and it has no forms. Our hosting provider keeps
+            This website does not use advertising cookies, analytics or tracking tools. Our hosting provider keeps
             short-term technical logs (such as IP addresses) to run the site securely.
           </p>
+          <p>
+            Our referral, contact and CV forms do not store anything on the website. When you press send, your own email
+            app opens with your answers filled in, and nothing reaches us until you send that email. Referrers should use
+            their secure work email and give initials rather than a child’s full name.
+          </p>
+          <p>Our 360° tours are hosted by Immoviewer, and open on their website.</p>
 
           <h2>Information we hold</h2>
           <ul className="tick-list">
@@ -80,7 +86,7 @@ export default function PrivacyPage() {
             </a>
             .
           </p>
-          <p className="small">Last updated November 2026.</p>
+          <p className="small">Last updated December 2026.</p>
         </div>
       </section>
     </>

@@ -1,62 +1,54 @@
-Homepage, About, Our homes, How we care, Referrals and Careers: Poppy House and Burton, Ofsted logo, therapeutic care redesign, Poppy dressed photos and plans (5 December 2026)
+Bring Nusrat and Lyndsay's content into the site (16 Dec 2026)
 
-What changed
-- Our homes: one grid of all seven (incl. planned Burton) with filters, no
-  Ofsted boxes on cards, compact header with counts taken from the data.
-- Home pages lead with the same photo as their card; galleries open with it.
-  Hollies, Willows and Oak lead with garden views; Poppy with the dressed
-  family room.
-- Homepage hero photo top-aligned so it sits above the fold on laptops.
-- About: photo strip, icons on values and roles, "1 to 3 children" fact.
-- How we care, Referrals and Careers rebuilt (photo heroes, icon cards, the
-  clinical cycle, placement types, roles as cards, how to apply). Shared
-  Icon and PhotoHero components. Careers roles now include Cannock.
-- Safeguarding: framed photos on the Willows dining wall blurred; that photo
-  no longer used on the homepage or Careers (Oak dining room instead).
-- Ofsted page: title and intro no longer say every home is registered; the
-  16+ homes link to the service's Ofsted page, not "reports for Poppy House".
-- deploy.sh: stops any leftover Next server before serving, and on exit.
-  A second deploy in the same Codespace was checking the previous build.
-- About page rebuilt: photo hero, four at-a-glance facts, who we care for
-  (with a needs list), the care pathway, values on a purple band, how we are
-  organised (roles, not names) and a registration panel.
-- Named staff removed from About and from each home page. Checked 5 Dec 2026:
-  Amegreen, Heart & Home and Stepping Stones name only founders or
-  directors. data/people.js kept, unused. Footer "Our team" link removed.
-- Poppy House page now leads with the dressed family room; its homepage
-  card keeps the front of the house.
-- Footer: "Our open homes are registered with and inspected by Ofsted; new
-  homes open once registered" (Oak House and Cherry Blossom House are not yet
-  registered).
-- Poppy House: Sam's dressed images replace the empty family room, two
-  bedrooms and decking; undressed kitchen, utility, reception and bedroom
-  photos removed (deleted files are removed by the deploy block). Captions say
-  "shown furnished". Floor plans added from the proposed layout (Carbonwise
-  tender docs, 19 Nov 2026): six bedrooms, four en-suite, new ground-floor
-  extension; title block with the street address left off.
-- Hero: small "Latest Ofsted inspection" label above The Willows badge (Sam).
-- Poppy House (39 Rising Brook) added as our second 16+ home: its own page,
-  card, footer link, pathway link, FAQs and referrals copy. Photos are the
-  Rightmove sale listing with the agent logo cropped off, captioned as taken
-  before our works. No floor plan or 360 tour until the layout is finished.
-- Burton upon Trent shown as a "Planned" 16+ home: a card only, no page and
-  no photo, because no property is secured yet (PLANNED in data/homes.js).
-- Homepage "Our homes": seven cards in two rows of four, without the Ofsted
-  boxes. Ofsted is still shown on each home page and the Our homes page.
-- 16+ supported accommodation now shows Ofsted registration at service level
-  (Harmony 16+ Supported Accommodation, URN 2763061) for Brook House and
-  Poppy House. No grade is claimed; the first-inspection detail is removed.
-- Ofsted Good Provider logo shown beside "The Willows is rated Good by
-  Ofsted", in the hero and in the Ofsted section. Uses the old site's copy of
-  the official artwork; replace with the copy downloaded for URN 2799023.
-- Ofsted section redesigned; the link to every home's reports removed for now.
-- Therapeutic care section redesigned as a purple band with three cards:
-  understanding each child, supporting the team, working with the network.
-- Checks: 6 homes and 6 document entries expected; floors may be empty only
-  for an opening home; the opening-without-URN rule applies to children's
-  homes only.
+Nusrat and Lyndsay rebuilt the site in their own Claude version. Sam: "lets try
+and move everything from theirs onto ours that we think should move", then
+discuss the rest with them.
 
-Still open
-- Download the official Good logo for The Willows from logos.ofsted.gov.uk.
-- Poppy House opening date (TBC), and a Viewber shoot and 360 tour once works are done.
-- Independence stage wording: support after 18.
+Moved across
+- Home pages: their richer copy (summary, at a glance, about, key features, who
+  it's for, area), a "Meet the manager" note, young people's stories (Hollies,
+  Brook, Willows) or illustrations (others), a trust band, a fact sheet PDF and
+  "Make a referral online". Layout is a hybrid: ours (hero, gallery, plans,
+  Ofsted) plus their sections.
+- Online forms: referral (initials and case ref only), contact and CV. They open
+  the visitor's own email with the answers filled in; nothing is stored or
+  posted by the site.
+- Careers rebuilt with their content: stats, training, support, a day on shift,
+  career path, role finder, how to apply, CV form, FAQs. New printable job
+  description pages at /careers/<role>.
+- Application form: their PDF, rebuilt in Harmony branding as a fillable PDF
+  (tools/appform.py). Changes: Attendance section removed (absence history is a
+  health question, barred before offer by Equality Act s.60; belongs in the
+  post-offer questionnaire); "guaranteed interview" line left out; disqualification cites the Disqualification from
+  Caring for Children (England) Regulations 2002, not the Childcare 2018
+  regulations; return address enquiries@harmonycrh.co.uk.
+- Fact sheets: one-page PDFs built from our own data (tools/factsheets.mjs), not
+  their PDFs, which name the clinical provider.
+- Homepage: "since 2017" line, outcomes band, "We only run Ofsted-registered
+  homes" note, trust band.
+- About: our story, leadership (Richard, Sam, Nusrat, Lyndsay, their bios), wider
+  needs list, 16 to 17 facts.
+- How we care: model of care and PACE; clinical service described in full.
+- Ages now 6 to 17 and 16 to 17; all emails enquiries@harmonycrh.co.uk; Cherry
+  Blossom House "Awaiting registration"; privacy, complaints, safeguarding and
+  accessibility wording merged.
+
+Held back or changed, to discuss with Nusrat and Lyndsay
+- Abacus Psychology not named (Sam's view, to discuss).
+- Council logos shown as text names only.
+- Hollies story initials replaced with changed first names.
+- CV upload: a mailto link cannot attach a file, so the visitor attaches it.
+
+To confirm before go-live
+- Evidence for each outcome figure (50+, 15 months, 70%, 100%).
+- Consent for each story; the Willows story may be identifiable.
+- Managers' and directors' agreement to being named with their bios.
+- En-suites claimed at The Willows and Oak House (Sam checking).
+- Framework memberships (West Midlands, D2N2, CRRAG).
+- Specialist assessment and therapy: their wording is wider than data room 5.1.
+- Application form: their "guaranteed interview" line for disabled applicants
+  is left out, as it implies Disability Confident membership. Add back if
+  Harmony is a member.
+
+Also
+- check:final now allows links to /factsheets/.

@@ -1,19 +1,21 @@
 import Link from 'next/link';
 import PageHero from '@/components/PageHero';
 import { CONTACT, SITE } from '@/data/site';
+import MailForm from '@/components/MailForm';
+import { CONTACT_FORM } from '@/data/forms';
 
 export const metadata = {
   title: 'Contact us',
   description: 'Phone and email for referrals, careers and general enquiries at Harmony Childcare Residential Homes, Stafford.',
 };
 
-// No contact form: there is no endpoint, and a form that silently fails is
-// worse than an email address (standing rule across Sam's sites).
+// Contact form (16 Dec 2026, from Nusrat and Lyndsay's version): email-based,
+// so nothing posts to the website (see components/MailForm.jsx).
 export default function ContactPage() {
   return (
     <>
       <PageHero kicker="Contact" title="Get in touch">
-        <p>Choose the right team below and we will get back to you.</p>
+        <p>Questions about our homes, a placement or working with us? Call the right team, or send us a message below and we will get back to you within two working days.</p>
       </PageHero>
       <section className="section">
         <div className="wrap contact-cards contact-cards-3">
@@ -69,7 +71,19 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-      <section className="section section-tint">
+      <section className="section section-tint" aria-labelledby="msg-title">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="msg-title">Send us a message</h2>
+            <p>
+              To make a referral, please use our <Link href="/referrals#refer-form">referral form</Link>. If a child is at
+              immediate risk, call 999.
+            </p>
+          </div>
+          <MailForm to={CONTACT.general.email} {...CONTACT_FORM} />
+        </div>
+      </section>
+      <section className="section">
         <div className="wrap prose-block">
           <h2>Worried about a child?</h2>
           <p>

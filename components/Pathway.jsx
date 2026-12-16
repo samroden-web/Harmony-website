@@ -26,7 +26,7 @@ const STAGES = [
   },
   {
     title: '16+ supported accommodation',
-    text: 'More independence for young people aged 16 to 18, with support built around their pathway plan.',
+    text: 'More independence for young people aged 16 to 17, with support built around their pathway plan.',
     homes: [
       { slug: 'brook-house', name: 'Brook House' },
       { slug: 'poppy-house', name: 'Poppy House' },

@@ -6,12 +6,12 @@ export const FAQS = [
   {
     id: 'who-refers',
     q: 'Who can make a referral?',
-    a: 'Placements are made by local authorities. If you are a social worker or placement officer, call or email our referrals team and we will talk it through with you. If you are a parent or family member, please speak to your child’s social worker.',
+    a: 'Placements are made by local authorities. If you are a social worker or placement officer, call our referrals team, email us, or use the online referral form, and we will talk it through with you. If you are a parent or family member, please speak to your child’s social worker.',
   },
   {
     id: 'ages',
     q: 'Which ages do you care for?',
-    a: 'Our children’s homes care for children aged 8 to 18. Brook House and Poppy House, our supported accommodation, are for young people aged 16 to 18 who are looked after or leaving care.',
+    a: 'Our children’s homes care for children aged 6 to 17. Brook House and Poppy House, our supported accommodation, are for young people aged 16 to 17 who are looked after or leaving care.',
   },
   {
     id: 'how-many',

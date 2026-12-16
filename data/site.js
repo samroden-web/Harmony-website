@@ -1,16 +1,17 @@
 // Facts about the company and how to reach it. Pages read from here; nothing in
 // this file should be typed into a page by hand.
 //
-// Email addresses: referrals@, careers@ and hello@ do not exist yet. Sam's call
-// (5 Nov 2026): build the site as it should be and track the set-up on the team
-// tracker (Harmony Website - Team Query Tracker), rather than leave gaps. They
-// must all be live before the domain is switched.
+// Email addresses: 16 Dec 2026, all routes use enquiries@harmonycrh.co.uk, the
+// address Nusrat and Lyndsay's version uses (it exists today). The earlier
+// referrals@, careers@ and hello@ plan is dropped.
 
 export const SITE = {
   name: 'Harmony',
   fullName: 'Harmony Childcare Residential Homes',
   legalName: 'Harmony Childcare Residential Homes Ltd',
   companyNumber: '10946489',
+  // Year Harmony started (team version, Dec 2026).
+  founded: 2017,
   // Changed at Companies House on 16 Sep 2026 (the old site still shows Shrewsbury).
   registeredOffice: 'Oakridge Business Centre, Weston Road, Stafford ST16 3RS',
   region: 'Staffordshire',
@@ -24,16 +25,17 @@ export const CONTACT = {
   referrals: {
     phone: '07874 846292',
     tel: '+447874846292',
-    // Must be a secure inbox (child information). Tracker: "Secure referrals email".
-    email: 'referrals@harmonycrh.co.uk',
+    // One inbox for everything (team version, Dec 2026). Referrers are asked to
+    // send from secure work email and use initials only.
+    email: 'enquiries@harmonycrh.co.uk',
   },
   careers: {
     phone: '07526 565748',
     tel: '+447526565748',
-    email: 'careers@harmonycrh.co.uk',
+    email: 'enquiries@harmonycrh.co.uk',
   },
   general: {
-    email: 'hello@harmonycrh.co.uk',
+    email: 'enquiries@harmonycrh.co.uk',
   },
   office: {
     lines: ['Oakridge Business Centre', 'Weston Road', 'Stafford', 'ST16 3RS'],
@@ -92,7 +94,7 @@ export const FOOTER_NAV = [
   {
     heading: 'Information',
     links: [
-      { href: '/referrals', label: 'Make a referral' },
+      { href: '/referrals#refer-form', label: 'Make a referral online' },
       { href: '/documents', label: 'Ofsted reports and documents' },
       { href: '/faqs', label: 'Questions and answers' },
       { href: '/safeguarding', label: 'Safeguarding' },

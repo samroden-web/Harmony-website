@@ -26,7 +26,7 @@ export default function ComplaintsPage() {
           <div className="prose-block">
             <h2>If you live in one of our homes</h2>
             <p>
-              Talk to any member of staff, your key worker or the manager of your home. You can also ask for an independent
+              Talk to any member of our team, your key worker or the manager of your home. You can also ask for an independent
               advocate to help you, or tell your social worker or Independent Reviewing Officer. Your children’s guide
               explains how.
             </p>

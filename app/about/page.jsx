@@ -3,7 +3,9 @@ import Photo from '@/components/Photo';
 import Pathway from '@/components/Pathway';
 import CtaBand from '@/components/CtaBand';
 import Icon from '@/components/Icon';
+import PersonCard from '@/components/PersonCard';
 import { SITE } from '@/data/site';
+import { PEOPLE } from '@/data/people';
 
 export const metadata = {
   title: 'About us',
@@ -23,13 +25,14 @@ export const metadata = {
 // This page is the "who we are" page; practice detail stays on How we care, so
 // the two do not repeat each other or the homepage word for word.
 
+// Needs list widened from Nusrat and Lyndsay's version (16 Dec 2026).
 const NEEDS = [
   'Children who have experienced trauma, neglect or loss',
-  'Children who have had several placement moves or breakdowns',
-  'Emotional and behavioural needs, and difficulty managing feelings',
-  'Some children with learning needs',
-  'Complex needs that call for a solo home and one-to-one care',
-  'Young people aged 16 to 18 getting ready to live independently',
+  'Children who have had several placement moves and need a home that lasts',
+  'Emotional and behavioural needs, and difficulty managing big feelings',
+  'Moderate learning difficulties, special educational needs and mental health needs',
+  'Complex needs that call for a home of their own and one-to-one care',
+  'Young people aged 16 to 17 building the skills to live on their own',
 ];
 
 const STRIP = [
@@ -42,7 +45,7 @@ const STRIP = [
 const VALUES = [
   { icon: 'child', title: 'More than their difficulties', text: 'We see the whole child: their interests, strengths and hopes, not only the reasons they came into care.' },
   { icon: 'book', title: 'Education matters', text: 'Every child has the right to an education, and we help each one attend, settle and make progress.' },
-  { icon: 'star', title: 'Good role models', text: 'Our staff show children what healthy routines, respect and kindness look like, every day.' },
+  { icon: 'star', title: 'Good role models', text: 'Our teams show children what healthy routines, respect and kindness look like, every day.' },
   { icon: 'key', title: 'Skills for life', text: 'From cooking a meal to managing money, we help young people build the skills they will need as adults.' },
   { icon: 'speech', title: 'A voice that counts', text: 'Children help shape how their home is run, know their rights and know how to raise a concern.' },
   { icon: 'heart', title: 'Family and belonging', text: 'We help children stay in touch with the people who matter to them, in line with their care plan.' },
@@ -53,7 +56,7 @@ const VALUES = [
 const ROLES = [
   { icon: 'home', title: 'A team for every home', text: 'Each children’s home is led by its own Registered Manager and Deputy Manager, with a permanent care team who get to know every child.' },
   { icon: 'mind', title: 'Clinical psychology', text: 'A qualified clinical psychologist works with each children’s home team every month, on reflective practice and every child’s plans.' },
-  { icon: 'steps', title: '16+ service managers', text: 'Our supported accommodation has its own service managers, so young people aged 16 to 18 get support built for their stage.' },
+  { icon: 'steps', title: '16+ service management', text: 'Our supported accommodation has its own Service Manager, so young people aged 16 to 17 get support built for their stage.' },
   { icon: 'shield', title: 'Senior oversight', text: 'Our Responsible Individual and operations team oversee care quality, safeguarding and placements across every home, and our link with Ofsted.' },
 ];
 
@@ -71,8 +74,8 @@ export default function AboutPage() {
               {SITE.region}.
             </p>
             <p className="ab-lead">
-              Our homes are small on purpose. With no more than three children in a shared home, staff have the time to
-              understand each child and help them feel safe enough to move forward.
+              Our homes are small on purpose. With no more than three children in a shared home, our teams have the time
+              to understand each child and help them feel safe enough to move forward.
             </p>
           </div>
           <div className="ab-hero-photo">
@@ -91,12 +94,12 @@ export default function AboutPage() {
               <span>children in each children’s home, from solo homes to shared homes of three</span>
             </li>
             <li>
-              <span className="ab-fact-big">8 to 18</span>
+              <span className="ab-fact-big">6 to 17</span>
               <span>ages in our children’s homes</span>
             </li>
             <li>
-              <span className="ab-fact-big">16+</span>
-              <span>supported accommodation for care leavers</span>
+              <span className="ab-fact-big">16 to 17</span>
+              <span>ages in our supported accommodation</span>
             </li>
             <li>
               <span className="ab-fact-big">Monthly</span>
@@ -174,6 +177,32 @@ export default function AboutPage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* Our story and leadership: from Nusrat and Lyndsay's version (16 Dec
+          2026). Sam: happy to name the directors. Each director's agreement to
+          their bio is to be confirmed. No headshots yet, so initials. */}
+      <section className="section section-tint" aria-labelledby="story-title">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="kicker">Our story</p>
+            <h2 id="story-title">A family business, since {SITE.founded}</h2>
+            <p>
+              Richard founded Harmony in {SITE.founded} with his son, Will, on one belief: every child deserves a home
+              where they feel safe, cared for and able to thrive. Harmony has grown steadily since, one home at a time,
+              keeping the focus on small homes, the right people and decisions made in children’s best interests. We are
+              proud of the young people who have gone on to college, work and homes of their own.
+            </p>
+          </div>
+          <h3 className="ab-sub" id="leaders-title">Our leadership</h3>
+          <div className="people-grid" role="list" aria-labelledby="leaders-title">
+            {PEOPLE.filter((p) => p.group === 'leadership').map((p) => (
+              <div role="listitem" key={p.id}>
+                <PersonCard person={p} />
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

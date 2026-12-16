@@ -8,10 +8,17 @@ import FloorPlans from '@/components/FloorPlans';
 import { HOMES } from '@/data/homes';
 import { QUOTES } from '@/data/quotes';
 import { CONTACT } from '@/data/site';
+import TrustBand from '@/components/TrustBand';
+import Stories from '@/components/Stories';
+import fs from 'node:fs';
+import path from 'node:path';
 
 // Home page layout follows Alex's commissioner pages (Dec 2026): hero, at a
 // glance, about and key features, gallery, floor plans, who it is for, where
 // it is, then the referral call to action.
+// 16 Dec 2026: hybrid with Nusrat and Lyndsay's version: their manager note,
+// young people's stories (or illustrations for new homes), councils and
+// frameworks, and a fact sheet download, added to our gallery, plans and tour.
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -34,6 +41,8 @@ export default async function HomeDetail({ params }) {
   if (!home) notFound();
   const quote = QUOTES.find((q) => q.home === home.slug);
   const others = HOMES.filter((h) => h.slug !== home.slug);
+  const factsheet = `/factsheets/${home.slug}.pdf`;
+  const hasFactsheet = fs.existsSync(path.join(process.cwd(), 'public', factsheet));
 
   return (
     <>
@@ -58,6 +67,11 @@ export default async function HomeDetail({ params }) {
               {home.tour && (
                 <a className="btn btn-secondary" href={home.tour} target="_blank" rel="noopener">
                   Take the 360° tour<span className="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              )}
+              {hasFactsheet && (
+                <a className="btn btn-ghost" href={factsheet} download>
+                  Fact sheet (PDF)
                 </a>
               )}
             </div>
@@ -122,6 +136,31 @@ export default async function HomeDetail({ params }) {
       </section>
       )}
 
+      {home.managerNote && (
+        <section className="section" aria-labelledby="mgr-title">
+          <div className="wrap">
+            <figure className="mgr">
+              <span className="mgr-initial" aria-hidden="true">
+                {home.managerNote.name[0]}
+              </span>
+              <div>
+                <h2 id="mgr-title" className="mgr-kicker">
+                  Meet the manager
+                </h2>
+                <blockquote className="mgr-text">
+                  {home.managerNote.text.map((p) => (
+                    <p key={p.slice(0, 30)}>{p}</p>
+                  ))}
+                </blockquote>
+                <figcaption>
+                  <strong>{home.managerNote.name}</strong>, {home.managerNote.role}
+                </figcaption>
+              </div>
+            </figure>
+          </div>
+        </section>
+      )}
+
       <section className="section section-tint" aria-labelledby="who-title">
         <div className="wrap split">
           <div>
@@ -157,6 +196,8 @@ export default async function HomeDetail({ params }) {
         </div>
       </section>
 
+      <Stories stories={home.stories} illustrations={home.illustrations} />
+
       {home.safeguards && (
         <section className="section" aria-labelledby="safe-title">
           <div className="wrap">
@@ -189,6 +230,8 @@ export default async function HomeDetail({ params }) {
         </div>
       </section>
 
+      <TrustBand />
+
       <section className="cta-band" id="refer">
         <div className="wrap cta-band-inner">
           <div>
@@ -202,8 +245,8 @@ export default async function HomeDetail({ params }) {
             <a className="btn btn-primary" href={`tel:${CONTACT.referrals.tel}`}>
               Call {CONTACT.referrals.phone}
             </a>
-            <Link className="btn btn-light" href="/referrals">
-              How referrals work
+            <Link className="btn btn-light" href="/referrals#refer-form">
+              Make a referral online
             </Link>
           </div>
         </div>

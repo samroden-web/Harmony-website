@@ -22,7 +22,7 @@ export default function AccessibilityPage() {
             <li>Every image has a text description, or is marked as decorative</li>
             <li>The site works with a keyboard alone, with a visible focus outline</li>
             <li>Headings are in a logical order, and pages work on small screens and when zoomed in</li>
-            <li>No information is only available in a picture or a download</li>
+            <li>No information is only available in a picture or a download: each home’s fact sheet repeats what is on its web page</li>
           </ul>
           <h2>Other formats</h2>
           <p>
@@ -35,7 +35,7 @@ export default function AccessibilityPage() {
             If something on the site does not work for you, please email us and tell us the page and what went wrong. We
             will fix it as soon as we can.
           </p>
-          <p className="small">Last reviewed November 2026.</p>
+          <p className="small">Last reviewed December 2026.</p>
         </div>
       </section>
     </>

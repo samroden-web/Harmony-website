@@ -53,7 +53,7 @@ for (const [width, mobile] of [[1280, false], [390, true]]) {
       for (const h of r.links) {
         if (!h.startsWith('/') || h.startsWith('//')) continue;
         const clean = h.split('#')[0].replace(/\/$/, '') || '/';
-        if (!known.has(clean) && !/^\/(brand|images|documents)\//.test(clean)) fail(`${p}: link to ${h} which is not in the sitemap`);
+        if (!known.has(clean) && !/^\/(brand|images|documents|factsheets)\//.test(clean)) fail(`${p}: link to ${h} which is not in the sitemap`);
       }
     }
     for (const s of r.small) fail(`${p} @${width}: small tap target ${s}`);

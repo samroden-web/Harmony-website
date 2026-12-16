@@ -16,9 +16,16 @@ export const metadata = {
 // so here it is shown as the monthly cycle it actually follows.
 //
 // Facts from data room 5.1 Clinical & Therapeutic Model (Oct 2026) and the old
-// "Our Practice" page. Provider not named; hours and costs not shown. Direct
-// therapy is not claimed: treatment is by referral. Not claimed: "no agency
-// staff" (Sam, 5 Nov 2026: don't over-promise).
+// "Our Practice" page. Provider not named; hours and costs not shown. Not
+// claimed: "no agency staff" (Sam, 5 Nov 2026: don't over-promise).
+//
+// 16 Dec 2026: model of care, PACE and the clinical service text brought over
+// from Nusrat and Lyndsay's version. Their version names the clinical
+// provider; Sam's view is not to name it (to discuss with them), so it is
+// described as "our clinical psychology service". Their version also says the
+// service offers specialist assessment and therapy where a child needs it,
+// which is wider than data room 5.1 (team consultation, with direct therapy by
+// referral). Kept as they wrote it, flagged to confirm.
 
 const PILLARS = [
   {
@@ -57,6 +64,19 @@ const CYCLE = [
   },
 ];
 
+const PACE = [
+  { letter: 'P', title: 'Playfulness', text: 'A light, warm tone and shared fun that help a child feel close to the adults around them, without pressure.' },
+  { letter: 'A', title: 'Acceptance', text: 'Accepting a child’s feelings and who they are, without judgement, while still setting clear and kind limits on behaviour.' },
+  { letter: 'C', title: 'Curiosity', text: 'Wondering what might sit behind a behaviour, such as “I wonder if today felt hard?”, before reaching for consequences.' },
+  { letter: 'E', title: 'Empathy', text: 'Staying alongside a child in difficult feelings, so they know they do not have to manage them on their own.' },
+];
+
+const MODEL = [
+  { title: 'Trauma-informed', text: 'We start from what has happened to a child, not what is wrong with them. Behaviour is communication, so our teams look past it to the fear, hurt or need underneath, and respond with calm and consistency rather than blame.' },
+  { title: 'Therapeutic', text: 'Healing does not only happen in a therapy room. Predictable routines, shared meals, bedtimes, school runs and a small team who stay all help a child feel safe enough to settle and grow.' },
+  { title: 'PACE', text: 'Developed by clinical psychologist Dan Hughes, PACE is a way of being with a child rather than a technique. It builds the trust and sense of safety that everything else depends on.' },
+];
+
 const DAILY = [
   {
     icon: 'grad',
@@ -66,7 +86,7 @@ const DAILY = [
   {
     icon: 'heart',
     title: 'Health',
-    text: 'We register children with local health services, support them to appointments and help them understand and look after their own health. Where a child needs direct therapy, we refer to CAMHS and specialist services.',
+    text: 'We register children with local health services, support them to appointments and help them understand and look after their own health. Where a child needs specialist assessment or therapy, we arrange it through our clinical psychology service or refer to CAMHS.',
   },
   {
     icon: 'speech',
@@ -114,6 +134,37 @@ export default function HowWeCarePage() {
         </div>
       </section>
 
+      <section className="section" aria-labelledby="model-title">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="kicker">Our model of care</p>
+            <h2 id="model-title">Therapeutic, trauma-informed and led by PACE</h2>
+            <p>
+              Our model brings three ideas together so they work as one: we understand each child through a
+              trauma-informed lens, we make everyday life in the home therapeutic, and we use PACE in every interaction.
+            </p>
+          </div>
+          <ol className="hw-model">
+            {MODEL.map((m, i) => (
+              <li key={m.title}>
+                <span className="hw-cycle-num" aria-hidden="true">{i + 1}</span>
+                <h3>{m.title}</h3>
+                <p>{m.text}</p>
+              </li>
+            ))}
+          </ol>
+          <ul className="hw-pace" aria-label="PACE">
+            {PACE.map((p) => (
+              <li key={p.letter}>
+                <span className="hw-pace-letter" aria-hidden="true">{p.letter}</span>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className="section care-band" aria-labelledby="cycle-title">
         <div className="wrap">
           <div className="care-head">
@@ -121,8 +172,12 @@ export default function HowWeCarePage() {
               <p className="care-kicker">Clinical psychology, built in</p>
               <h2 id="cycle-title">A clinical psychologist works with every children’s home team, every month</h2>
               <p className="care-lead">
-                Clinical thinking is part of how each home runs day to day, not something we call on in a crisis. The
-                work follows a simple cycle.
+                Our children’s homes are supported by an independent specialist psychology service, whose
+                multidisciplinary team includes clinical, educational and counselling psychologists and occupational,
+                speech and language, play and art therapists. They give our teams regular consultation, supervision and
+                reflective practice, and where a child needs more, specialist assessment and therapy, including trauma
+                and attachment work, play therapy and occupational therapy for sensory needs. The work follows a simple
+                cycle.
               </p>
             </div>
             <Quote id="willows-advocacy" />

@@ -1,0 +1,60 @@
+// Young people's stories (homes with a track record) or illustrations (new
+// homes), from Nusrat and Lyndsay's version (Dec 2026). Stories are real and
+// anonymised; illustrations are labelled as not real children.
+export default function Stories({ stories, illustrations }) {
+  if (stories) {
+    return (
+      <section className="section section-tint" aria-labelledby="stories-title">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="kicker">Young people’s stories</p>
+            <h2 id="stories-title">{stories.title}</h2>
+            <p>{stories.intro}</p>
+          </div>
+          <ul className="st-list">
+            {stories.items.map((s) => (
+              <li key={s.title} className="st-card">
+                <p className="st-tag">{s.tag}</p>
+                <h3>{s.title}</h3>
+                {s.body.map((p) => (
+                  <p key={p.slice(0, 30)}>{p}</p>
+                ))}
+                {s.now && (
+                  <p className="st-now">
+                    <strong>Now:</strong> {s.now}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    );
+  }
+  if (illustrations) {
+    return (
+      <section className="section section-tint" aria-labelledby="illus-title">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="kicker">Who this home is for</p>
+            <h2 id="illus-title">{illustrations.title}</h2>
+            <p>{illustrations.intro}</p>
+          </div>
+          <ul className="st-list st-list-3">
+            {illustrations.items.map((s) => (
+              <li key={s.title} className="st-card">
+                <p className="st-tag">Example</p>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+                <p className="st-now">
+                  <strong>How we help:</strong> {s.help}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    );
+  }
+  return null;
+}

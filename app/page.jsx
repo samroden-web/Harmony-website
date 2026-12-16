@@ -7,12 +7,14 @@ import Pathway from '@/components/Pathway';
 import OfstedAward from '@/components/OfstedAward';
 import { HOMES, PLANNED } from '@/data/homes';
 import PlannedCard from '@/components/PlannedCard';
-import { CONTACT } from '@/data/site';
+import { CONTACT, SITE } from '@/data/site';
+import TrustBand from '@/components/TrustBand';
+import { OUTCOMES } from '@/data/trust';
 
 export const metadata = {
   title: { absolute: 'Harmony Childcare Residential Homes | Children’s homes in Staffordshire' },
   description:
-    'Therapeutic children’s homes for ages 8 to 18, solo homes and 16+ supported accommodation in Staffordshire: one pathway from more support to independence.',
+    'Therapeutic children’s homes for ages 6 to 17, solo homes and 16+ supported accommodation in Staffordshire: one pathway from more support to independence.',
 };
 
 // Hero image: a stock photograph carried over from the old site (children's
@@ -29,13 +31,16 @@ export default function HomePage() {
             <p className="kicker">Therapeutic children’s homes in Staffordshire</p>
             <h1>A safe, settled home, and a team who know you well.</h1>
             <p className="hero-lead">
-              Harmony runs small therapeutic children’s homes for children aged 8 to 18, solo homes for children who need
-              one-to-one care, and supported accommodation for young people aged 16 to 18. Because we have a home for each
+              Harmony runs small therapeutic children’s homes for children aged 6 to 17, solo homes for children who need
+              one-to-one care, and supported accommodation for young people aged 16 to 17. Because we have a home for each
               stage, a child can move on with us as they grow, rather than starting again somewhere new.
             </p>
+            <p className="hero-since">
+              Caring for children since {SITE.founded}, placed by local authorities across England.
+            </p>
             <div className="hero-actions">
-              <Link href="/referrals" className="btn btn-primary">
-                Make a referral
+              <Link href="/referrals#refer-form" className="btn btn-primary">
+                Make a referral online
               </Link>
               <Link href="/our-homes" className="btn btn-secondary">
                 See our homes
@@ -145,9 +150,9 @@ export default function HomePage() {
 
       {/* Sam, 5 Dec 2026: make more of the therapeutic model, and design it well.
           Facts from data room 5.1 Clinical & Therapeutic Model (Oct 2026).
-          Provider not named; hours, costs and staffing not shown. Direct therapy
-          is not claimed: the model is clinical input to the team, so direct
-          treatment is by referral. */}
+          Provider not named; hours, costs and staffing not shown. 16 Dec 2026:
+          specialist assessment and therapy added, per Nusrat and Lyndsay's
+          version (to confirm, see how-we-care). */}
       <section className="section care-band" aria-labelledby="care-title">
         <div className="wrap">
           <div className="care-head">
@@ -194,7 +199,7 @@ export default function HomePage() {
               <ul>
                 <li>Clinical input to education (PEP) meetings and placement planning</li>
                 <li>A clinical voice in multi-agency reviews</li>
-                <li>Referral to CAMHS and specialist therapy when a child needs direct treatment</li>
+                <li>Specialist assessment and therapy when a child needs more, or referral to CAMHS</li>
               </ul>
             </li>
           </ul>
@@ -216,12 +221,38 @@ export default function HomePage() {
               Our homes are registered and inspected by Ofsted, and Oak House and Cherry Blossom House are going through
               registration now. Here is what inspectors said about The Willows.
             </p>
+            <p className="ofsted-promise">
+              We only run Ofsted-registered homes. Every home is registered before a child moves in.
+            </p>
             <OfstedAward large />
           </div>
           <div className="quote-stack">
             <Quote id="willows-relationships" />
             <Quote id="willows-aspirations" />
           </div>
+        </div>
+      </section>
+
+      {/* Outcomes from Nusrat and Lyndsay's version (16 Dec 2026). Sam: use
+          them for now; the evidence behind each figure is to come from them
+          before go-live (data/trust.js). */}
+      <section className="section oc-band" aria-labelledby="outcomes-title">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="kicker">Outcomes</p>
+            <h2 id="outcomes-title">What a settled home makes possible</h2>
+          </div>
+          <ul className="oc-grid">
+            {OUTCOMES.map((o) => (
+              <li key={o.label}>
+                <span className="oc-big">
+                  {o.big}
+                  {o.unit && <small> {o.unit}</small>}
+                </span>
+                <span className="oc-label">{o.label}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -242,6 +273,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <TrustBand />
 
       <CtaBand />
     </>

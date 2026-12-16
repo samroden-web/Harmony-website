@@ -1,3 +1,4 @@
+import { HOME_CONTENT } from './home-content.js';
 // The five homes. Source of truth for every home card, home page and the
 // Ofsted page.
 //
@@ -19,7 +20,7 @@
 // photo wall are deliberately left out of the galleries.
 //
 // Ofsted: each home shows its own current position (no site-wide badge).
-// AGES: all four children's homes 8 to 18 (Sam). Must match each Statement of Purpose.
+// AGES: children's homes 6 to 17, supported accommodation 16 to 17 (team version, Dec 2026). Must match each Statement of Purpose.
 
 const OFSTED_PROVIDER = (urn) => `https://reports.ofsted.gov.uk/provider/2/${urn}`;
 
@@ -46,17 +47,17 @@ export const HOMES = [
     county: 'Staffordshire',
     service: 'childrens-home',
     serviceLabel: 'Children’s home',
-    ages: '8 to 18',
+    ages: '6 to 17',
     places: 3,
     placesLabel: 'Up to 3 children',
     manager: { name: 'Lyndsey Page', role: 'Registered Manager' },
     // Sam (5 Dec 2026): the garden view leads, on the card and the home page.
     hero: { src: '/images/homes/the-hollies/photo-8569.webp', alt: 'The Hollies seen from its large back garden' },
     summary:
-      'A large detached family house with a big garden, for up to three children aged 8 to 18 who need a settled, medium to long-term home.',
+      'A large detached family house with a big garden, for up to three children aged 6 to 17 who need a settled, medium to long-term home.',
     glance: [
       { big: '3', label: 'children, each with their own bedroom' },
-      { big: '8 to 18', label: 'age range' },
+      { big: '6 to 17', label: 'age range' },
       { big: 'EBD', label: 'emotional and behavioural needs' },
       { big: '2', label: 'lounges plus a games room' },
       { big: '24/7', label: 'staff team' },
@@ -75,7 +76,7 @@ export const HOMES = [
       'Large private lawned garden',
       'Off-road parking for visiting professionals',
     ],
-    whoFor: ['Children aged 8 to 18', 'Emotional and behavioural difficulties (EBD)', 'Medium to long-term placements', 'Children who benefit from a small group living environment'],
+    whoFor: ['Children aged 6 to 17', 'Emotional and behavioural difficulties (EBD)', 'Medium to long-term placements', 'Children who benefit from a small group living environment'],
     area: {
       title: 'Settled in Rugeley',
       text: 'The Hollies is in an established residential area of Rugeley, with schools, clubs and activities within easy reach and Cannock Chase close by for time outdoors.',
@@ -193,17 +194,17 @@ export const HOMES = [
     county: 'Staffordshire',
     service: 'childrens-home',
     serviceLabel: 'Children’s home',
-    ages: '8 to 18',
+    ages: '6 to 17',
     places: 3,
     placesLabel: 'Up to 3 children',
     manager: { name: 'Steph Page', role: 'Registered Manager' },
     // Sam (5 Dec 2026): the garden view leads, on the card and the home page.
     hero: { src: '/images/homes/the-willows/photo-8795.webp', alt: 'The back of The Willows and its lawned garden' },
     summary:
-      'A homely house in Stafford with a bright kitchen and dining area and a lawned garden, for up to three children aged 8 to 18.',
+      'A homely house in Stafford with a bright kitchen and dining area and a lawned garden, for up to three children aged 6 to 17.',
     glance: [
       { big: '3', label: 'children, each with their own bedroom' },
-      { big: '8 to 18', label: 'age range' },
+      { big: '6 to 17', label: 'age range' },
       { big: 'EBD', label: 'emotional and behavioural needs' },
       { big: 'Good', label: 'Ofsted, July 2026' },
       { big: '24/7', label: 'staff team' },
@@ -222,7 +223,7 @@ export const HOMES = [
       'Shower room and separate WCs',
       'Lawned back garden',
     ],
-    whoFor: ['Children aged 8 to 18', 'Emotional and behavioural difficulties (EBD)', 'Medium to long-term placements', 'Children who benefit from a small group living environment'],
+    whoFor: ['Children aged 6 to 17', 'Emotional and behavioural difficulties (EBD)', 'Medium to long-term placements', 'Children who benefit from a small group living environment'],
     area: {
       title: 'Close to everything in Stafford',
       text: 'The Willows is in a residential area of Stafford, with the town centre, schools and community activities within easy reach.',
@@ -345,7 +346,7 @@ export const HOMES = [
     county: 'Staffordshire',
     service: 'childrens-home',
     serviceLabel: 'Children’s home',
-    ages: '8 to 18',
+    ages: '6 to 17',
     places: 3,
     placesLabel: 'Up to 3 children',
     manager: { name: 'Melissa Moore', role: 'Registered Manager' },
@@ -355,10 +356,10 @@ export const HOMES = [
     // Sam (5 Dec 2026): the garden view leads, on the card and the home page.
     hero: { src: '/images/homes/oak-house/photo-8741.webp', alt: 'The back of Oak House and its large private garden' },
     summary:
-      'A spacious, newly refurbished detached home for up to three young people aged 8 to 18, or one young person with complex needs as a solo home.',
+      'A spacious, newly refurbished detached home for up to three young people aged 6 to 17, or one young person with complex needs as a solo home.',
     glance: [
       { big: '3', label: 'en-suite bedrooms for young people' },
-      { big: '8 to 18', label: 'age range' },
+      { big: '6 to 17', label: 'age range' },
       { big: 'EBD', label: 'emotional and behavioural needs' },
       { big: '2', label: 'lounges plus a dining room' },
       { big: '24/7', label: 'staff team with office and sleep-in rooms' },
@@ -381,7 +382,7 @@ export const HOMES = [
       'Off-road parking for staff and visiting professionals',
     ],
     whoFor: [
-      'Young people aged 8 to 18',
+      'Young people aged 6 to 17',
       'Emotional and behavioural difficulties (EBD)',
       'Medium to long-term placements',
       'Young people who benefit from a small group living environment',
@@ -758,7 +759,7 @@ export const HOMES = [
     county: 'Staffordshire',
     service: 'childrens-home',
     serviceLabel: 'Solo children’s home',
-    ages: '8 to 18',
+    ages: '6 to 17',
     places: 1,
     placesLabel: '1 young person',
     // Manager not named until confirmed (Alex's draft linked it to The Willows; removed with the staffing detail).
@@ -767,10 +768,10 @@ export const HOMES = [
     solo: true,
     hero: { src: '/images/homes/cherry-blossom-house/front.webp', alt: 'The front of Cherry Blossom House, a detached brick home beside mature trees' },
     summary:
-      'Harmony’s first solo home: a detached house beside woodland where one young person aged 8 to 18 with high and complex needs can live safely, with a dedicated team around them.',
+      'Harmony’s first solo home: a detached house beside woodland where one young person aged 6 to 17 with high and complex needs can live safely, with a dedicated team around them.',
     glance: [
       { big: '1', label: 'young person: a true solo home' },
-      { big: '8 to 18', label: 'age range' },
+      { big: '6 to 17', label: 'age range' },
       { big: '24/7', label: 'dedicated team, set around the young person’s needs' },
       { big: 'Clinical', label: 'input from a qualified clinical psychologist' },
     ],
@@ -791,7 +792,7 @@ export const HOMES = [
       'Private enclosed garden backing on to woodland',
     ],
     whoFor: [
-      'One child or young person aged 8 to 18 at a time',
+      'One child or young person aged 6 to 17 at a time',
       'High and complex needs',
       'Young people leaving secure care, with a planned, gradual step-down',
       'Young people subject to a Deprivation of Liberty order',
@@ -809,7 +810,7 @@ export const HOMES = [
       points: ['Woodland and a nature reserve beside the house', 'Local shops, schools, GP and dentist nearby', 'Cannock town centre a short drive away', 'Quick links to the M6, M6 Toll and A5'],
     },
     tour: null,
-    ofsted: { urn: null, grade: 'Registration in progress', tone: 'pending', date: null, url: null, note: 'Cherry Blossom House is going through registration with Ofsted. We will add its inspection reports here once it is registered.' },
+    ofsted: { urn: null, grade: 'Awaiting registration', tone: 'pending', date: null, url: null, note: 'Cherry Blossom House is awaiting registration with Ofsted. We will add its inspection reports here once it is registered.' },
     photos: [
       {
         "id": "1dd64f",
@@ -1063,16 +1064,16 @@ export const HOMES = [
     county: 'Staffordshire',
     service: 'supported-accommodation',
     serviceLabel: '16+ supported accommodation',
-    ages: '16 to 18',
+    ages: '16 to 17',
     places: 6,
     placesLabel: 'Up to 6 young people',
     manager: { name: 'Aleisha Bentley and Dave Sherran', role: 'Supported Living Service Managers' },
     hero: { src: '/images/homes/brook-house/photo-8242.webp', alt: 'The front of Brook House, a bay-fronted red-brick house' },
     summary:
-      'Supported accommodation for young people aged 16 to 18 who are looked after or leaving care, helping them build the skills for independent life.',
+      'Supported accommodation for young people aged 16 to 17 who are looked after or leaving care, helping them build the skills for independent life.',
     glance: [
       { big: '6', label: 'young people, each with their own room' },
-      { big: '16 to 18', label: 'looked after and care leavers' },
+      { big: '16 to 17', label: 'looked after and care leavers' },
       { big: '24/7', label: 'staff on site' },
       { big: '3', label: 'floors, with shared lounges and kitchen' },
       { big: 'Large', label: 'rear garden' },
@@ -1080,7 +1081,7 @@ export const HOMES = [
     aboutTitle: 'A step towards independence',
     about: [
       'Brook House is a large bay-fronted house over three floors in Stafford. Each young person has their own room, with shared lounges, a dining room and a kitchen where they learn to cook, budget and look after a home.',
-      'We support young people aged 16 to 18 who are looked after or leaving care. Support is built around each young person’s pathway plan, from a few hours a week up to support around the clock, with staff on site.',
+      'We support young people aged 16 to 17 who are looked after or leaving care. Support is built around each young person’s pathway plan, from a few hours a week up to support around the clock, with staff on site.',
     ],
     features: [
       'Room for up to six young people',
@@ -1090,7 +1091,7 @@ export const HOMES = [
       'A key worker for every young person',
       'Large rear garden',
     ],
-    whoFor: ['Young people aged 16 to 18', 'Looked after children and care leavers', 'Short, medium and long-term placements', 'Young people getting ready to live independently'],
+    whoFor: ['Young people aged 16 to 17', 'Looked after children and care leavers', 'Short, medium and long-term placements', 'Young people getting ready to live independently'],
     area: {
       title: 'Well placed in Stafford',
       text: 'Brook House is in a residential area of Stafford with good bus routes, so young people can get to college, work and activities on their own.',
@@ -1224,7 +1225,7 @@ export const HOMES = [
     county: 'Staffordshire',
     service: 'supported-accommodation',
     serviceLabel: '16+ supported accommodation',
-    ages: '16 to 18',
+    ages: '16 to 17',
     places: 6,
     placesLabel: 'Up to 6 young people',
     manager: null,
@@ -1236,14 +1237,14 @@ export const HOMES = [
       'A newly renovated house in Stafford, being set up as our second 16+ supported home, a few doors from Brook House.',
     glance: [
       { big: '6', label: 'young people, each with their own room' },
-      { big: '16 to 18', label: 'looked after and care leavers' },
+      { big: '16 to 17', label: 'looked after and care leavers' },
       { big: '4', label: 'bedrooms with en-suite shower rooms' },
       { big: 'Long', label: 'rear garden with decking' },
     ],
     aboutTitle: 'Our second 16+ home in Stafford',
     about: [
       'Poppy House is a large, newly renovated semi-detached house in Stafford, a few doors from Brook House. We are adapting it into a home for up to six young people, each with their own room, with shared living space and a modern kitchen where they can learn to cook and run a home.',
-      'Like Brook House, it will support young people aged 16 to 18 who are looked after or leaving care, with support built around each young person’s pathway plan. Being so close to Brook House means young people and staff can share activities, and moving between the two can be easy when that is right for a young person.',
+      'Like Brook House, it will support young people aged 16 to 17 who are looked after or leaving care, with support built around each young person’s pathway plan. Being so close to Brook House means young people and staff can share activities, and moving between the two can be easy when that is right for a young person.',
     ],
     features: [
       'Room for up to six young people',
@@ -1255,7 +1256,7 @@ export const HOMES = [
       'Long private rear garden with decking',
       'Off-road parking',
     ],
-    whoFor: ['Young people aged 16 to 18', 'Looked after children and care leavers', 'Young people getting ready to live independently', 'Young people moving on from one of our children’s homes'],
+    whoFor: ['Young people aged 16 to 17', 'Looked after children and care leavers', 'Young people getting ready to live independently', 'Young people moving on from one of our children’s homes'],
     area: {
       title: 'Well placed in Stafford',
       text: 'Poppy House is in a residential area of Stafford with good bus routes, so young people can get to college, work and activities on their own.',
@@ -1294,6 +1295,16 @@ for (const h of HOMES) {
   if (i > 0) h.photos.unshift(...h.photos.splice(i, 1));
 }
 
+// Team content (Nusrat and Lyndsay, Dec 2026) over the base records, and the
+// corrected age ranges: children's homes 6 to 17, supported accommodation 16
+// to 17 (supported accommodation is for 16 and 17 year olds).
+for (const h of HOMES) {
+  const c = HOME_CONTENT[h.slug];
+  if (c) Object.assign(h, c);
+  h.ages = h.service === 'supported-accommodation' ? '16 to 17' : '6 to 17';
+  if (h.service !== 'supported-accommodation' && h.places > 1) h.placesLabel = 'Up to 3 children and young people';
+}
+
 export const getHome = (slug) => {
   const home = HOMES.find((h) => h.slug === slug);
   if (!home) throw new Error(`Unknown home slug: ${slug}`);
@@ -1308,7 +1319,7 @@ export const PLANNED = [
     key: 'burton',
     name: 'Burton upon Trent',
     serviceLabel: '16+ supported accommodation',
-    ages: '16 to 18',
+    ages: '16 to 17',
     placesLabel: 'Up to 6 young people',
     summary: 'We are planning a third 16+ supported home, in Burton upon Trent, to extend our service across Staffordshire.',
   },
