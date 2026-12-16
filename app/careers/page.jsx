@@ -1,8 +1,9 @@
 import PhotoHero from '@/components/PhotoHero';
 import Icon from '@/components/Icon';
+import Photo from '@/components/Photo';
 import RoleFinder from '@/components/RoleFinder';
 import MailForm from '@/components/MailForm';
-import { ROLES, ALL_ROLES_NEED } from '@/data/vacancies';
+import { ROLES } from '@/data/vacancies';
 import { CV_FORM } from '@/data/forms';
 import { CONTACT, SITE } from '@/data/site';
 import { HOMES } from '@/data/homes';
@@ -24,6 +25,17 @@ export const metadata = {
 // (stats, training and support together), a day on shift, career path, roles,
 // then one Apply section (three ways to apply, CV form, FAQs folded, safer
 // recruitment in one line). Nothing removed, just less to scroll.
+// Later 16 Dec (Sam: wording had drifted from Nusrat's): their linking
+// sentences restored to why us, training, support, small homes and the career
+// path; their five "how to apply" steps replace our three cards. "Pay is
+// competitive for the area" removed: not theirs and not sourced. "Lifelong
+// links" is their wording, to confirm (HAR-010). Left out: Abacus by name, the
+// 15 months / 70% figures (pending evidence), "within five working days".
+// Design, later 16 Dec (Sam: some of their sections look better): borrowed
+// their training and support panels (purple and yellow), the yellow day-on-
+// shift band, the rising career staircase and role cards with an icon header.
+// Kept ours: photo hero, inline titles, compact apply. Their house drawing and
+// the children's photo were left out. Spacing kept tighter than theirs.
 
 const STATS = [
   { big: String(SITE.founded), label: 'the year we started caring for children in Staffordshire' },
@@ -61,7 +73,6 @@ const PATH = [
   { title: 'Registered Manager', text: 'Lead your own home and team.' },
 ];
 
-const AFTER = 'After you apply: an informal chat, an interview at one of our homes (bring original certificates), safer recruitment checks, then a full induction.';
 
 const FAQS = [
   {
@@ -84,6 +95,14 @@ const FAQS = [
 ];
 
 const FORM = '/documents/harmony-application-form.pdf';
+
+const STEPS = [
+  { title: 'Complete our application form', text: 'Download the form, type into the shaded fields or print it.' },
+  { title: 'Send it to us', text: 'Email your form and CV to us, or call us for an informal chat first.' },
+  { title: 'Interview', text: 'Meet us, see a home and ask us anything. Bring original certificates for your qualifications.' },
+  { title: 'Safer recruitment checks', text: 'Enhanced DBS with Children’s Barred List check, references, and a full employment history with any gaps explained.' },
+  { title: 'Induction', text: 'Start with full training and support from an experienced team.' },
+];
 
 export default function CareersPage() {
   return (
@@ -118,7 +137,8 @@ export default function CareersPage() {
             <p>
               Since {SITE.founded} we have cared for children with some of the most complex needs in residential care. Great
               care depends on great teams, so we keep homes small, put clinical expertise behind every team, and train and
-              promote our own people.
+              promote our own people. When you join Harmony, you join a team that knows this work and will back you to do
+              it well.
             </p>
           </div>
           <ul className="ab-facts cr-stats">
@@ -130,22 +150,27 @@ export default function CareersPage() {
             ))}
           </ul>
           <div className="cr-why-cols">
-            <div>
-              <h3 className="cr-sub">Training from day one</h3>
-              <ol className="cr-train">
+            <div className="cr-panel cr-panel-purple">
+              <p className="cr-panel-kicker">Learn and grow</p>
+              <h3 className="cr-panel-title">Training from day one, qualifications that last</h3>
+              <p className="cr-sub-intro">
+                You don’t need to arrive with all the answers. We give you a full induction, then the specialist training this
+                work really needs, and we back you all the way to recognised qualifications.
+              </p>
+              <ol className="cr-timeline">
                 {TRAINING.map((t, i) => (
                   <li key={t.title}>
-                    <span className="rf-strip-num" aria-hidden="true">{i + 1}</span>
-                    <div>
-                      <strong>{t.title}</strong>
-                      <span>{t.text}</span>
-                    </div>
+                    <span className="cr-tl-num" aria-hidden="true">{i + 1}</span>
+                    <strong>{t.title}</strong>
+                    <span>{t.text}</span>
                   </li>
                 ))}
               </ol>
             </div>
-            <div>
-              <h3 className="cr-sub">You’ll never face the hard days alone</h3>
+            <div className="cr-panel cr-panel-yellow">
+              <p className="cr-panel-kicker">Support around you</p>
+              <h3 className="cr-panel-title">You’ll never face the hard days alone</h3>
+              <p className="cr-sub-intro">This work can be tough. So we build support around our staff, not just our children.</p>
               <ul className="cr-support-list">
                 {SUPPORT.map((s) => (
                   <li key={s.title}>
@@ -164,42 +189,59 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="day-title">
-        <div className="wrap ab-split">
-          <div>
-            <h2 id="day-title" className="bv-title">
-              <span className="oc-tag oc-tag-dark oc-tag-stack">No two days are the same</span> Small homes where you really make a difference
-            </h2>
-            <p>
-              Our homes are ordinary family houses with no more than three children. That means time to cook together, help
-              with homework and really get to know each child. Because children stay with us, you see the change you help
-              make.
-            </p>
+      <section className="section section-tight" aria-labelledby="day-title">
+        <div className="wrap">
+          <div className="cr-dayband">
+            <div className="cr-day-head">
+              <div>
+                <h2 id="day-title" className="bv-title">
+                  <span className="oc-tag oc-tag-dark oc-tag-stack">No two days are the same</span> Small homes where you really
+                  make a difference
+                </h2>
+                <p>
+                  Our homes are ordinary family houses with no more than three children. That means time to cook together, help
+                  with homework, kick a ball in the garden and really get to know each child.
+                </p>
+                <p>
+                  As a key worker you’re at the heart of a child’s plan. Because children stay with us, you see the change you
+                  help make, and many keep in touch through our lifelong links.
+                </p>
+              </div>
+              <Photo
+                src="/images/homes/the-hollies/photo-8569.webp"
+                alt="The large back garden at The Hollies"
+                sizes="(max-width: 760px) 100vw, 40vw"
+                className="cr-day-photo"
+              />
+            </div>
+            <h3 className="visually-hidden">A day on shift</h3>
+            <ol className="cr-day-cards">
+              {DAY.map((d) => (
+                <li key={d.title}>
+                  <span className="cr-day-when">{d.title}</span>
+                  <span>{d.text}</span>
+                </li>
+              ))}
+            </ol>
           </div>
-          <ul className="cr-day">
-            {DAY.map((d) => (
-              <li key={d.title}>
-                <strong>{d.title}</strong>
-                <span>{d.text}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
-      <section className="section section-tint" aria-labelledby="path-title">
+      <section className="section cr-pathband" aria-labelledby="path-title">
         <div className="wrap">
           <div className="section-head">
             <h2 id="path-title" className="bv-title">
-              <span className="oc-tag oc-tag-dark">Where you could go</span> Start with us. Grow with us.
+              <span className="oc-tag">Where you could go</span> Start with us. Grow with us.
             </h2>
+            <p>
+              Many of our people start as care workers. With training, supervision and qualifications, there’s a real route to
+              leading a home of your own.
+            </p>
           </div>
-          <ol className="hw-cycle">
+          <ol className="cr-stairs">
             {PATH.map((p, i) => (
               <li key={p.title}>
-                <span className="hw-cycle-num" aria-hidden="true">
-                  {i + 1}
-                </span>
+                <span className="cr-step-tag">Step {i + 1}</span>
                 <h3>{p.title}</h3>
                 <p>{p.text}</p>
               </li>
@@ -214,7 +256,7 @@ export default function CareersPage() {
             <h2 id="roles-title" className="bv-title">
               <span className="oc-tag oc-tag-dark">Roles we recruit for</span> Find your role
             </h2>
-            <p>Experience helps, but the right attitude matters most. Pay is competitive for the area.</p>
+            <p>Experience helps, but the right attitude matters most. We’re always keen to hear from steady, patient and kind people.</p>
           </div>
           <RoleFinder roles={ROLES} />
         </div>
@@ -227,33 +269,36 @@ export default function CareersPage() {
               <span className="oc-tag oc-tag-dark">Apply</span> Ready to make a lasting difference?
             </h2>
           </div>
-          <ul className="cr-ways">
-            <li>
-              <h3>Fill in our application form</h3>
-              <p>Type into it or print it, then email it with your CV.</p>
-              <a className="btn btn-primary" href={FORM} download>
-                Download the form (PDF)
-              </a>
-            </li>
-            <li>
-              <h3>Send us your CV</h3>
-              <p>The quickest way. Use the short form below and attach your CV.</p>
-              <a className="btn btn-secondary" href="#cv-title">
-                Send your CV
-              </a>
-            </li>
-            <li>
-              <h3>Call for a chat</h3>
-              <p>Not sure which role suits you? Talk to us first.</p>
-              <a className="btn btn-ghost" href={`tel:${CONTACT.careers.tel}`}>
-                {CONTACT.careers.phone}
-              </a>
-            </li>
-          </ul>
+          <ol className="hw-cycle cr-steps">
+            {STEPS.map((st, i) => (
+              <li key={st.title}>
+                <span className="hw-cycle-num" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <h3>{st.title}</h3>
+                <p>{st.text}</p>
+                {i === 0 && (
+                  <a className="cr-step-link" href={FORM} download>
+                    Download the form (PDF)
+                  </a>
+                )}
+                {i === 1 && (
+                  <>
+                    <a className="cr-step-link" href={`mailto:${CONTACT.careers.email}`}>
+                      Email us
+                    </a>
+                    <a className="cr-step-link" href={`tel:${CONTACT.careers.tel}`}>
+                      {CONTACT.careers.phone}
+                    </a>
+                  </>
+                )}
+              </li>
+            ))}
+          </ol>
           <div className="ab-split cr-cv">
             <div>
               <h3 id="cv-title" className="cr-sub">Send us your CV</h3>
-              <p>Fill in a few details and your email will open ready to send. Attach your CV and we’ll call you.</p>
+              <p>Quicker? Fill in a few details and your email will open ready to send. Attach your CV and we’ll call you.</p>
               <h3 className="cr-sub">Common questions</h3>
               <div className="cr-faqs">
                 {FAQS.map((f) => (
@@ -263,12 +308,12 @@ export default function CareersPage() {
                   </details>
                 ))}
               </div>
-              <p className="small cr-after">{AFTER}</p>
             </div>
             <MailForm to={CONTACT.careers.email} {...CV_FORM} />
           </div>
           <p className="cr-safer">
-            <strong>Safer recruitment:</strong> every offer depends on {ALL_ROLES_NEED.map((n) => n.charAt(0).toLowerCase() + n.slice(1)).join('; ')}. We are committed to equal opportunities.
+            We are committed to safer recruitment and to equal opportunities for our staff and for the children and young people
+            in our care.
           </p>
         </div>
       </section>
