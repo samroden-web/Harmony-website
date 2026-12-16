@@ -10,6 +10,10 @@ import { QUOTES } from '@/data/quotes';
 import { CONTACT } from '@/data/site';
 import TrustBand from '@/components/TrustBand';
 import Stories from '@/components/Stories';
+import { spareTaker, pickFeatured } from '@/lib/gallery';
+import { glanceIcon } from '@/lib/glance-icon';
+import Icon from '@/components/Icon';
+import PageJump from '@/components/PageJump';
 import ProQuotes from '@/components/ProQuotes';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -47,6 +51,26 @@ export default async function HomeDetail({ params }) {
   const others = HOMES.filter((h) => h.slug !== home.slug);
   const factsheet = `/factsheets/${home.slug}.pdf`;
   const hasFactsheet = fs.existsSync(path.join(process.cwd(), 'public', factsheet));
+  // Sam, 16 Dec 2026: use the spare photos (not in the gallery preview) through
+  // the page so it is not so text heavy.
+  const take = spareTaker(home);
+  // Hero collage: two spare photos beside the main one (Sam, 16 Dec 2026);
+  // falls back to the gallery's own photos for a home with few spares.
+  const feat = pickFeatured(home.photos, 5).filter((p) => p.src !== home.hero.src);
+  const side = [take('Living spaces'), take('Bedrooms', 'Living spaces')].map((p, i) => p || feat[i]).filter(Boolean);
+  const aboutPhoto = take('Living spaces');
+  const mgrPhoto = take('Living spaces', 'Bedrooms');
+  const whoPhoto = take('Bedrooms', 'Living spaces');
+  const areaPhoto = take('Outside');
+  const jump = [
+    { id: 'gallery', label: 'Photos' },
+    home.floors.length > 0 && { id: 'plans', label: 'Floor plans' },
+    { id: 'who', label: 'Who it’s for' },
+    (home.stories || home.illustrations) && { id: 'stories', label: home.stories ? 'Stories' : 'Examples' },
+    { id: 'area', label: 'Location' },
+    { id: 'ofsted', label: 'Ofsted' },
+    { id: 'refer', label: 'Make a referral' },
+  ].filter(Boolean);
 
   return (
     <>
@@ -82,20 +106,38 @@ export default async function HomeDetail({ params }) {
               )}
             </div>
           </div>
-          <div className="home-hero-photo">
-            <Photo src={home.hero.src} alt={home.hero.alt} sizes="(max-width: 900px) 100vw, 50vw" priority />
+          <div className={side.length === 2 ? 'hm-collage' : 'home-hero-photo'}>
+            <a href="#gallery" className="hm-collage-main" aria-label={`${home.tour ? '360° tour available. ' : ''}See the photos of ${home.name}`}>
+              <Photo src={home.hero.src} alt={home.hero.alt} sizes="(max-width: 900px) 100vw, 34vw" priority />
+              {home.tour && <span className="hm-badge hm-badge-tour">360° tour available</span>}
+            </a>
+            {side.length === 2 &&
+              side.map((p, i) => (
+                <a key={p.src} href="#gallery" className={`hm-collage-side hm-collage-side-${i + 1}`} aria-label={i === 1 ? `See all ${home.photos.length} photos of ${home.name}` : `See the photos of ${home.name}`}>
+                  <Photo src={p.src} alt={p.cap} sizes="(max-width: 900px) 50vw, 17vw" />
+                  {i === 1 && <span className="hm-badge hm-badge-count">See all {home.photos.length} photos</span>}
+                </a>
+              ))}
           </div>
         </div>
       </section>
 
-      <section className="section section-tint" aria-labelledby="glance-title">
+      <PageJump items={jump} />
+
+      {/* Sam, 16 Dec 2026: home pages redesigned. Titles inline with their labels,
+          boxes and ticks in Nusrat and Lyndsay's lighter style, and spare photos
+          used through the page. */}
+      <section className="section hm-glance-sec" aria-labelledby="glance-title">
         <div className="wrap">
-          <h2 id="glance-title" className="glance-title">
+          <h2 id="glance-title" className="hm-glance-title">
             At a glance
           </h2>
-          <ul className="glance">
+          <ul className="glance hm-glance">
             {home.glance.map((g) => (
               <li key={g.label} className="glance-tile">
+                <span className="hm-glance-icon" aria-hidden="true">
+                  <Icon name={glanceIcon(g)} size={22} />
+                </span>
                 <span className="glance-big">{g.big}</span>
                 <span className="glance-label">{g.label}</span>
               </li>
@@ -104,20 +146,27 @@ export default async function HomeDetail({ params }) {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="about-title">
-        <div className="wrap split">
-          <div className="prose-block">
-            <h2 id="about-title">
-              <span className="oc-tag oc-tag-dark oc-tag-stack">The home</span>
-              {home.aboutTitle}
-            </h2>
-            {home.about.map((p) => (
-              <p key={p.slice(0, 30)}>{p}</p>
-            ))}
+      <section className="section section-tint" aria-labelledby="about-title">
+        <div className="wrap">
+          <div className={aboutPhoto ? 'hm-split' : ''}>
+            <div className="prose-block">
+              <h2 id="about-title" className="bv-title">
+                <span className="oc-tag oc-tag-dark">The home</span> {home.aboutTitle}
+              </h2>
+              {home.about.map((p) => (
+                <p key={p.slice(0, 30)}>{p}</p>
+              ))}
+            </div>
+            {aboutPhoto && (
+              <figure className="hm-photo">
+                <Photo src={aboutPhoto.src} alt={aboutPhoto.cap} sizes="(max-width: 900px) 100vw, 45vw" />
+                <figcaption>{aboutPhoto.cap}</figcaption>
+              </figure>
+            )}
           </div>
-          <div className="panel">
-            <h2 className="panel-title">Key features</h2>
-            <ul className="tick-list">
+          <div className="hm-features">
+            <h3>Key features</h3>
+            <ul className="tick-list hm-tick-2">
               {home.features.map((f) => (
                 <li key={f}>{f}</li>
               ))}
@@ -126,7 +175,7 @@ export default async function HomeDetail({ params }) {
         </div>
       </section>
 
-      <section className="section section-tint" id="gallery" aria-labelledby="gallery-title">
+      <section className="section" id="gallery" aria-labelledby="gallery-title">
         <div className="wrap">
           <h2 id="gallery-title" className="bv-title">
             <span className="oc-tag oc-tag-dark">Photos</span> Take a look inside
@@ -143,8 +192,16 @@ export default async function HomeDetail({ params }) {
               and warm (Nusrat), but kept for professionals who want them. */}
           <details className="plans-fold">
             <summary>
-              <span id="plans-title" className="plans-fold-title">Floor plans</span>
-              <span className="plans-fold-hint">View the layout of each floor</span>
+              <span className="plans-thumb" aria-hidden="true">
+                <img src={home.floors[0].img.src} alt="" width="120" height="80" loading="lazy" />
+              </span>
+              <span className="plans-fold-text">
+                <span id="plans-title" className="plans-fold-title">Floor plans</span>
+                <span className="plans-fold-hint">
+                  {home.floors.length} {home.floors.length === 1 ? 'floor' : 'floors'}: {home.floors.map((f) => f.name).join(', ')}
+                </span>
+              </span>
+              <span className="plans-fold-open">View plans</span>
             </summary>
             {home.floors.some((f) => f.rooms) && <p>Choose a floor, then a room, to find out more and see its photos.</p>}
             <FloorPlans floors={home.floors} photos={home.photos} homeName={home.name} />
@@ -155,36 +212,48 @@ export default async function HomeDetail({ params }) {
       )}
 
       {home.managerNote && (
-        <section className="section" aria-labelledby="mgr-title">
-          <div className="wrap">
-            <figure className="mgr">
-              <span className="mgr-initial" aria-hidden="true">
-                {home.managerNote.name[0]}
-              </span>
+        <section className="section section-tint" aria-labelledby="mgr-title">
+          <div className={mgrPhoto ? 'wrap hm-mgr hm-mgr-photo' : 'wrap hm-mgr'}>
+            {mgrPhoto && (
+              <figure className="hm-photo hm-photo-tall">
+                <Photo src={mgrPhoto.src} alt={mgrPhoto.cap} sizes="(max-width: 900px) 100vw, 40vw" />
+                <figcaption>{mgrPhoto.cap}</figcaption>
+              </figure>
+            )}
+            <figure className="mgr hm-mgr-card">
               <div>
-                <h2 id="mgr-title" className="mgr-kicker">
-                  Meet the manager
+                <h2 id="mgr-title" className="bv-title hm-mgr-title">
+                  <span className="mgr-initial" aria-hidden="true">
+                    {home.managerNote.name[0]}
+                  </span>
+                  <span>
+                    <span className="oc-tag oc-tag-dark oc-tag-stack">Meet the manager</span>
+                    {home.managerNote.name}, {home.managerNote.role.replace(/, .*$/, '')}
+                  </span>
                 </h2>
                 <blockquote className="mgr-text">
                   {home.managerNote.text.map((p) => (
                     <p key={p.slice(0, 30)}>{p}</p>
                   ))}
                 </blockquote>
-                <figcaption>
-                  <strong>{home.managerNote.name}</strong>, {home.managerNote.role}
-                </figcaption>
               </div>
             </figure>
           </div>
         </section>
       )}
 
-      <section className="section section-tint" aria-labelledby="who-title">
+      <section className="section" id="who" aria-labelledby="who-title">
         <div className="wrap">
           <h2 id="who-title" className="bv-title">
             <span className="oc-tag oc-tag-dark">Placements</span> Who {home.name} is for
           </h2>
-          <div className="who-cols">
+          <div className={whoPhoto ? 'hm-who hm-who-photo' : 'hm-who'}>
+            {whoPhoto && (
+              <figure className="hm-photo">
+                <Photo src={whoPhoto.src} alt={whoPhoto.cap} sizes="(max-width: 900px) 100vw, 33vw" />
+                <figcaption>{whoPhoto.cap}</figcaption>
+              </figure>
+            )}
             <div className="who-card">
               <ul className="tick-list">
                 {home.whoFor.map((w) => (
@@ -230,28 +299,35 @@ export default async function HomeDetail({ params }) {
         </section>
       )}
 
-      <section className="section" aria-labelledby="area-title">
-        <div className="wrap split">
-          <div className="prose-block">
-            <h2 id="area-title">
-              <span className="oc-tag oc-tag-dark oc-tag-stack">Location</span>
-              {home.area.title}
-            </h2>
-            <p>{home.area.text}</p>
-            <ul className="tick-list">
-              {home.area.points.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
-            <p className="small">To protect the privacy of the young people who live here, the full address is shared with placing authorities on referral.</p>
+      <section className="section" id="area" aria-labelledby="area-title">
+        <div className="wrap">
+          <h2 id="area-title" className="bv-title">
+            <span className="oc-tag oc-tag-dark">Location</span> {home.area.title}
+          </h2>
+          <div className="hm-area">
+            <div>
+              <p>{home.area.text}</p>
+              <ul className="tick-list">
+                {home.area.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+              <p className="small">To protect the privacy of the young people who live here, the full address is shared with placing authorities on referral.</p>
+            </div>
+            {areaPhoto && (
+              <figure className="hm-photo">
+                <Photo src={areaPhoto.src} alt={areaPhoto.cap} sizes="(max-width: 900px) 100vw, 33vw" />
+                <figcaption>{areaPhoto.cap}</figcaption>
+              </figure>
+            )}
+            {quote && <Quote id={quote.id} />}
           </div>
-          {quote ? <Quote id={quote.id} /> : <div />}
         </div>
       </section>
 
       {/* 16 Dec 2026: Ofsted as its own section after location, as Nusrat and
           Lyndsay's version, so the grade has room to be explained. */}
-      <section className="section section-tint" aria-labelledby="ofsted-title">
+      <section className="section section-tint" id="ofsted" aria-labelledby="ofsted-title">
         <div className="wrap ofsted-home">
           <div>
             <h2 id="ofsted-title" className="bv-title">

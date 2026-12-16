@@ -7,7 +7,7 @@
 export default function Stories({ stories, illustrations }) {
   if (stories) {
     return (
-      <section className="section section-tint" aria-labelledby="stories-title">
+      <section className="section section-tint" id="stories" aria-labelledby="stories-title">
         <div className="wrap">
           <div className="section-head">
             <h2 id="stories-title" className="bv-title">
@@ -43,7 +43,7 @@ export default function Stories({ stories, illustrations }) {
   }
   if (illustrations) {
     return (
-      <section className="section section-tint" aria-labelledby="illus-title">
+      <section className="section section-tint" id="stories" aria-labelledby="illus-title">
         <div className="wrap">
           <div className="section-head">
             <h2 id="illus-title" className="bv-title">

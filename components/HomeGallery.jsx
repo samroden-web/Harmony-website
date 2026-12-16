@@ -10,12 +10,7 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { IMAGE_SIZES } from '@/data/images';
 
-const pickFeatured = (photos, n) => {
-  const out = [photos[0]];
-  for (const p of photos) if (out.length < n && !out.some((o) => o.cat === p.cat)) out.push(p);
-  for (const p of photos) if (out.length < n && !out.includes(p)) out.push(p);
-  return out;
-};
+import { pickFeatured } from '@/lib/gallery';
 
 export default function HomeGallery({ photos, homeName, featured = 5 }) {
   const cats = ['All', ...new Set(photos.map((p) => p.cat))];

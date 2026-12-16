@@ -1,10 +1,10 @@
 Bring in Nusrat and Lyndsay's version, page by page (16 Dec 2026)
 
-Review round (Sam, after pack 16j went live), packs 16k and 16l
+Review round (Sam, after pack 16j went live), packs 16k to 16n
 - Referrals phone is now 07930 993668 (Lyndsay Miller, Responsible
   Individual), everywhere including the fact sheets.
 - What professionals say: three quotes on The Hollies page (social worker,
-  headteacher, IRO), role only, no initials, consent to confirm.
+  headteacher, IRO), role only, no initials; Sam confirmed permission for all.
 - Homepage hero: their lavender panel and dark gold heading "Children's homes
   in Staffordshire · since 2017" (gold darkened slightly to pass contrast);
   less space above the title; pathway sentence and "since 2017" line removed;
@@ -21,8 +21,8 @@ Review round (Sam, after pack 16j went live), packs 16k and 16l
 - Council band: label and title on one line, Pause button beside them,
   logos smaller (76px to 54px), frameworks as badges (band 86px shorter).
 - Homepage trimmed to nine sections: pathway slimmed to the four stages
-  (reasons and note stay on About); therapeutic care section removed (How we
-  care and About cover it); the Ofsted section replaced by "What others say":
+  (its three reasons later added back under them); therapeutic care section
+  removed (About covers it); the Ofsted section replaced by "What others say":
   Ofsted at The Willows, Ofsted at The Hollies and a social worker (consent
   confirmed by Sam), with a link to the Ofsted reports page.
 - Then: careers band moved up after the pathway, and "What others say" moved
@@ -36,8 +36,8 @@ Review round (Sam, after pack 16j went live), packs 16k and 16l
 - About: story cut to one paragraph (no names; the homepage carries the
   rest); pathway removed from About.
 - About: model of care now Nusrat and Lyndsay's section with their ring
-  diagram (colours matched, clinical provider unnamed); their PACE cards stay
-  on How we care only. Our story heading in the new label style.
+  diagram (colours matched, clinical provider unnamed), with the four PACE
+  cards under it. Our story heading in the new label style.
 - Sam's bio rewritten from his facts: chartered accountant, Deloitte,
   oversees a Registered Provider of Social Housing, 30+ specialist schemes,
   involved since 2022. Title now "Finance and Property Director" (Sam's
@@ -68,15 +68,23 @@ Review round (Sam, after pack 16j went live), packs 16k and 16l
 - Menu: "Our homes" opens a list of the six homes (as Nusrat's version): on
   hover, keyboard focus or the arrow button on desktop; listed underneath in
   the phone menu.
+- Home pages redesigned (Sam: the most important pages): titles inline with
+  their labels; At a glance, ticks and cards in Nusrat and Lyndsay's lighter
+  style; spare photos (not in the gallery preview) used through the page,
+  never laundries, offices, hallways or repeats of the same room.
+- Home pages, round two: hero collage (main photo plus two, with "360° tour
+  available" and "See all photos" badges); an "On this page" bar that sticks
+  and highlights where you are (a compact list on phones); icons on the At a
+  glance tiles; the floor plans bar shows a preview and the floors.
+- Our homes: header combined (label and title on one line; intro, Ofsted
+  line and figures in one row), 134px shorter.
 - About consistency: hero label in the homepage's gold style; Who we care
   for uses the same section label as the rest.
 - Nusrat's bio: "nearly eight years" (was ten; Harmony was founded in 2017).
-- Pathway: full version on How we care, with the "why it matters" points
-  (for the child, families, local authorities) and the note restored there;
-  they had dropped out when the homepage was slimmed. Homepage link now goes
-  to How we care.
 - Consistency: Our story and the careers band use the same gold section label
   as the other sections (on its own line in narrow columns).
+
+Earlier on 16 Dec (pack 16j), superseded where the review round above says so:
 
 Nusrat and Lyndsay rebuilt the site in their own Claude version instead of
 sending comments. Sam first moved their content across, then compared the two

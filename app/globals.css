@@ -5021,3 +5021,584 @@ dl.bv-grid {
   width: 44px;
   margin-left: -12px;
 }
+
+/* Home pages redesign (Sam, 16 Dec 2026): lighter boxes and ticks in Nusrat and
+   Lyndsay's style, inline titles, spare photos through the page. */
+.hm-glance-sec {
+  padding-top: clamp(28px, 4vw, 44px);
+  padding-bottom: clamp(28px, 4vw, 44px);
+}
+.hm-glance-title {
+  font-size: 1.35rem;
+  margin: 0 0 16px;
+}
+.hm-glance .glance-tile {
+  background: var(--white);
+  border: 2px solid #ece8f2;
+  border-radius: 20px;
+  box-shadow: none;
+  padding: 20px 20px 18px;
+}
+.hm-glance .glance-big {
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  color: var(--purple);
+}
+.hm-glance .glance-label {
+  color: #4a4260;
+}
+/* Ticks: soft yellow circle with a purple tick, everywhere. */
+.tick-list li {
+  padding-left: 34px;
+}
+.tick-list li::before {
+  left: 0;
+  top: 0.18em;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: #fcefc2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.5 12.5l3 3 6-6.5' fill='none' stroke='%235a4a79' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 22px 22px no-repeat;
+}
+.hm-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+}
+.hm-photo {
+  margin: 0;
+}
+.hm-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 20px;
+  display: block;
+}
+.hm-photo figcaption {
+  margin-top: 8px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.hm-photo-tall img {
+  aspect-ratio: auto;
+  height: 100%;
+  min-height: 320px;
+}
+.hm-features {
+  margin-top: 28px;
+  background: var(--white);
+  border-radius: 20px;
+  padding: 24px 26px 8px;
+}
+.hm-features h3 {
+  margin: 0 0 16px;
+}
+.hm-tick-2 {
+  columns: 2;
+  column-gap: 32px;
+}
+.hm-tick-2 li {
+  break-inside: avoid;
+}
+.hm-mgr {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.hm-mgr-photo {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.hm-mgr-photo .hm-photo {
+  display: flex;
+  flex-direction: column;
+}
+.hm-mgr-photo .hm-photo img {
+  flex: 1;
+}
+.hm-mgr-card {
+  margin: 0;
+  background: var(--white);
+  border-radius: 20px;
+  padding: clamp(22px, 3vw, 34px);
+  border-left: 5px solid var(--yellow);
+}
+.hm-mgr-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 1.35rem;
+  margin-bottom: 14px;
+}
+.hm-mgr-title .mgr-initial {
+  flex: 0 0 auto;
+}
+.hm-who {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+.hm-who-photo {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+.hm-who-photo .hm-photo img {
+  height: 100%;
+  aspect-ratio: auto;
+  min-height: 260px;
+}
+.hm-who .who-card {
+  border: 2px solid #ece8f2;
+  border-top: 4px solid var(--yellow);
+  box-shadow: none;
+}
+.hm-area {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.ofsted-home {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: center;
+}
+@media (max-width: 1000px) {
+  .hm-who-photo,
+  .hm-area {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hm-who-photo .hm-photo,
+  .hm-area > div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 760px) {
+  .hm-split,
+  .hm-mgr-photo,
+  .hm-who,
+  .hm-who-photo,
+  .hm-area {
+    grid-template-columns: 1fr;
+  }
+  .hm-tick-2 {
+    columns: 1;
+  }
+}
+.hm-glance .glance-big {
+  font-size: clamp(1.25rem, 1.7vw, 1.55rem);
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+.st-list:has(> li:nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1000px) {
+  .st-list:has(> li:nth-child(3):last-child) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Home pages, round two (Sam, 16 Dec 2026): hero collage, "On this page" bar,
+   icons on At a glance, and a preview on the floor plans bar. */
+.home-hero-grid {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+}
+.hm-collage {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+  height: clamp(300px, 32vw, 440px);
+  position: relative;
+}
+.hm-collage::before {
+  content: '';
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 10px solid var(--yellow);
+  right: -34px;
+  top: -34px;
+  z-index: 0;
+}
+.hm-collage > a {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 18px;
+  z-index: 1;
+  box-shadow: 0 10px 28px rgba(46, 36, 64, 0.14);
+}
+.hm-collage-main {
+  grid-row: 1 / 3;
+  border-radius: 22px !important;
+}
+.hm-collage img,
+.home-hero-photo .hm-collage-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.hm-collage > a:hover img,
+.hm-collage > a:focus-visible img {
+  transform: scale(1.04);
+}
+.home-hero-photo .hm-collage-main {
+  display: block;
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+}
+.hm-badge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--purple-ink);
+  font-weight: 800;
+  font-size: 0.82rem;
+  padding: 7px 12px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(46, 36, 64, 0.18);
+}
+.hm-badge-tour {
+  background: var(--purple);
+  color: var(--white);
+}
+.hm-badge-count {
+  left: auto;
+  right: 12px;
+}
+/* On this page */
+.pj {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: saturate(1.4) blur(8px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.pj-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.pj-label {
+  flex: 0 0 auto;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7d6200;
+}
+.pj ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pj ul::-webkit-scrollbar {
+  display: none;
+}
+.pj a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--purple-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.pj a:hover {
+  background: var(--tint);
+}
+.pj a[aria-current='location'] {
+  background: var(--purple);
+  color: var(--white);
+}
+.pj li:last-child a {
+  color: #5c4700;
+  background: var(--yellow-soft);
+}
+.pj li:last-child a[aria-current='location'] {
+  background: var(--yellow);
+  color: var(--purple-ink);
+}
+#gallery,
+#plans,
+#who,
+#stories,
+#area,
+#ofsted,
+#refer {
+  scroll-margin-top: 64px;
+}
+/* At a glance icons */
+.hm-glance .glance-tile {
+  position: relative;
+  padding-right: 52px;
+}
+.hm-glance-icon {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--yellow-soft);
+}
+.hm-glance li:nth-child(even) .hm-glance-icon {
+  background: #ede8f5;
+}
+.hm-glance-icon .icon {
+  stroke: var(--purple);
+}
+/* Floor plans bar preview */
+.plans-fold > summary {
+  justify-content: flex-start;
+  gap: 18px;
+  padding: 14px 0;
+}
+.plans-fold > summary::after {
+  display: none;
+}
+.plans-thumb {
+  flex: 0 0 auto;
+  width: 120px;
+  height: 80px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f7f5fa;
+  border: 2px solid #ece8f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.plans-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6px;
+}
+.plans-fold-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+.plans-fold-text .plans-fold-hint {
+  margin-left: 0;
+  font-weight: 600;
+}
+.plans-fold-open {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--purple);
+  color: var(--white);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+.plans-fold-open::after {
+  content: '+';
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.plans-fold[open] .plans-fold-open::after {
+  content: '\2212';
+}
+@media (max-width: 900px) {
+  .home-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .hm-collage {
+    height: 320px;
+  }
+  .hm-collage::before {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .hm-collage {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1.6fr 1fr;
+    height: 340px;
+  }
+  .hm-collage-main {
+    grid-row: 1;
+    grid-column: 1 / 3;
+  }
+  .pj-label {
+    display: none;
+  }
+  .plans-thumb {
+    width: 72px;
+    height: 56px;
+  }
+  .plans-fold-text .plans-fold-hint {
+    display: none;
+  }
+  .plans-fold-open {
+    padding: 0 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm-collage img {
+    transition: none;
+  }
+  .hm-collage > a:hover img {
+    transform: none;
+  }
+}
+.hm-glance .glance-tile {
+  padding-right: 20px;
+}
+.hm-glance-icon {
+  position: static;
+  margin-bottom: 10px;
+}
+.pj-mobile {
+  display: none;
+}
+@media (max-width: 760px) {
+  .pj-list,
+  .pj-label {
+    display: none;
+  }
+  .pj-mobile {
+    display: block;
+    width: 100%;
+    position: relative;
+  }
+  .pj-mobile > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--purple-ink);
+    cursor: pointer;
+  }
+  .pj-mobile > summary::-webkit-details-marker {
+    display: none;
+  }
+  .pj-mobile > summary::after {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border-right: 2.5px solid var(--purple);
+    border-bottom: 2.5px solid var(--purple);
+    transform: rotate(45deg) translateY(-3px);
+    margin-left: 4px;
+  }
+  .pj-mobile[open] > summary::after {
+    transform: rotate(-135deg);
+  }
+  .pj-now {
+    margin-left: auto;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .pj-mobile ul {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow: visible;
+    padding: 0 0 10px;
+  }
+  .pj-mobile a {
+    width: 100%;
+  }
+}
+@media (max-width: 760px) {
+  .pj .pj-list {
+    display: none;
+  }
+  .pj .pj-mobile ul {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+}
+.hm-mgr-photo {
+  align-items: center;
+}
+.hm-mgr-photo .hm-photo img,
+.hm-photo-tall img {
+  flex: none;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+}
+
+/* Our homes: compact header (Sam, 16 Dec 2026) */
+.oh-head-compact {
+  padding: clamp(24px, 3.5vw, 40px) 0 clamp(16px, 2.5vw, 28px);
+}
+.oh-title {
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  margin: 0 0 12px;
+}
+.oh-head-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 24px 40px;
+  align-items: center;
+}
+.oh-head-row .oh-lead {
+  margin: 0;
+}
+.oh-head-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.oh-chips {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.oh-chips li {
+  background: var(--white);
+  border: 2px solid #ece8f2;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 700;
+  color: #4a4260;
+}
+.oh-chips strong {
+  color: var(--purple);
+  font-size: 1.1rem;
+  margin-right: 2px;
+}
+@media (max-width: 900px) {
+  .oh-head-row {
+    grid-template-columns: 1fr;
+  }
+}

@@ -21,31 +21,37 @@ export const metadata = {
 export default function OurHomesPage() {
   return (
     <>
-      <section className="oh-head">
-        <div className="wrap oh-head-grid">
-          <div>
-            <p className="kicker">Our homes</p>
-            <h1>Homes across Staffordshire</h1>
+      {/* Sam, 16 Dec 2026: title combined onto one line with its label, and the
+          intro, Ofsted line and figures in one compact row, to save space. */}
+      <section className="oh-head oh-head-compact">
+        <div className="wrap">
+          <h1 className="bv-title oh-title">
+            <span className="oc-tag oc-tag-dark">Our homes</span> Homes across Staffordshire
+          </h1>
+          <div className="oh-head-row">
             <p className="oh-lead">
               Normal family houses in residential areas, each with its own team. Choose a home to see photos, floor plans
-              and, for most, a 360° tour. To keep children safe, we do not publish addresses; placing authorities can ask us for
-              full details.
+              and, for most, a 360° tour. To keep children safe, we do not publish addresses; placing authorities can ask us
+              for full details.
             </p>
-            <p className="tick-pill oh-pill">
-              <Icon name="check" />
-              We only run Ofsted-registered homes. Every home is registered before a child moves in.
-            </p>
+            <div className="oh-head-side">
+              <p className="tick-pill">
+                <Icon name="check" />
+                Every home is Ofsted-registered before a child moves in.
+              </p>
+              <ul className="oh-chips" aria-label="Our homes in numbers">
+                <li>
+                  <strong>{CHILDRENS_HOMES.length}</strong> children’s homes
+                </li>
+                <li>
+                  <strong>{SUPPORTED.length}</strong> for 16+{PLANNED.length > 0 && `, ${WORDS[PLANNED.length]} planned`}
+                </li>
+                <li>
+                  <strong>{TOWNS.length}</strong> towns
+                </li>
+              </ul>
+            </div>
           </div>
-          <ul className="oh-stats" aria-label="Our homes in numbers">
-            <li>
-              <span className="oh-stat-big">{CHILDRENS_HOMES.length + SUPPORTED.length}</span> homes: {CHILDRENS_HOMES.length} children’s homes
-              and {SUPPORTED.length} for 16+
-              {PLANNED.length > 0 && `, with ${WORDS[PLANNED.length]} more planned`}
-            </li>
-            <li>
-              <span className="oh-stat-big">{TOWNS.length}</span> towns: {listOf(TOWNS)}
-            </li>
-          </ul>
         </div>
       </section>
 
