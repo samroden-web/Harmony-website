@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Icon from './Icon';
 import { PLACING_AUTHORITIES, REGIONS, FRAMEWORKS } from '@/data/trust';
 
 // Councils we have worked with, as Nusrat and Lyndsay's scrolling logo band
@@ -21,10 +22,14 @@ export default function TrustBand() {
   const [paused, setPaused] = useState(false);
   return (
     <section className={paused ? 'trust-band la-paused' : 'trust-band'} aria-labelledby="trust-title">
+      {/* Sam, 16 Dec 2026: label and title on one line (as Outcomes), smaller
+          logos, and the frameworks as badges with our own icon (not their
+          logos, which would need permission like the councils'). */}
       <div className="wrap trust-head">
-        <div>
-          <p className="trust-kicker">Trusted across England</p>
-          <h2 id="trust-title">Local authorities we have worked with</h2>
+        <div className="trust-head-text">
+          <h2 id="trust-title">
+            <span className="oc-tag">Trusted across England</span> Local authorities we have worked with
+          </h2>
           <p className="trust-lead">We have cared for children and young people placed by councils across {REGIONS}.</p>
         </div>
         <button type="button" className="la-toggle" aria-pressed={paused} onClick={() => setPaused(!paused)}>
@@ -45,17 +50,16 @@ export default function TrustBand() {
           </ul>
         </div>
       </div>
-      <div className="wrap">
-        <p className="trust-fw">
-          Harmony is also part of the{' '}
-          {FRAMEWORKS.map((f, i) => (
-            <span key={f}>
-              {i > 0 && (i === FRAMEWORKS.length - 1 ? ' and ' : ', ')}
-              <strong>{f}</strong>
-            </span>
+      <div className="wrap trust-fw-row">
+        <p className="trust-fw-label">Harmony is part of</p>
+        <ul className="trust-fw-list">
+          {FRAMEWORKS.map((f) => (
+            <li key={f}>
+              <Icon name="network" />
+              {f}
+            </li>
           ))}
-          .
-        </p>
+        </ul>
       </div>
     </section>
   );

@@ -3,6 +3,7 @@
 // referrals one working day, messages two, CVs five.
 import { HOMES } from './homes.js';
 import { ROLES } from './vacancies.js';
+import { CONTACT } from './site.js';
 
 const homeOption = (h) => `${h.name} (${h.town}${h.solo && h.places === 1 ? ', solo' : ''}${h.service === 'supported-accommodation' ? ', 16+' : ''})`;
 
@@ -14,7 +15,7 @@ export const REFERRAL_FORM = {
   consent:
     'I confirm I have authority to make this referral, and that Harmony may contact me about it. Referral information is handled in line with UK GDPR and our privacy notice.',
   doneText:
-    'Once you send the email, our referrals team will contact you within one working day to talk about matching and next steps. If it is urgent, please call 07874 846292.',
+    `Once you send the email, our referrals team will contact you within one working day to talk about matching and next steps. If it is urgent, please call ${CONTACT.referrals.phone}.`,
   sections: [
     {
       title: 'About you',

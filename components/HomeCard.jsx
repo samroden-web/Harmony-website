@@ -6,7 +6,9 @@ import OfstedStatus from './OfstedStatus';
 // went nowhere). Heading carries the link; the card is made clickable in CSS.
 // showOfsted=false on the homepage (Sam, 5 Dec 2026): grades are shown on each
 // home page and the Our homes page instead.
-export default function HomeCard({ home, headingLevel = 3, showOfsted = true }) {
+// short: the homepage's one-line version (Sam, 16 Dec 2026, from the team's
+// version).
+export default function HomeCard({ home, headingLevel = 3, showOfsted = true, short = false }) {
   const H = `h${headingLevel}`;
   return (
     <article className="home-card">
@@ -24,10 +26,16 @@ export default function HomeCard({ home, headingLevel = 3, showOfsted = true }) 
             {home.name}
           </Link>
         </H>
-        <p className="home-card-meta">
-          Ages {home.ages} · {home.placesLabel}
-        </p>
-        <p className="home-card-summary">{home.summary}</p>
+        {short ? (
+          <p className="home-card-summary">{home.cardLine}</p>
+        ) : (
+          <>
+            <p className="home-card-meta">
+              Ages {home.ages} · {home.placesLabel}
+            </p>
+            <p className="home-card-summary">{home.summary}</p>
+          </>
+        )}
         {showOfsted && <OfstedStatus home={home} compact />}
         <span className="home-card-more" aria-hidden="true">
           See the home

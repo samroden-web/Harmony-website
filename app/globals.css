@@ -4093,3 +4093,371 @@ button.btn {
 .faq-pro {
   margin-top: 28px;
 }
+
+/* What professionals say (16 Dec 2026) */
+.pro-quotes {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.pro-quotes figure {
+  margin: 0;
+  height: 100%;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 24px 22px;
+  border-top: 4px solid var(--yellow);
+  display: flex;
+  flex-direction: column;
+}
+.pro-quotes blockquote {
+  margin: 0 0 14px;
+  flex: 1;
+}
+.pro-quotes blockquote p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.pro-quotes blockquote p::before {
+  content: '\201C';
+  display: block;
+  font-size: 3rem;
+  line-height: 0.6;
+  color: var(--yellow);
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.pro-quotes figcaption {
+  font-weight: 800;
+  color: var(--purple);
+}
+@media (max-width: 960px) {
+  .pro-quotes {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Homepage hero, team styling (16 Dec 2026) */
+.hero {
+  padding: 20px 0 clamp(36px, 5vw, 64px);
+}
+.hero .hero-grid {
+  background: var(--tint);
+  border-radius: 28px;
+  padding: clamp(24px, 4vw, 48px);
+}
+.hero-kicker {
+  color: #7d6200; /* their #8A6D00 is 4.3:1 on our lavender; this is 5.1:1 */
+  letter-spacing: 0.12em;
+}
+.hero {
+  padding-top: 16px;
+}
+.hero .hero-grid {
+  padding-top: clamp(20px, 2.5vw, 30px);
+}
+.nowrap {
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .hero .hero-grid {
+    margin-left: 12px;
+    margin-right: 12px;
+    padding-left: 18px;
+    padding-right: 18px;
+    width: auto;
+  }
+}
+.hp-families {
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line, #e4dfec);
+  color: var(--muted);
+}
+.hp-families a {
+  font-weight: 800;
+  color: var(--purple);
+}
+.oc-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: end;
+  margin-bottom: 32px;
+}
+.oc-head h2 {
+  margin: 0;
+}
+.oc-head > p {
+  margin: 0;
+  color: #ece8f3;
+}
+@media (max-width: 900px) {
+  .oc-head {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+/* Outcomes head, one line (replaces the two-column version) */
+.oc-head {
+  display: block;
+  margin-bottom: 32px;
+}
+.oc-head h2 {
+  margin: 0 0 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+}
+.oc-tag {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f5d867; /* lighter yellow: 5.5:1 on purple at small size */
+  padding-right: 16px;
+  border-right: 2px solid rgba(255, 255, 255, 0.35);
+  line-height: 1.4;
+}
+.oc-head > p {
+  max-width: none;
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .oc-tag {
+    border-right: 0;
+    padding-right: 0;
+    flex-basis: 100%;
+  }
+}
+/* Outcomes head v3 (Sam, 16 Dec 2026): label the same size as the title, and
+   the intro stops where the title ends. */
+.oc-head {
+  display: inline-grid;
+  max-width: 100%;
+}
+.oc-head > p {
+  width: 0;
+  min-width: 100%;
+}
+.oc-tag {
+  font-size: inherit;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--yellow);
+  line-height: inherit;
+}
+.oc-head {
+  grid-template-columns: minmax(0, max-content);
+  gap: 0;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .oc-head {
+    display: block;
+  }
+  .oc-head > p {
+    width: auto;
+  }
+}
+
+/* Our homes head: title with the Ofsted tick pill beside it (16 Dec 2026) */
+.hp-homes-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-bottom: 10px;
+}
+.hp-homes-title h2 {
+  margin: 0;
+}
+.tick-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 16px 8px 12px;
+  background: var(--white);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--purple-ink);
+}
+.section-head .tick-pill {
+  color: var(--purple-ink);
+  font-size: 0.95rem;
+}
+.tick-pill .icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+}
+@media (min-width: 900px) {
+  .hp-homes-title {
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--gutter));
+  }
+  .hp-homes-title .tick-pill {
+    white-space: nowrap;
+  }
+}
+.hp-homes-title .tick-pill {
+  max-width: none;
+}
+
+/* Council band v2 (Sam, 16 Dec 2026) */
+.trust-head {
+  align-items: center;
+}
+.trust-head-text h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  margin: 0 0 8px;
+}
+.trust-head-text .trust-lead {
+  margin: 0 0 18px;
+}
+.la-toggle {
+  margin-bottom: 18px;
+}
+.la-badge,
+.la-badge img {
+  height: 54px;
+}
+.la-badge {
+  border-radius: 12px;
+}
+.la-list {
+  gap: 12px;
+}
+.la-fade {
+  margin-bottom: 22px;
+}
+.trust-fw-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+.trust-fw-label {
+  margin: 0;
+  font-weight: 700;
+  color: #ece8f3;
+}
+.trust-fw-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.trust-fw-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 8px 16px 8px 12px;
+  font-weight: 800;
+  color: var(--white);
+}
+.trust-fw-list .icon {
+  width: 20px;
+  height: 20px;
+  stroke: var(--yellow);
+  flex: 0 0 auto;
+}
+@media (max-width: 600px) {
+  .trust-head-text .oc-tag {
+    border-right: 0;
+    padding-right: 0;
+    flex-basis: 100%;
+  }
+}
+@media (min-width: 760px) {
+  .trust-head {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+  }
+  .trust-head .la-toggle {
+    flex: 0 0 auto;
+  }
+  .trust-head-text {
+    display: inline-grid;
+    grid-template-columns: minmax(0, max-content);
+  }
+  .trust-head-text .trust-lead {
+    width: 0;
+    min-width: 100%;
+    max-width: none;
+  }
+}
+@media (min-width: 1000px) {
+  .trust-head-text h2 {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+}
+.trust-head {
+  column-gap: 28px;
+}
+
+/* Homepage: slim pathway head and "What others say" (16 Dec 2026) */
+.oc-tag-dark {
+  color: #7d6200;
+  border-right-color: rgba(46, 36, 64, 0.25);
+}
+.hp-path-head h2,
+#others-say-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+}
+.hp-path-head p {
+  max-width: 80ch;
+}
+.hp-path-head p a {
+  font-weight: 800;
+  white-space: nowrap;
+}
+.pro-quotes figcaption span {
+  display: block;
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.hp-say-more {
+  margin: 20px 0 0;
+}
+.hp-say-more a {
+  font-weight: 800;
+}
+@media (max-width: 600px) {
+  .oc-tag-dark {
+    border-right: 0;
+    padding-right: 0;
+    flex-basis: 100%;
+  }
+}
+/* Section label on its own line, for headings in narrow columns (16 Dec 2026) */
+.oc-tag-stack {
+  display: block;
+  border-right: 0;
+  padding-right: 0;
+  margin-bottom: 4px;
+}

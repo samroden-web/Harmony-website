@@ -10,6 +10,7 @@ import { QUOTES } from '@/data/quotes';
 import { CONTACT } from '@/data/site';
 import TrustBand from '@/components/TrustBand';
 import Stories from '@/components/Stories';
+import ProQuotes from '@/components/ProQuotes';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -203,6 +204,8 @@ export default async function HomeDetail({ params }) {
       </section>
 
       <Stories stories={home.stories} illustrations={home.illustrations} />
+
+      <ProQuotes home={home} />
 
       {home.safeguards && (
         <section className="section" aria-labelledby="safe-title">

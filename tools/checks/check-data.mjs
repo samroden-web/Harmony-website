@@ -9,6 +9,7 @@ import path from 'node:path';
 import { fail, finish } from './lib.mjs';
 import { HOMES } from '../../data/homes.js';
 import { QUOTES } from '../../data/quotes.js';
+import { PRO_QUOTES } from '../../data/professional-quotes.js';
 import { PEOPLE } from '../../data/people.js';
 import { FAQS } from '../../data/faqs.js';
 import { ROLES } from '../../data/vacancies.js';
@@ -16,14 +17,14 @@ import { HOME_DOCUMENTS } from '../../data/documents.js';
 import { IMAGE_SIZES } from '../../data/images.js';
 import { CONTACT, SITE, NAV, FOOTER_NAV } from '../../data/site.js';
 
-const EXPECTED = { homes: 6, quotes: 5, people: 4, faqs: 6, roles: 4, documents: 6 };
-const sets = { homes: HOMES, quotes: QUOTES, people: PEOPLE, faqs: FAQS, roles: ROLES, documents: HOME_DOCUMENTS };
+const EXPECTED = { homes: 6, quotes: 5, proQuotes: 3, people: 4, faqs: 6, roles: 4, documents: 6 };
+const sets = { homes: HOMES, quotes: QUOTES, proQuotes: PRO_QUOTES, people: PEOPLE, faqs: FAQS, roles: ROLES, documents: HOME_DOCUMENTS };
 
 for (const [k, n] of Object.entries(EXPECTED)) {
   if (sets[k].length !== n) fail(`${k}: expected ${n} entries, found ${sets[k].length}`);
 }
 
-const idOf = { homes: 'slug', quotes: 'id', people: 'id', faqs: 'id', roles: 'id', documents: 'home' };
+const idOf = { homes: 'slug', quotes: 'id', proQuotes: 'id', people: 'id', faqs: 'id', roles: 'id', documents: 'home' };
 for (const [k, arr] of Object.entries(sets)) {
   const ids = arr.map((x) => x[idOf[k]]);
   const dup = ids.filter((x, i) => ids.indexOf(x) !== i);
@@ -90,6 +91,12 @@ for (const q of QUOTES) {
   if (!q.source || !q.date) fail(`quote ${q.id}: missing source or date`);
   if (q.home && !slugs.includes(q.home)) fail(`quote ${q.id}: unknown home ${q.home}`);
   if (!/^Ofsted/.test(q.source)) fail(`quote ${q.id}: only Ofsted quotes are cleared for use`);
+}
+// Professionals' quotes: role only, a known home, and no children's initials.
+for (const q of PRO_QUOTES) {
+  if (!q.role || !q.text) fail(`proQuote ${q.id}: missing role or text`);
+  if (!slugs.includes(q.home)) fail(`proQuote ${q.id}: unknown home ${q.home}`);
+  if (/\b[A-Z]{2,3}\b/.test(q.text)) fail(`proQuote ${q.id}: looks like a child's initials; use [him], [her] or [the young person]`);
 }
 
 for (const d of HOME_DOCUMENTS) if (!slugs.includes(d.home)) fail(`documents: unknown home ${d.home}`);

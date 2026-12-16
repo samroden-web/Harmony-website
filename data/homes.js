@@ -1290,7 +1290,20 @@ export const HOMES = [
 
 // Each gallery opens with the same photo as the home's hero and card (Sam,
 // 5 Dec 2026), so the order stays in step if a hero is changed.
+// Short card lines for the homepage, from Nusrat and Lyndsay's version (Sam,
+// 16 Dec 2026: their shorter tiles are better). Oak House's line avoids the
+// team's "each with an en-suite" until that is confirmed.
+const CARD_LINES = {
+  'the-hollies': 'Up to 3 children and young people, with a big garden.',
+  'the-willows': 'Up to 3 children and young people, with en-suite bedrooms.',
+  'oak-house': 'Up to 3 children and young people, in a spacious detached home.',
+  'cherry-blossom-house': 'One child or young person with high and complex needs.',
+  'brook-house': 'Up to 6 young people, with 24/7 team support at the home.',
+  'poppy-house': 'Our second supported home, with en-suite bedrooms.',
+};
+
 for (const h of HOMES) {
+  h.cardLine = CARD_LINES[h.slug];
   const i = h.photos.findIndex((p) => p.src === h.hero.src);
   if (i > 0) h.photos.unshift(...h.photos.splice(i, 1));
 }
@@ -1322,6 +1335,7 @@ export const PLANNED = [
     ages: '16 to 17',
     placesLabel: 'Up to 6 young people',
     summary: 'We are planning a third 16+ supported home, in Burton upon Trent, to extend our service across Staffordshire.',
+    cardLine: 'Our third supported home, being planned now.',
   },
 ];
 

@@ -23,8 +23,10 @@ export const SITE = {
 
 export const CONTACT = {
   referrals: {
-    phone: '07874 846292',
-    tel: '+447874846292',
+    // Sam, 16 Dec 2026: referrals go to Lyndsay Miller, our Responsible
+    // Individual (was 07874 846292).
+    phone: '07930 993668',
+    tel: '+447930993668',
     // One inbox for everything (team version, Dec 2026). Referrers are asked to
     // send from secure work email and use initials only.
     email: 'enquiries@harmonycrh.co.uk',

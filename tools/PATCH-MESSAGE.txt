@@ -1,5 +1,37 @@
 Bring in Nusrat and Lyndsay's version, page by page (16 Dec 2026)
 
+Review round (Sam, after pack 16j went live)
+- Referrals phone is now 07930 993668 (Lyndsay Miller, Responsible
+  Individual), everywhere including the fact sheets.
+- What professionals say: three quotes on The Hollies page (social worker,
+  headteacher, IRO), role only, no initials, consent to confirm.
+- Homepage hero: their lavender panel and dark gold heading "Children's homes
+  in Staffordshire · since 2017" (gold darkened slightly to pass contrast);
+  less space above the title; pathway sentence and "since 2017" line removed;
+  "Placement enquiries" phone line removed (the number is in the top band);
+  Ofsted badge removed from the hero, as theirs (it stays, larger, in the
+  Ofsted section with the inspector quotes).
+- Homepage route boxes removed (referrals and careers are in the menu, header
+  and hero); a line at the end of Our story links to the families page.
+- Outcomes: "Outcomes" (yellow, same size) and the title on one line; the
+  intro stops where the title ends, three lines.
+- Our homes (homepage): the team's one-line card text (Oak House line avoids
+  the unconfirmed en-suites); the Ofsted line as their tick pill, beside the
+  title.
+- Council band: label and title on one line, Pause button beside them,
+  logos smaller (76px to 54px), frameworks as badges (band 86px shorter).
+- Homepage trimmed to nine sections: pathway slimmed to the four stages
+  (reasons and note stay on About); therapeutic care section removed (How we
+  care and About cover it); the Ofsted section replaced by "What others say":
+  Ofsted at The Willows, Ofsted at The Hollies and a social worker (consent
+  confirmed by Sam), with a link to the Ofsted reports page.
+- Then: careers band moved up after the pathway, and "What others say" moved
+  to the end, just before the referral box, with the IRO, the social worker and
+  Ofsted at The Willows. Sam confirmed permission for all the professionals'
+  quotes.
+- Consistency: Our story and the careers band use the same gold section label
+  as the other sections (on its own line in narrow columns).
+
 Nusrat and Lyndsay rebuilt the site in their own Claude version instead of
 sending comments. Sam first moved their content across, then compared the two
 versions page by page and chose what to keep. Their content is good but
@@ -72,6 +104,8 @@ To discuss with Nusrat and Lyndsay before go-live
 - Council logos: each council's permission (logos shown for now).
 - Evidence for the outcome figures (50+, 15 months, 70%, 100%).
 - Consent for each young person's story; the Willows story may be identifiable.
+  (Professionals' quotes: permission confirmed by Sam.)
+- Framework logo files (West Midlands, D2N2, CRRAG) to replace the icons.
 - Each manager's and director's agreement to being named.
 - En-suites at Oak House (The Willows confirmed by its manager).
 - Framework memberships (West Midlands, D2N2, CRRAG).
