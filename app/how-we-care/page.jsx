@@ -250,18 +250,38 @@ export default function HowWeCarePage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="hw-pathway-title">
+      <section className="section" id="pathway" aria-labelledby="hw-pathway-title">
         <div className="wrap">
           <div className="section-head">
             <p className="kicker">One pathway</p>
-            <h2 id="hw-pathway-title">Getting ready for adult life</h2>
+            <h2 id="hw-pathway-title">A home for each stage, and getting ready for adult life</h2>
             <p>
-              As young people get older, we help them build the practical skills they will need: cooking, budgeting,
-              travelling on their own and looking after a home. In our 16+ supported accommodation this becomes the main
-              focus, built around each young person’s pathway plan.
+              Because we have homes at each stage, a child can move on with us as their needs change, to a team who
+              already know them. As young people get older, we help them build the practical skills they will need:
+              cooking, budgeting, travelling on their own and looking after a home.
             </p>
           </div>
           <Pathway />
+          {/* 16 Dec 2026: the full pathway lives here; the "why it matters" points
+              were restored here after the homepage was slimmed. */}
+          <ul className="pw-why">
+            <li>
+              <h3>For the child</h3>
+              <p>Fewer moves to unfamiliar places, relationships that carry on, and progress that is not lost at each move.</p>
+            </li>
+            <li>
+              <h3>For families</h3>
+              <p>One provider to stay in touch with, and a clear plan for what comes next.</p>
+            </li>
+            <li>
+              <h3>For local authorities</h3>
+              <p>Planned step-downs as needs reduce, with the child’s history and clinical picture moving with them, and a placement that matches the support they need now.</p>
+            </li>
+          </ul>
+          <p className="pw-note">
+            A child moves on only when they are ready and their social worker and placing authority agree. Not every child
+            will need every stage.
+          </p>
         </div>
       </section>
 

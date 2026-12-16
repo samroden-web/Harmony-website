@@ -1,6 +1,12 @@
 // Leadership shown on /about, from Nusrat and Lyndsay's version (Dec 2026):
 // first names and their own bios. Sam (16 Dec 2026) is happy to name the
 // directors; each person's agreement to their bio is to be confirmed.
+// Sam's bio rewritten from his own facts (16 Dec 2026): ACA, Deloitte, oversees
+// a Registered Provider of Social Housing, 30+ specialist schemes, involved
+// since 2022 (AHSP became a shareholder in Dec 2023; Sam helped for about a
+// year before). Title: Sam is not a statutory director (only Richard and
+// Nusrat are); raised with him, and he chose "Finance and Property
+// Director" as his job title (16 Dec 2026).
 // Managers are named on their home pages (data/home-content.js).
 // `photo` stays null until a consented headshot arrives; the card shows initials.
 
@@ -16,9 +22,9 @@ export const PEOPLE = [
   {
     "id": "sam",
     "name": "Sam",
-    "role": "Director",
+    "role": "Finance and Property Director",
     "group": "leadership",
-    "about": "Sam brings extensive experience in finance, property investment and business development, having worked with leading finance firms and overseen a large property portfolio business. He has been part of Harmony for over two years, where his expertise shapes how we choose and develop our homes and plan for steady, sustainable growth, so that every home is built to last. For Sam, good care starts with the right house: a safe, comfortable home in the right community gives children and young people the stability to settle, feel they belong and build a brighter future.",
+    "about": "Sam is a chartered accountant who began his career at Deloitte, advising property, investment and pension funds. He oversees a Registered Provider of Social Housing, bringing a detailed understanding of regulation and compliance, and has developed more than 30 specialist schemes, including mental health crisis centres and autism services. He has been involved with Harmony since 2022, and his experience shapes how we choose and develop our homes and plan for steady, sustainable growth. For Sam, good care starts with the right house: a safe, comfortable home in the right community gives children and young people the stability to settle and build a brighter future.",
     "photo": null
   },
   {
@@ -26,7 +32,7 @@ export const PEOPLE = [
     "name": "Nusrat",
     "role": "Operations Director",
     "group": "leadership",
-    "about": "Nusrat has been Harmony’s Operations Director for nearly ten years. He brings more than 23 years’ experience across social care, health and education, two decades of it in leadership, including director-level roles with leading providers in the sector. Through his separate consultancy, he advises providers and local authorities on registration, commissioning and growth, and has helped homes move from Inadequate to Outstanding. He understands both sides of the sector: the care children need, and the strong, stable organisation it takes to provide it, year after year.",
+    "about": "Nusrat has been Harmony’s Operations Director for nearly eight years. He brings more than 23 years’ experience across social care, health and education, two decades of it in leadership, including director-level roles with leading providers in the sector. Through his separate consultancy, he advises providers and local authorities on registration, commissioning and growth, and has helped homes move from Inadequate to Outstanding. He understands both sides of the sector: the care children need, and the strong, stable organisation it takes to provide it, year after year.",
     "photo": null
   },
   {

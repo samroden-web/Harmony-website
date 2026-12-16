@@ -1,6 +1,6 @@
 Bring in Nusrat and Lyndsay's version, page by page (16 Dec 2026)
 
-Review round (Sam, after pack 16j went live)
+Review round (Sam, after pack 16j went live), packs 16k and 16l
 - Referrals phone is now 07930 993668 (Lyndsay Miller, Responsible
   Individual), everywhere including the fact sheets.
 - What professionals say: three quotes on The Hollies page (social worker,
@@ -29,6 +29,33 @@ Review round (Sam, after pack 16j went live)
   to the end, just before the referral box, with the IRO, the social worker and
   Ofsted at The Willows. Sam confirmed permission for all the professionals'
   quotes.
+- Footer roughly a third shorter (452px on a laptop): one email address
+  instead of two, phone numbers on labelled rows, home and information links
+  in two columns, shorter legal text with the links and copyright on one row.
+  Links keep 44px tap targets.
+- About: story cut to one paragraph (no names; the homepage carries the
+  rest); pathway removed from About.
+- About: model of care now Nusrat and Lyndsay's section with their ring
+  diagram (colours matched, clinical provider unnamed); their PACE cards stay
+  on How we care only. Our story heading in the new label style.
+- Sam's bio rewritten from his facts: chartered accountant, Deloitte,
+  oversees a Registered Provider of Social Housing, 30+ specialist schemes,
+  involved since 2022. Title now "Finance and Property Director" (Sam's
+  choice; he is not a statutory director).
+- About, What we believe: redesigned cards, icon top right in a small tile,
+  yellow accent, heading "What we believe | The things that guide every home".
+  How we are organised and Registration use the same cards and heading style
+  ("Every home has its own team").
+- About, fewer walls of text: director bios open on two sentences with "Read
+  more"; How we are organised sits beside a Willows dining photo; Registration
+  is one slim line (company number and office are in the footer).
+- About consistency: hero label in the homepage's gold style; Who we care
+  for uses the same section label as the rest.
+- Nusrat's bio: "nearly eight years" (was ten; Harmony was founded in 2017).
+- Pathway: full version on How we care, with the "why it matters" points
+  (for the child, families, local authorities) and the note restored there;
+  they had dropped out when the homepage was slimmed. Homepage link now goes
+  to How we care.
 - Consistency: Our story and the careers band use the same gold section label
   as the other sections (on its own line in narrow columns).
 

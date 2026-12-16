@@ -196,7 +196,7 @@ export default function HomePage() {
       <TrustBand />
 
       {/* Sam, 16 Dec 2026: pathway kept as our point of difference, slimmed to
-          the four stages; the reasons and the note live on About. */}
+          the four stages; the reasons and the note live on How we care. */}
       <section className="section" aria-labelledby="pathway-title">
         <div className="wrap">
           <div className="section-head hp-path-head">
@@ -205,7 +205,7 @@ export default function HomePage() {
             </h2>
             <p>
               A child can move on with us as their needs change, to a team who already know them, when they are ready
-              and their placing authority agrees. <Link href="/about#ab-pathway-title">How the pathway works</Link>
+              and their placing authority agrees. <Link href="/how-we-care#pathway">How the pathway works</Link>
             </p>
           </div>
           <Pathway />
