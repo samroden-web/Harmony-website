@@ -12,7 +12,7 @@ import { IMAGE_SIZES } from '@/data/images';
 
 import { pickFeatured } from '@/lib/gallery';
 
-export default function HomeGallery({ photos, homeName, featured = 5 }) {
+export default function HomeGallery({ photos, homeName, featured = 5, preview = null }) {
   const cats = ['All', ...new Set(photos.map((p) => p.cat))];
   const [cat, setCat] = useState('All');
   const [all, setAll] = useState(photos.length <= featured);
@@ -20,7 +20,7 @@ export default function HomeGallery({ photos, homeName, featured = 5 }) {
   const [open, setOpen] = useState(null); // index into `shown`
   const lastFocus = useRef(null);
   const closeRef = useRef(null);
-  const shown = all ? photos.filter((p) => cat === 'All' || p.cat === cat) : pickFeatured(photos, featured);
+  const shown = all ? photos.filter((p) => cat === 'All' || p.cat === cat) : preview && preview.length ? preview : pickFeatured(photos, featured);
 
   useEffect(() => {
     if (open === null) return;

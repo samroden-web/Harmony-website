@@ -5602,3 +5602,15 @@ dl.bv-grid {
     grid-template-columns: 1fr;
   }
 }
+.hm-mgr-photo {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+}
+@media (max-width: 760px) {
+  .hm-mgr-photo {
+    grid-template-columns: 1fr;
+  }
+}
+/* Photo mosaic: small tiles fill their row, so no gap under the block (Sam, 16 Dec 2026) */
+.hg-mosaic li { display: flex; }
+.hg-mosaic .hg-tile { height: 100%; }
+.hg-mosaic .hg-tile img { height: 100%; object-fit: cover; }

@@ -8,6 +8,7 @@ import { chromium } from 'playwright';
 import sharp from 'sharp';
 import { HOMES } from '../data/homes.js';
 import { CONTACT, SITE } from '../data/site.js';
+import { PHOTO_PLAN, photoBy } from '../data/photo-plan.js';
 
 const root = process.cwd();
 const out = path.join(root, 'public', 'factsheets');
@@ -29,9 +30,13 @@ const ofstedLine = (h) => {
 };
 
 const page = async (h) => {
-  const pics = h.photos.filter((p) => p.src !== h.hero.src).slice(0, 3);
-  const heroImg = await img(h.hero.src, 900);
-  const picImgs = await Promise.all(pics.map((p) => img(p.src, 420)));
+  // 16 Dec 2026 (Sam: Oak's sheet showed thin slices of the front): the main
+  // photo plus the same two rooms as the home page's hero collage, as two
+  // taller tiles.
+  const plan = PHOTO_PLAN[h.slug] || {};
+  const pics = (plan.side || []).map((r) => photoBy(h, r)).filter(Boolean).slice(0, 2);
+  const heroImg = await img(h.hero.src, 1000);
+  const picImgs = await Promise.all(pics.map((p) => img(p.src, 520)));
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><style>
 @font-face{font-family:N;src:url(data:font/woff2;base64,${font}) format('woff2');font-weight:200 1000}
 @page{size:A4;margin:0}
@@ -45,10 +50,10 @@ h1{margin:0;font-size:24pt;font-weight:800;color:#2e2440;line-height:1.1}
 .chips{margin:8px 0 10px;display:flex;flex-wrap:wrap;gap:6px}
 .chips span{background:#f2eff7;color:#2e2440;font-weight:800;font-size:8.5pt;border-radius:99px;padding:3px 10px}
 .sum{margin:0 0 12px;font-size:10.5pt}
-.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-bottom:12px}
-.hero img{width:100%;height:190px;object-fit:cover;border-radius:10px}
-.pics{display:grid;grid-template-rows:repeat(3,1fr);gap:6px}
-.pics img{height:59px;width:100%;object-fit:cover;border-radius:8px}
+.hero{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-bottom:12px;height:196px}
+.hero img{width:100%;height:196px;object-fit:cover;border-radius:10px;display:block}
+.hero figure{margin:0;position:relative}
+.hero figcaption{position:absolute;left:6px;bottom:6px;background:rgba(255,255,255,.92);color:#2e2440;font-size:7pt;font-weight:800;padding:2px 7px;border-radius:99px}
 .glance{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:12px}
 .glance div{background:#f2eff7;border-radius:8px;padding:7px 8px;border-top:3px solid #ecbe0e}
 .glance b{display:block;font-size:11pt;color:#5a4a79;font-weight:800;line-height:1.15}
@@ -69,7 +74,7 @@ p{margin:0 0 8px}
 <h1>${esc(h.name)}</h1>
 <div class="chips"><span>Ages ${esc(h.ages)}</span><span>${esc(h.placesLabel)}</span>${h.opening ? `<span>${esc(h.openingNote || 'Opening soon')}</span>` : ''}</div>
 <p class="sum">${esc(h.summary)}</p>
-<div class="hero"><img src="${heroImg}" alt=""><div class="pics">${picImgs.map((d) => `<img src="${d}" alt="">`).join('')}</div></div>
+<div class="hero"><figure><img src="${heroImg}" alt=""></figure>${picImgs.map((d, i) => `<figure><img src="${d}" alt=""><figcaption>${esc(pics[i].cap.replace(/, shown furnished$/, ''))}</figcaption></figure>`).join('')}</div>
 <div class="glance">${h.glance.slice(0, 6).map((g) => `<div><b>${esc(g.big)}</b><span>${esc(g.label)}</span></div>`).join('')}</div>
 <div class="cols"><div>
 <h2>${esc(h.aboutTitle)}</h2><p>${esc(h.about[0])}</p>

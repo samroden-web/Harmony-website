@@ -1,6 +1,6 @@
 Bring in Nusrat and Lyndsay's version, page by page (16 Dec 2026)
 
-Review round (Sam, after pack 16j went live), packs 16k to 16n
+Review round (Sam, after pack 16j went live), packs 16k to 16o
 - Referrals phone is now 07930 993668 (Lyndsay Miller, Responsible
   Individual), everywhere including the fact sheets.
 - What professionals say: three quotes on The Hollies page (social worker,
@@ -76,6 +76,21 @@ Review round (Sam, after pack 16j went live), packs 16k to 16n
   available" and "See all photos" badges); an "On this page" bar that sticks
   and highlights where you are (a compact list on phones); icons on the At a
   glance tiles; the floor plans bar shows a preview and the floors.
+- Home pages: photos through each page now chosen by hand per home
+  (data/photo-plan.js, checked by check:data): the best two rooms in the hero
+  collage, then one each beside The home, the manager's note (always a photo
+  now, on the right), Who it's for and Location. Sam's picks: Front of The
+  Hollies beside Lyndsay's note, the games room in The Hollies' collage. Front
+  of The Willows removed from the site.
+- Each home page's five-photo gallery preview is also set by hand (the rooms
+  not already shown higher up), so every photo placement is chosen, not
+  automatic. Poppy House now has its full hero collage and a photo beside
+  Aleisha's note.
+- Photo block on every home page: the four small photos now fill their rows,
+  so the block ends level with the big photo, with no gap under it.
+- Fact sheets: the main photo plus the same two rooms as the hero collage, as
+  taller captioned tiles, replacing three thin slices (Oak showed strips of
+  the front). All six regenerated.
 - Our homes: header combined (label and title on one line; intro, Ofsted
   line and figures in one row), 134px shorter.
 - About consistency: hero label in the homepage's gold style; Who we care

@@ -10,7 +10,7 @@ import { QUOTES } from '@/data/quotes';
 import { CONTACT } from '@/data/site';
 import TrustBand from '@/components/TrustBand';
 import Stories from '@/components/Stories';
-import { spareTaker, pickFeatured } from '@/lib/gallery';
+import { PHOTO_PLAN, photoBy } from '@/data/photo-plan';
 import { glanceIcon } from '@/lib/glance-icon';
 import Icon from '@/components/Icon';
 import PageJump from '@/components/PageJump';
@@ -53,15 +53,14 @@ export default async function HomeDetail({ params }) {
   const hasFactsheet = fs.existsSync(path.join(process.cwd(), 'public', factsheet));
   // Sam, 16 Dec 2026: use the spare photos (not in the gallery preview) through
   // the page so it is not so text heavy.
-  const take = spareTaker(home);
-  // Hero collage: two spare photos beside the main one (Sam, 16 Dec 2026);
-  // falls back to the gallery's own photos for a home with few spares.
-  const feat = pickFeatured(home.photos, 5).filter((p) => p.src !== home.hero.src);
-  const side = [take('Living spaces'), take('Bedrooms', 'Living spaces')].map((p, i) => p || feat[i]).filter(Boolean);
-  const aboutPhoto = take('Living spaces');
-  const mgrPhoto = take('Living spaces', 'Bedrooms');
-  const whoPhoto = take('Bedrooms', 'Living spaces');
-  const areaPhoto = take('Outside');
+  // Photos placed through the page are chosen by hand per home (data/photo-plan.js).
+  const plan = PHOTO_PLAN[home.slug] || {};
+  const side = (plan.side || []).map((r) => photoBy(home, r)).filter(Boolean);
+  const aboutPhoto = photoBy(home, plan.about);
+  const mgrPhoto = photoBy(home, plan.mgr);
+  const whoPhoto = photoBy(home, plan.who);
+  const areaPhoto = photoBy(home, plan.area);
+  const preview = (plan.preview || []).map((r) => photoBy(home, r)).filter(Boolean);
   const jump = [
     { id: 'gallery', label: 'Photos' },
     home.floors.length > 0 && { id: 'plans', label: 'Floor plans' },
@@ -180,7 +179,7 @@ export default async function HomeDetail({ params }) {
           <h2 id="gallery-title" className="bv-title">
             <span className="oc-tag oc-tag-dark">Photos</span> Take a look inside
           </h2>
-          <HomeGallery photos={home.photos} homeName={home.name} />
+          <HomeGallery photos={home.photos} homeName={home.name} preview={preview} />
           {home.photosNote && <p className="small hg-note">{home.photosNote}</p>}
         </div>
       </section>
@@ -214,12 +213,7 @@ export default async function HomeDetail({ params }) {
       {home.managerNote && (
         <section className="section section-tint" aria-labelledby="mgr-title">
           <div className={mgrPhoto ? 'wrap hm-mgr hm-mgr-photo' : 'wrap hm-mgr'}>
-            {mgrPhoto && (
-              <figure className="hm-photo hm-photo-tall">
-                <Photo src={mgrPhoto.src} alt={mgrPhoto.cap} sizes="(max-width: 900px) 100vw, 40vw" />
-                <figcaption>{mgrPhoto.cap}</figcaption>
-              </figure>
-            )}
+
             <figure className="mgr hm-mgr-card">
               <div>
                 <h2 id="mgr-title" className="bv-title hm-mgr-title">
@@ -238,6 +232,12 @@ export default async function HomeDetail({ params }) {
                 </blockquote>
               </div>
             </figure>
+            {mgrPhoto && (
+              <figure className="hm-photo hm-photo-tall">
+                <Photo src={mgrPhoto.src} alt={mgrPhoto.cap} sizes="(max-width: 900px) 100vw, 40vw" />
+                <figcaption>{mgrPhoto.cap}</figcaption>
+              </figure>
+            )}
           </div>
         </section>
       )}

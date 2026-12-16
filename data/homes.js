@@ -233,12 +233,6 @@ export const HOMES = [
     ofsted: { urn: '2799023', grade: 'Good', tone: 'good', date: 'July 2026', url: OFSTED_PROVIDER('2799023'), note: 'Inspectors found that children speak positively about living in the home and about their relationships with staff.' },
     photos: [
       {
-        "id": "8895",
-        "src": "/images/homes/the-willows/photo-8895.webp",
-        "cap": "Front of The Willows",
-        "cat": "Outside"
-      },
-      {
         "id": "8795",
         "src": "/images/homes/the-willows/photo-8795.webp",
         "cap": "The back of the house and garden",
@@ -1293,6 +1287,8 @@ export const HOMES = [
 // Short card lines for the homepage, from Nusrat and Lyndsay's version (Sam,
 // 16 Dec 2026: their shorter tiles are better). Oak House's line avoids the
 // team's "each with an en-suite" until that is confirmed.
+// Front of The Willows removed from its photos (Sam, 16 Dec 2026).
+
 const CARD_LINES = {
   'the-hollies': 'Up to 3 children and young people, with a big garden.',
   'the-willows': 'Up to 3 children and young people, with en-suite bedrooms.',

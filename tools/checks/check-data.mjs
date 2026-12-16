@@ -9,6 +9,7 @@ import path from 'node:path';
 import { fail, finish } from './lib.mjs';
 import { HOMES } from '../../data/homes.js';
 import { QUOTES } from '../../data/quotes.js';
+import { PHOTO_PLAN, photoBy } from '../../data/photo-plan.js';
 import { PRO_QUOTES } from '../../data/professional-quotes.js';
 import { PEOPLE } from '../../data/people.js';
 import { FAQS } from '../../data/faqs.js';
@@ -91,6 +92,12 @@ for (const q of QUOTES) {
   if (!q.source || !q.date) fail(`quote ${q.id}: missing source or date`);
   if (q.home && !slugs.includes(q.home)) fail(`quote ${q.id}: unknown home ${q.home}`);
   if (!/^Ofsted/.test(q.source)) fail(`quote ${q.id}: only Ofsted quotes are cleared for use`);
+}
+// Photo plan: every photo chosen for a home page must exist in that home's photos.
+for (const h of HOMES) {
+  for (const [slot, refs] of Object.entries(PHOTO_PLAN[h.slug] || {})) {
+    for (const r of [].concat(refs)) if (r && !photoBy(h, r)) fail(`photo plan ${h.slug}.${slot}: no photo captioned "${r}"`);
+  }
 }
 // Professionals' quotes: role only, a known home, and no children's initials.
 for (const q of PRO_QUOTES) {
