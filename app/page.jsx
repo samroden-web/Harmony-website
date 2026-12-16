@@ -5,7 +5,7 @@ import Quote from '@/components/Quote';
 import CtaBand from '@/components/CtaBand';
 import Pathway from '@/components/Pathway';
 import OfstedAward from '@/components/OfstedAward';
-import { HOMES, PLANNED } from '@/data/homes';
+import { CHILDRENS_HOMES, SUPPORTED, PLANNED } from '@/data/homes';
 import PlannedCard from '@/components/PlannedCard';
 import { CONTACT, SITE } from '@/data/site';
 import TrustBand from '@/components/TrustBand';
@@ -22,6 +22,12 @@ export const metadata = {
 // best". Chosen over the old site's smiling-children stock photo because a
 // stock child's face on a children's home site can be read as a child in our
 // care. Licence to be confirmed with InSynch (tracker).
+// 16 Dec 2026, Sam chose a hybrid of ours and Nusrat and Lyndsay's homepage:
+// their hero wording, story (shortened to two paragraphs; the full version is
+// on About), outcomes intro, homes in two groups and careers band; our route
+// boxes, hero Ofsted badge, pathway, therapeutic section and Ofsted section.
+// Council logo band: Sam (16 Dec 2026) likes their logo band and wants it on
+// the homepage too, after the homes.
 export default function HomePage() {
   return (
     <>
@@ -91,8 +97,103 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="section" aria-labelledby="story-title">
+        <div className="wrap hp-story">
+          <div>
+            <p className="kicker">Our story</p>
+            <h2 id="story-title">Started in Staffordshire in {SITE.founded}, with one simple belief</h2>
+            <p className="hp-story-belief">
+              Children who have been let down need a home that feels like a home, and adults who stay.
+            </p>
+          </div>
+          <div>
+            <p>
+              Harmony began in {SITE.founded}. The people behind it bring decades of experience in residential children’s
+              homes, and too often they had seen children placed in large, busy homes, moved on when things got hard, and
+              asked to start again with strangers. They wanted to do it differently.
+            </p>
+            <p>
+              So we started small, in an ordinary family house with a garden, where a handful of children could be known
+              properly by a team who were not going anywhere. That idea still shapes everything we do: no more than three
+              children in a children’s home, and the same familiar faces day after day.
+            </p>
+            <Link href="/about" className="text-link">
+              More about Harmony: our leadership and model of care
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Outcomes from Nusrat and Lyndsay's version (16 Dec 2026). Sam: use
+          them for now; the evidence behind each figure is to come from them
+          before go-live (data/trust.js). */}
+      <section className="section oc-band" aria-labelledby="outcomes-title">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="kicker">Outcomes</p>
+            <h2 id="outcomes-title">What changes for the children we care for</h2>
+            <p>
+              We measure our success by the difference a stable home makes. Whatever a young person’s background, we
+              offer stability for the longer term: children stay with us, keep learning, and leave ready for adult life.
+              Many of our young people have gone on to live successfully on their own, and they know we are still here
+              for them.
+            </p>
+          </div>
+          <ul className="oc-grid">
+            {OUTCOMES.map((o) => (
+              <li key={o.label}>
+                <span className="oc-big">
+                  {o.big}
+                  {o.unit && <small> {o.unit}</small>}
+                </span>
+                <span className="oc-label">{o.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Homes in two groups, as Nusrat and Lyndsay's version; the planned
+          Burton card kept in the supported group (Sam, 16 Dec 2026). No Ofsted
+          boxes on the cards (Sam, 5 Dec 2026). */}
+      <section className="section section-tint" aria-labelledby="homes-title">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="homes-title">Our homes</h2>
+            <p>
+              Six homes across Staffordshire: four children’s homes and two supported accommodation homes for young
+              people aged 16 to 17, with a third planned in Burton upon Trent.
+            </p>
+            <p className="ofsted-promise">We only run Ofsted-registered homes. Every home is registered before a child moves in.</p>
+          </div>
+          <div className="hp-group-head">
+            <h3>Children’s homes</h3>
+            <span>Ages 6 to 17 · {CHILDRENS_HOMES.length} homes</span>
+          </div>
+          <div className="home-grid home-grid-4">
+            {CHILDRENS_HOMES.map((h) => (
+              <HomeCard key={h.slug} home={h} showOfsted={false} />
+            ))}
+          </div>
+          <div className="hp-group-head">
+            <h3>Supported accommodation</h3>
+            <span>Ages 16 to 17 · {SUPPORTED.length} homes, 1 planned</span>
+          </div>
+          <div className="home-grid home-grid-4">
+            {SUPPORTED.map((h) => (
+              <HomeCard key={h.slug} home={h} showOfsted={false} />
+            ))}
+            {PLANNED.map((p) => (
+              <PlannedCard key={p.key} plan={p} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <TrustBand />
+
       {/* Sam, 5 Dec 2026: say up front that we offer a pathway, not just a placement. */}
-      <section className="section section-tint" aria-labelledby="pathway-title">
+      <section className="section" aria-labelledby="pathway-title">
         <div className="wrap">
           <div className="section-head">
             <p className="kicker">One pathway</p>
@@ -122,29 +223,6 @@ export default function HomePage() {
             A child moves on only when they are ready and their social worker and placing authority agree. Not every child
             will need every stage.
           </p>
-        </div>
-      </section>
-
-      {/* Sam, 5 Dec 2026: show every home including Poppy House and the planned
-          Burton home, in two rows, without the Ofsted boxes (each home page and
-          the Our homes page still show them). */}
-      <section className="section" aria-labelledby="homes-title">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="homes-title">Our homes</h2>
-            <p>
-              Small children’s homes for up to three children, solo homes for one child with complex needs, and 16+
-              supported accommodation, across Staffordshire.
-            </p>
-          </div>
-          <div className="home-grid home-grid-4">
-            {HOMES.map((h) => (
-              <HomeCard key={h.slug} home={h} showOfsted={false} />
-            ))}
-            {PLANNED.map((p) => (
-              <PlannedCard key={p.key} plan={p} />
-            ))}
-          </div>
         </div>
       </section>
 
@@ -221,9 +299,6 @@ export default function HomePage() {
               Our homes are registered and inspected by Ofsted, and Oak House and Cherry Blossom House are going through
               registration now. Here is what inspectors said about The Willows.
             </p>
-            <p className="ofsted-promise">
-              We only run Ofsted-registered homes. Every home is registered before a child moves in.
-            </p>
             <OfstedAward large />
           </div>
           <div className="quote-stack">
@@ -233,50 +308,51 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Outcomes from Nusrat and Lyndsay's version (16 Dec 2026). Sam: use
-          them for now; the evidence behind each figure is to come from them
-          before go-live (data/trust.js). */}
-      <section className="section oc-band" aria-labelledby="outcomes-title">
-        <div className="wrap">
-          <div className="section-head">
-            <p className="kicker">Outcomes</p>
-            <h2 id="outcomes-title">What a settled home makes possible</h2>
+      {/* Careers band from Nusrat and Lyndsay's version (16 Dec 2026). */}
+      <section className="section care-band" aria-labelledby="careers-title">
+        <div className="wrap hp-careers">
+          <div>
+            <p className="care-kicker">Working with us</p>
+            <h2 id="careers-title">Build a career, not just a job</h2>
+            <p>
+              Caring for children who have had a difficult start in life is demanding work. It is also some of the most
+              rewarding work there is.
+            </p>
+            <p>
+              At Harmony you’ll be trained, supported and given room to grow, by a provider that knows this work inside
+              out. If you are steady, kind and want to make a lasting difference, we’d love to hear from you.
+            </p>
+            <p className="hp-careers-actions">
+              <Link href="/careers" className="btn btn-primary">
+                See current roles
+              </Link>
+              <span>
+                or call <a href={`tel:${CONTACT.careers.tel}`}>{CONTACT.careers.phone}</a>
+              </span>
+            </p>
           </div>
-          <ul className="oc-grid">
-            {OUTCOMES.map((o) => (
-              <li key={o.label}>
-                <span className="oc-big">
-                  {o.big}
-                  {o.unit && <small> {o.unit}</small>}
-                </span>
-                <span className="oc-label">{o.label}</span>
-              </li>
-            ))}
+          <ul className="hp-careers-cards">
+            <li>
+              <h3>Learn from an experienced provider</h3>
+              <p>We have cared for children with complex needs since {SITE.founded}. You’ll work alongside experienced managers and get monthly reflective practice with our clinical psychologist, so you never face the hard days alone.</p>
+            </li>
+            <li>
+              <h3>Training from day one</h3>
+              <p>Every new starter gets a full induction, then specialist training in trauma and attachment, self-harm and emotional regulation, and neurodiversity.</p>
+            </li>
+            <li>
+              <h3>Real room to grow</h3>
+              <p>We support you through your Level 3 diploma, and Level 5 if you move into management. As we open new homes, we promote from within to senior, deputy and manager roles.</p>
+            </li>
+            <li>
+              <h3>Work that really matters</h3>
+              <p>In a small home with a stable team, you build real relationships and see the difference you make: a child settling, back in school, laughing again.</p>
+            </li>
           </ul>
         </div>
       </section>
 
-      <section className="section section-tint" aria-labelledby="careers-title">
-        <div className="wrap split split-media">
-          <div className="split-photo">
-            <Photo src="/images/homes/oak-house/photo-8721.webp" alt="The dining room at Oak House, opening to the garden" sizes="(max-width: 900px) 100vw, 40vw" />
-          </div>
-          <div>
-            <h2 id="careers-title">Work with us</h2>
-            <p>
-              We look for people who are steady, kind and reliable, and who want to make a lasting difference to a
-              child’s life. We train every new starter, and support you to work towards your Level 3 and, for managers, Level 5 qualifications.
-            </p>
-            <Link href="/careers" className="btn btn-secondary">
-              Careers at Harmony
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <TrustBand />
-
-      <CtaBand />
+      <CtaBand tone="yellow" />
     </>
   );
 }

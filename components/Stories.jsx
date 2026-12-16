@@ -1,6 +1,9 @@
 // Young people's stories (homes with a track record) or illustrations (new
 // homes), from Nusrat and Lyndsay's version (Dec 2026). Stories are real and
 // anonymised; illustrations are labelled as not real children.
+// 16 Dec 2026 (Sam: their content is good but text-heavy): each story shows
+// its opening paragraph and "Now" line; the rest opens with "Read the full
+// story". All text stays in the page HTML.
 export default function Stories({ stories, illustrations }) {
   if (stories) {
     return (
@@ -16,13 +19,19 @@ export default function Stories({ stories, illustrations }) {
               <li key={s.title} className="st-card">
                 <p className="st-tag">{s.tag}</p>
                 <h3>{s.title}</h3>
-                {s.body.map((p) => (
-                  <p key={p.slice(0, 30)}>{p}</p>
-                ))}
                 {s.now && (
                   <p className="st-now">
                     <strong>Now:</strong> {s.now}
                   </p>
+                )}
+                <p>{s.body[0]}</p>
+                {s.body.length > 1 && (
+                  <details className="st-more">
+                    <summary>Read the full story</summary>
+                    {s.body.slice(1).map((p) => (
+                      <p key={p.slice(0, 30)}>{p}</p>
+                    ))}
+                  </details>
                 )}
               </li>
             ))}

@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import Icon from '@/components/Icon';
-import Steps from '@/components/Steps';
 import MailForm from '@/components/MailForm';
 import { REFERRAL_FORM } from '@/data/forms';
 import { CONTACT } from '@/data/site';
@@ -19,36 +18,23 @@ export const metadata = {
 // (4 Nov 2026), which was about a form that posted to nowhere and asked for
 // a child's full details. The one-working-day reply is the team's commitment.
 //
-// Layout rebuilt 5 Dec 2026 (Sam): contact first, then the three kinds of
-// placement, then the process and the checklist side by side.
+// Layout 16 Dec 2026 (Sam agreed the recommended middle way between ours and
+// Nusrat and Lyndsay's form-first page): short intro, the form with their
+// "Prefer to talk first?" box beside it, a slim strip of next steps, then what
+// we offer and the referral pack in one short section.
 const STEPS = [
-  {
-    title: 'Talk to us',
-    text: 'Call, email or use the form below. Tell us about the child and what they need. We reply within one working day, and say early on whether one of our homes might be right.',
-  },
-  {
-    title: 'Send the referral',
-    text: 'Once we have spoken, we arrange a secure way for you to share the referral pack. You can use your own local authority’s referral form.',
-  },
-  {
-    title: 'We look at the match',
-    text: 'The home’s manager and our Responsible Individual read the paperwork closely, think about the children already living in the home, and may ask you more questions.',
-  },
-  {
-    title: 'We give you our decision',
-    text: 'We tell you whether we can offer a place, and why. If we cannot, we will say so clearly so you can move on quickly.',
-  },
-  {
-    title: 'Planning the move',
-    text: 'Where we can, we arrange introductions and visits so the child can meet staff and see their new home before moving in, and we agree a plan for the first weeks.',
-  },
+  { title: 'We reply', text: 'Within one working day, and we say early on if a home might be right.' },
+  { title: 'Referral pack', text: 'We arrange a secure way to share it. Your own LA form is fine.' },
+  { title: 'Matching', text: 'The manager and Responsible Individual look closely at the fit.' },
+  { title: 'Our decision', text: 'A clear yes or no, and why, so you can move quickly.' },
+  { title: 'Moving in', text: 'Introductions and visits where we can, and a plan for the first weeks.' },
 ];
 
 const WHAT_TO_SEND = [
   'Your referral form',
-  'The child’s care plan and any placement plan',
+  'Care plan and any placement plan',
   'Current risk assessments',
-  'A chronology or background history',
+  'Chronology or background history',
   'Health and education information, including any EHCP',
   'Details of any court orders',
 ];
@@ -60,123 +46,93 @@ export default function ReferralsPage() {
   const shared = CHILDRENS_HOMES.filter((h) => h.places > 1);
   const solo = HOMES.filter((h) => h.solo);
   const TYPES = [
-    {
-      icon: 'home',
-      title: 'Shared children’s homes',
-      who: 'Ages 6 to 17, up to three children in each home',
-      homes: join(names(shared)),
-    },
-    {
-      icon: 'heart',
-      title: 'Solo placements',
-      who: 'Ages 6 to 17, one child with complex needs and a dedicated team',
-      homes: join(names(solo)),
-    },
-    {
-      icon: 'steps',
-      title: '16+ supported accommodation',
-      who: 'Ages 16 to 17, looked after or leaving care',
-      homes: join(names(SUPPORTED)),
-    },
+    { icon: 'home', title: 'Shared children’s homes', who: 'Ages 6 to 17, up to three children', homes: join(names(shared)) },
+    { icon: 'heart', title: 'Solo placements', who: 'Ages 6 to 17, one child with complex needs', homes: join(names(solo)) },
+    { icon: 'steps', title: '16+ supported accommodation', who: 'Ages 16 to 17, looked after or leaving care', homes: join(names(SUPPORTED)) },
   ];
   return (
     <>
-      <section className="rf-hero">
-        <div className="wrap rf-hero-grid">
-          <div>
-            <p className="kicker">Referrals</p>
-            <h1>Making a referral</h1>
-            <p className="rf-lead">
-              We take referrals from local authorities for children aged 6 to 17, and for young people aged 16 to 17 who
-              are looked after or leaving care. The quickest way to start is to call us. You do not need to choose a
-              home: tell us about the child and we will suggest where they might fit.
-            </p>
-          </div>
-          <div className="rf-contact">
-            <a className="rf-contact-card rf-contact-primary" href={`tel:${CONTACT.referrals.tel}`}>
-              <span className="ab-icon">
-                <Icon name="phone" />
-              </span>
-              <span>
-                <span className="rf-contact-label">Call our referrals team</span>
-                <span className="rf-contact-big">{CONTACT.referrals.phone}</span>
-              </span>
-            </a>
-            <a className="rf-contact-card" href={`mailto:${CONTACT.referrals.email}`}>
-              <span className="ab-icon">
-                <Icon name="mail" />
-              </span>
-              <span>
-                <span className="rf-contact-label">Email our referrals team</span>
-                <span className="rf-contact-big rf-contact-email">{CONTACT.referrals.email}</span>
-              </span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-tint" aria-labelledby="types-title">
+      <section className="rf-top">
         <div className="wrap">
-          <div className="section-head">
-            <h2 id="types-title">What we can offer</h2>
-          </div>
-          <ul className="rf-types">
-            {TYPES.map((t) => (
-              <li key={t.title}>
-                <span className="ab-icon">
-                  <Icon name={t.icon} />
-                </span>
-                <h3>{t.title}</h3>
-                <p className="rf-type-who">{t.who}</p>
-                <p>{t.homes}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="rf-more">
-            <Link href="/our-homes" className="text-link">
-              See all our homes
-            </Link>
+          <p className="kicker">Make a referral</p>
+          <h1>Refer a child or young person</h1>
+          <p className="rf-lead">
+            For local authorities across England. Tell us a little about the child or young person and the placement you
+            need, and our referrals team will be in touch within one working day. You do not need to choose a home.
           </p>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="process-title">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="process-title">What happens after you contact us</h2>
-          </div>
-          <Steps steps={STEPS} />
-        </div>
-      </section>
-
-      <section className="section section-tint" id="refer-form" aria-labelledby="form-title">
-        <div className="wrap">
-          <div className="section-head">
-            <p className="kicker">Make a referral online</p>
-            <h2 id="form-title">Refer a child or young person</h2>
-            <p>
-              Tell us a little about the child or young person and the placement you need. Our referrals team will be in
-              touch within one working day. Prefer to talk first? Call {CONTACT.referrals.phone}.
-            </p>
-          </div>
-          <MailForm to={CONTACT.referrals.email} {...REFERRAL_FORM} />
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="send-title">
-        <div className="wrap ab-split rf-send">
+      <section className="section section-tint rf-form-section" id="refer-form" aria-labelledby="form-title">
+        <div className="wrap rf-form-grid">
           <div>
-            <h2 id="send-title">The referral pack</h2>
-            <p>Once we have spoken, we will arrange a secure way to share the referral pack. To help us decide quickly, please include as much of the following as you can.</p>
-            <p className="small">
-              If you are a parent or family member, please speak to your child’s social worker, who can make a referral.
-            </p>
+            <h2 id="form-title" className="visually-hidden">
+              Referral form
+            </h2>
+            <MailForm to={CONTACT.referrals.email} {...REFERRAL_FORM} />
           </div>
-          <ul className="ab-needs">
-            {WHAT_TO_SEND.map((w) => (
-              <li key={w}>{w}</li>
+          <aside className="rf-talk" aria-labelledby="talk-title">
+            <h2 id="talk-title">Prefer to talk first?</h2>
+            <a className="rf-talk-phone" href={`tel:${CONTACT.referrals.tel}`}>
+              <Icon name="phone" /> {CONTACT.referrals.phone}
+            </a>
+            <a className="rf-talk-email" href={`mailto:${CONTACT.referrals.email}`}>
+              <Icon name="mail" /> {CONTACT.referrals.email}
+            </a>
+            <p>Our referrals team will talk through availability, matching and the support package we can offer.</p>
+            <p className="small">
+              Parent or family member? Please speak to your child’s social worker, who can make a referral.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section className="section section-tight" aria-labelledby="process-title">
+        <div className="wrap">
+          <h2 id="process-title" className="rf-strip-title">What happens next</h2>
+          <ol className="rf-strip">
+            {STEPS.map((st, i) => (
+              <li key={st.title}>
+                <span className="rf-strip-num" aria-hidden="true">{i + 1}</span>
+                <h3>{st.title}</h3>
+                <p>{st.text}</p>
+              </li>
             ))}
-          </ul>
+          </ol>
+        </div>
+      </section>
+
+      <section className="section section-tint" aria-labelledby="types-title">
+        <div className="wrap rf-info">
+          <div>
+            <h2 id="types-title">What we can offer</h2>
+            <ul className="rf-types rf-types-list">
+              {TYPES.map((t) => (
+                <li key={t.title}>
+                  <span className="ab-icon">
+                    <Icon name={t.icon} />
+                  </span>
+                  <div>
+                    <h3>{t.title}</h3>
+                    <p className="rf-type-who">{t.who}</p>
+                    <p>{t.homes}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <Link href="/our-homes" className="text-link">
+              See all our homes
+            </Link>
+          </div>
+          <div className="rf-pack">
+            <h2 id="send-title">The referral pack</h2>
+            <p>Once we have spoken, we will arrange a secure way to share it. Please include as much as you can of:</p>
+            <ul className="tick-list">
+              {WHAT_TO_SEND.map((w) => (
+                <li key={w}>{w}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
     </>

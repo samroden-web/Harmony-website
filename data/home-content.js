@@ -9,10 +9,14 @@
 //   names, with the details kept (Sam: don't strip the value out). Consent from
 //   each young person, and the placing authority where still looked after, is
 //   to be confirmed before go-live.
-// - En-suite claims for The Willows and Oak House are the team's; Sam is
-//   checking them.
+// - En-suites: The Willows' Registered Manager confirms every child has an
+//   en-suite (her own write-up, 16 Dec 2026). Oak House's is still to check.
 // - Managers are named with Sam's agreement; each manager's permission is to
 //   be confirmed.
+// - 16 Dec 2026: Lyndsay asked each Registered Manager to personalise their
+//   note. New wording from The Hollies, The Willows, Cherry Blossom House and
+//   Brook House (also used for Poppy House, same manager), lightly edited for
+//   spelling and flow only. Oak House's note is still the earlier one.
 export const HOME_CONTENT = {
   "the-hollies": {
     "summary": "A large detached family house in Rugeley with a big garden, for children and young people who need a settled home where they can stay and grow.",
@@ -58,8 +62,9 @@ export const HOME_CONTENT = {
       "name": "Lyndsay",
       "role": "Registered Manager, The Hollies",
       "text": [
-        "The Hollies is a real family home, and that is what I want every child to feel when they walk through the door. Many of the children who come to us have had a lot of change, so we keep things calm, predictable and warm. Same faces, same routines, and adults who don’t give up.",
-        "My team know each child really well. We celebrate the small wins, like a good day at school or a first football match, and we work closely with families, social workers and our clinical psychologist so that everyone is pulling in the same direction. If you are thinking about The Hollies for a young person, I’d be very happy to talk."
+        "The Hollies is a real family home where every child and young person is made to feel safe, valued and cared for. We provide a warm, nurturing and consistent environment, built on strong relationships, familiar faces and adults who never give up.",
+        "We take the time to understand every child as an individual, celebrate their achievements and passionately advocate for their needs, so their voices are heard and they feel listened to. Working closely with families, social workers and other professionals, we make sure every child receives the support they deserve.",
+        "Above all, we want every child and young person to look back on their time at The Hollies with positive memories, knowing they were truly cared for, valued, respected and listened to."
       ]
     },
     "whoFor": [
@@ -161,8 +166,8 @@ export const HOME_CONTENT = {
       "name": "Steph",
       "role": "Registered Manager, The Willows",
       "text": [
-        "The Willows is a busy, homely house, and the dining table under the big skylight is where most of the day happens: breakfast before school, homework after it, and long chats over tea. The garden doors from the lounge are open whenever the weather lets us, and every child or young person has their own en-suite bedroom, decorated their way.",
-        "We are proud that Ofsted rated The Willows Good, but what matters most to me is seeing the children settled enough to say yes to things: football practice, a dance class, a trip into town. Being close to schools, clubs and bus routes makes that easy. If seeing the house would help you picture a child here, come and visit and I’ll show you round."
+        "The Willows is a warm, welcoming home where children are cared for in a nurturing, therapeutic way. Life centres on the dining table under the big skylight, with breakfast before school, homework after it and long chats over tea. These everyday moments help children feel safe and build trust. Every child has their own en-suite bedroom, decorated their way, and every child is heard, valued and involved in decisions about their care.",
+        "We are proud that Ofsted rated The Willows Good, but what matters most is how the children are doing. When children feel happy, safe and settled, they can explore who they are and what they love, whether that’s football, dancing, shopping or a trip to Costa. We support every child’s education too, working closely with schools and celebrating every achievement. If seeing the house would help you picture a child here, come and visit and I’ll show you round."
       ]
     },
     "whoFor": [
@@ -341,8 +346,8 @@ export const HOME_CONTENT = {
       "name": "Steph",
       "role": "Registered Manager, Cherry Blossom House",
       "text": [
-        "Cherry Blossom House is a therapeutic home for one child or young person at a time, and everything here is built around them. A small, familiar team works around them, with staffing set by their assessed needs, so they never have to compete for attention or cope with the pressures of group living. The house is in a quiet residential area, with a private garden and a calm sensory room for the moments when things feel too much.",
-        "I’ve worked with children and young people for nine years, and I know how much a calm, predictable home matters. My team are trained in PACE, therapeutic parenting and trauma-informed practice, and we have regular reflective practice with our clinical psychologist so we stay consistent, even on the hardest days. Every move here is planned carefully, never at short notice, and we work with the placing authority on a step-down plan so the young person can move on when they are ready, whether to foster care, a group home or back to family. We are awaiting Ofsted registration, and I’d love to talk about a future placement."
+        "Cherry Blossom House is a therapeutic home for one child or young person at a time, so everything here is built around them. A small, familiar team, staffed to their assessed needs, gives them the consistent, nurturing relationships they need to feel safe. They have the full attention, care and patience of the adults around them, in a peaceful home without the pressures of group living. The house sits in a quiet residential area, with a private garden and a calm sensory room where they can find comfort and regulate when things feel too much.",
+        "I’ve worked with children and young people for nine years, and I know how healing a calm, predictable home can be. My team are trained in PACE, therapeutic parenting and trauma-informed practice, and regular reflective practice with our clinical psychologist helps us stay consistent, even on the hardest days. Every move is planned carefully, never at short notice, and we work with the placing authority on a step-down plan so the young person can move on when they are ready, whether to foster care, a group home or back to family. We are awaiting Ofsted registration, and I’d love to talk about a future placement."
       ]
     },
     "whoFor": [
@@ -426,8 +431,9 @@ export const HOME_CONTENT = {
       "name": "Aleisha",
       "role": "Service Manager, Brook House",
       "text": [
-        "Brook House is spread over three floors, with two lounges, a dining room and a kitchen that is rarely quiet. Young people run their own laundry, plan their shopping and cook for themselves, and we are right there to help when a recipe or a budget goes wrong. The milestones I love most are the everyday ones: a first bus to college on their own, a first payslip, a first meal cooked for everyone.",
-        "Our team is in the house 24/7, and our creative mentor builds extra support around each young person’s pathway plan, from CVs and college applications to finding a hobby that sticks. Social workers and personal advisers are always welcome to drop in and see how things are going."
+        "For me, Brook House is so much more than a place for young people to live. It is about creating a sense of belonging, building meaningful and trusting relationships, and giving young people the opportunities and encouragement to recognise their own potential.",
+        "I am passionate about making sure every young person feels valued, listened to and empowered to make decisions about their own future. Independence looks different for everyone, and some of the most rewarding moments are seeing young people achieve things they once believed were out of reach, whether that is securing employment, returning to education or simply growing in confidence.",
+        "At Brook House, we recognise that every young person has their own story, aspirations and journey into adulthood. We celebrate their achievements, support them through challenges and encourage them to believe in themselves. For me, success is seeing a young person leave our service proud of how far they have come, excited about their future and knowing that their starting point in life does not have to decide where they end up."
       ]
     },
     "whoFor": [
@@ -536,8 +542,9 @@ export const HOME_CONTENT = {
       "name": "Aleisha",
       "role": "Service Manager, Poppy House",
       "text": [
-        "Poppy House is the newest home I am setting up, and it has been exciting to watch it come together. The new ground-floor extension has given us a big open-plan kitchen and family room, there is decking and a long garden for summer evenings, and four of the bedrooms have their own en-suite.",
-        "It is designed for young people taking their next step, including some who may already know us from one of our children’s homes, so the move can feel like progress rather than another fresh start. With our team on hand 24/7 and support from our creative mentor, the focus will be on skills for real life: cooking, budgeting, college and work. If you have a young person in mind for when we open, I would love to hear about them."
+        "For me, Poppy House is so much more than a place for young people to live. It is about creating a sense of belonging, building meaningful and trusting relationships, and giving young people the opportunities and encouragement to recognise their own potential.",
+        "I am passionate about making sure every young person feels valued, listened to and empowered to make decisions about their own future. Independence looks different for everyone, and some of the most rewarding moments are seeing young people achieve things they once believed were out of reach, whether that is securing employment, returning to education or simply growing in confidence.",
+        "At Poppy House, we recognise that every young person has their own story, aspirations and journey into adulthood. We celebrate their achievements, support them through challenges and encourage them to believe in themselves. For me, success is seeing a young person leave our service proud of how far they have come, excited about their future and knowing that their starting point in life does not have to decide where they end up."
       ]
     },
     "whoFor": [

@@ -20,6 +20,10 @@ export const metadata = {
 // role finder, FAQs, the CV form and the application form download.
 // "c. 50 staff" and the placement figures are theirs, pending evidence.
 // Abacus Psychology is not named (Sam, 16 Dec 2026).
+// Later 16 Dec: cut from 9 sections to 6 in their order (Sam agreed): why us
+// (stats, training and support together), a day on shift, career path, roles,
+// then one Apply section (three ways to apply, CV form, FAQs folded, safer
+// recruitment in one line). Nothing removed, just less to scroll.
 
 const STATS = [
   { big: String(SITE.founded), label: 'the year we started caring for children in Staffordshire' },
@@ -57,19 +61,7 @@ const PATH = [
   { title: 'Registered Manager', text: 'Lead your own home and team.' },
 ];
 
-const APPLY = [
-  {
-    title: 'Complete our application form',
-    text: 'Download the form, type into the shaded fields or print it, and email it with your CV.',
-  },
-  { title: 'Send it to us', text: `Email your form and CV to ${CONTACT.careers.email}, or call us for an informal chat first.` },
-  { title: 'Interview', text: 'Meet us, see a home and ask us anything. Bring original certificates for your qualifications.' },
-  {
-    title: 'Safer recruitment checks',
-    text: 'Enhanced DBS with Children’s Barred List check, references, and a full employment history with any gaps explained.',
-  },
-  { title: 'Induction', text: 'Start with full training and support from an experienced team.' },
-];
+const AFTER = 'After you apply: an informal chat, an interview at one of our homes (bring original certificates), safer recruitment checks, then a full induction.';
 
 const FAQS = [
   {
@@ -123,9 +115,9 @@ export default function CareersPage() {
             <p className="kicker">Why work at Harmony</p>
             <h2 id="why-title">An experienced provider that invests in the people who care</h2>
             <p>
-              Since {SITE.founded} we have cared for children and young people with some of the most complex needs in
-              residential care, and we have learned that great care depends on great teams. So we keep our homes small, put
-              clinical expertise behind every team, and train and promote our own people.
+              Since {SITE.founded} we have cared for children with some of the most complex needs in residential care. Great
+              care depends on great teams, so we keep homes small, put clinical expertise behind every team, and train and
+              promote our own people.
             </p>
           </div>
           <ul className="ab-facts cr-stats">
@@ -136,79 +128,60 @@ export default function CareersPage() {
               </li>
             ))}
           </ul>
+          <div className="cr-why-cols">
+            <div>
+              <h3 className="cr-sub">Training from day one</h3>
+              <ol className="cr-train">
+                {TRAINING.map((t, i) => (
+                  <li key={t.title}>
+                    <span className="rf-strip-num" aria-hidden="true">{i + 1}</span>
+                    <div>
+                      <strong>{t.title}</strong>
+                      <span>{t.text}</span>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div>
+              <h3 className="cr-sub">You’ll never face the hard days alone</h3>
+              <ul className="cr-support-list">
+                {SUPPORT.map((s) => (
+                  <li key={s.title}>
+                    <span className="ab-icon">
+                      <Icon name={s.icon} />
+                    </span>
+                    <div>
+                      <strong>{s.title}</strong>
+                      <span>{s.text}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="learn-title">
-        <div className="wrap">
-          <div className="section-head">
-            <p className="kicker">Learn and grow</p>
-            <h2 id="learn-title">Training from day one, qualifications that last</h2>
+      <section className="section" aria-labelledby="day-title">
+        <div className="wrap ab-split">
+          <div>
+            <p className="kicker">No two days are the same</p>
+            <h2 id="day-title">Small homes where you really make a difference</h2>
             <p>
-              You don’t need to arrive with all the answers. We give you a full induction, then the specialist training this
-              work really needs, and we back you all the way to recognised qualifications.
+              Our homes are ordinary family houses with no more than three children. That means time to cook together, help
+              with homework and really get to know each child. Because children stay with us, you see the change you help
+              make.
             </p>
           </div>
-          <ol className="pw-list">
-            {TRAINING.map((t, i) => (
-              <li key={t.title} className="pw-stage">
-                <span className="pw-num" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <h3 className="pw-title">{t.title}</h3>
-                <p>{t.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="section care-band" aria-labelledby="support-title">
-        <div className="wrap">
-          <div className="section-head">
-            <p className="care-kicker">Support around you</p>
-            <h2 id="support-title">You’ll never face the hard days alone</h2>
-            <p>This work can be tough. So we build support around our staff, not just our children.</p>
-          </div>
-          <ul className="cr-support">
-            {SUPPORT.map((s) => (
-              <li key={s.title}>
-                <span className="ab-icon">
-                  <Icon name={s.icon} />
-                </span>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
+          <ul className="cr-day">
+            {DAY.map((d) => (
+              <li key={d.title}>
+                <strong>{d.title}</strong>
+                <span>{d.text}</span>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="matters-title">
-        <div className="wrap ab-split">
-          <div>
-            <p className="kicker">Why it matters</p>
-            <h2 id="matters-title">Small homes where you really make a difference</h2>
-            <p>
-              Our homes are ordinary family houses with no more than three children. That means time: to cook together, help
-              with homework, kick a ball in the garden and really get to know each child.
-            </p>
-            <p>
-              As a key worker you’re at the heart of a child’s plan. Because children stay with us, you see the change you
-              help make, and many keep in touch through our lifelong links.
-            </p>
-          </div>
-          <div>
-            <h3 className="sub-head-plain">A day on shift</h3>
-            <ul className="cr-day">
-              {DAY.map((d) => (
-                <li key={d.title}>
-                  <strong>{d.title}</strong>
-                  <span>{d.text}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </section>
 
@@ -217,10 +190,6 @@ export default function CareersPage() {
           <div className="section-head">
             <p className="kicker">Where you could go</p>
             <h2 id="path-title">Start with us. Grow with us.</h2>
-            <p>
-              Many of our people start as care workers. With training, supervision and qualifications, there’s a real route
-              to leading a home of your own.
-            </p>
           </div>
           <ol className="hw-cycle">
             {PATH.map((p, i) => (
@@ -247,69 +216,55 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section className="section section-tint" aria-labelledby="apply-title">
+      <section className="section section-tint" id="apply-cv" aria-labelledby="apply-title">
         <div className="wrap">
           <div className="section-head">
-            <h2 id="apply-title">How to apply</h2>
+            <p className="kicker">Ready to make a lasting difference?</p>
+            <h2 id="apply-title">Apply</h2>
           </div>
-          <ol className="cr-apply">
-            {APPLY.map((a, i) => (
-              <li key={a.title}>
-                <span className="hw-cycle-num" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <div>
-                  <h3>{a.title}</h3>
-                  <p>{a.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <p className="cr-apply-contact">
-            <a className="btn btn-primary" href={FORM} download>
-              Download application form (PDF)
-            </a>
-            <a className="btn btn-ghost" href={`mailto:${CONTACT.careers.email}`}>
-              {CONTACT.careers.email}
-            </a>
-            <a className="btn btn-ghost" href={`tel:${CONTACT.careers.tel}`}>
-              {CONTACT.careers.phone}
-            </a>
-          </p>
-        </div>
-      </section>
-
-      <section className="section" id="apply-cv" aria-labelledby="cv-title">
-        <div className="wrap ab-split cr-cv">
-          <div>
-            <h2 id="cv-title">Quicker: send us your CV</h2>
-            <p>Fill in a few details and your email will open ready to send. Attach your CV and we’ll call you for an informal chat.</p>
-            <h3 className="sub-head-plain">Common questions</h3>
-            <div className="cr-faqs">
-              {FAQS.map((f) => (
-                <details key={f.q}>
-                  <summary>{f.q}</summary>
-                  <p>{f.a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-          <MailForm to={CONTACT.careers.email} {...CV_FORM} />
-        </div>
-      </section>
-
-      <section className="section section-tint" aria-labelledby="safer-title">
-        <div className="wrap ab-split">
-          <div>
-            <h2 id="safer-title">Safer recruitment</h2>
-            <p>Keeping children safe starts with who we employ. Every offer is subject to safer recruitment checks.</p>
-            <p>We are committed to equal opportunities for our staff and for the children and young people in our care.</p>
-          </div>
-          <ul className="ab-needs">
-            {ALL_ROLES_NEED.map((n) => (
-              <li key={n}>{n}</li>
-            ))}
+          <ul className="cr-ways">
+            <li>
+              <h3>Fill in our application form</h3>
+              <p>Type into it or print it, then email it with your CV.</p>
+              <a className="btn btn-primary" href={FORM} download>
+                Download the form (PDF)
+              </a>
+            </li>
+            <li>
+              <h3>Send us your CV</h3>
+              <p>The quickest way. Use the short form below and attach your CV.</p>
+              <a className="btn btn-secondary" href="#cv-title">
+                Send your CV
+              </a>
+            </li>
+            <li>
+              <h3>Call for a chat</h3>
+              <p>Not sure which role suits you? Talk to us first.</p>
+              <a className="btn btn-ghost" href={`tel:${CONTACT.careers.tel}`}>
+                {CONTACT.careers.phone}
+              </a>
+            </li>
           </ul>
+          <div className="ab-split cr-cv">
+            <div>
+              <h3 id="cv-title" className="cr-sub">Send us your CV</h3>
+              <p>Fill in a few details and your email will open ready to send. Attach your CV and we’ll call you.</p>
+              <h3 className="cr-sub">Common questions</h3>
+              <div className="cr-faqs">
+                {FAQS.map((f) => (
+                  <details key={f.q}>
+                    <summary>{f.q}</summary>
+                    <p>{f.a}</p>
+                  </details>
+                ))}
+              </div>
+              <p className="small cr-after">{AFTER}</p>
+            </div>
+            <MailForm to={CONTACT.careers.email} {...CV_FORM} />
+          </div>
+          <p className="cr-safer">
+            <strong>Safer recruitment:</strong> every offer depends on {ALL_ROLES_NEED.map((n) => n.charAt(0).toLowerCase() + n.slice(1)).join('; ')}. We are committed to equal opportunities.
+          </p>
         </div>
       </section>
     </>

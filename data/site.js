@@ -95,8 +95,8 @@ export const FOOTER_NAV = [
     heading: 'Information',
     links: [
       { href: '/referrals#refer-form', label: 'Make a referral online' },
-      { href: '/documents', label: 'Ofsted reports and documents' },
-      { href: '/faqs', label: 'Questions and answers' },
+      { href: '/documents', label: 'Ofsted reports' },
+      { href: '/faqs', label: 'For families and young people' },
       { href: '/safeguarding', label: 'Safeguarding' },
       { href: '/complaints', label: 'Complaints' },
     ],

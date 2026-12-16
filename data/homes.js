@@ -230,7 +230,7 @@ export const HOMES = [
       points: ['Good bus routes into and around Stafford', 'Schools, colleges and leisure facilities nearby', 'Easy access to the M6 for family time and visiting professionals'],
     },
     tour: 'https://app.immoviewer.com/portal/tour/3168107?accessKey=6bf1',
-    ofsted: { urn: '2799023', grade: 'Good', tone: 'good', date: 'July 2026', url: OFSTED_PROVIDER('2799023'), note: null },
+    ofsted: { urn: '2799023', grade: 'Good', tone: 'good', date: 'July 2026', url: OFSTED_PROVIDER('2799023'), note: 'Inspectors found that children speak positively about living in the home and about their relationships with staff.' },
     photos: [
       {
         "id": "8895",

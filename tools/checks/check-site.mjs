@@ -13,8 +13,10 @@ for (const p of paths) {
     fail(`${p}: status ${res?.status()}`);
     continue;
   }
-  // Scroll through so lazy-loaded photos load, then wait for every image.
+  // Open folded sections (floor plans) so their images are checked too, then
+  // scroll through so lazy-loaded photos load, and wait for every image.
   await page.evaluate(async () => {
+    document.querySelectorAll('details').forEach((d) => (d.open = true));
     for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
     await Promise.all([...document.images].map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))));
   });

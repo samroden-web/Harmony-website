@@ -19,6 +19,9 @@ import path from 'node:path';
 // 16 Dec 2026: hybrid with Nusrat and Lyndsay's version: their manager note,
 // young people's stories (or illustrations for new homes), councils and
 // frameworks, and a fact sheet download, added to our gallery, plans and tour.
+// Later on 16 Dec, Sam agreed: five chosen photos with "See all photos", floor
+// plans folded away, a "Medium to long-term" chip, Ofsted as its own section,
+// their yellow referral box and other homes as photo cards.
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -57,6 +60,8 @@ export default async function HomeDetail({ params }) {
             <ul className="chip-list" aria-label="Key facts">
               <li>Ages {home.ages}</li>
               <li>{home.placesLabel}</li>
+              {home.service !== 'supported-accommodation' && !home.opening && home.places > 1 && <li>Medium to long-term</li>}
+              {home.ofsted.tone === 'good' && <li>Rated {home.ofsted.grade} by Ofsted</li>}
               {home.solo && <li>{home.places === 1 ? 'Solo placement' : 'Solo placements considered'}</li>}
               {home.opening && <li>{home.openingNote || 'Opening soon: Ofsted registration in progress'}</li>}
             </ul>
@@ -126,12 +131,19 @@ export default async function HomeDetail({ params }) {
       </section>
 
       {home.floors.length > 0 && (
-      <section className="section" id="plans" aria-labelledby="plans-title">
+      <section className="section section-tight" id="plans" aria-labelledby="plans-title">
         <div className="wrap">
-          <h2 id="plans-title">Floor plans</h2>
-          {home.floors.some((f) => f.rooms) && <p>Choose a floor, then a room, to find out more and see its photos.</p>}
-          <FloorPlans floors={home.floors} photos={home.photos} homeName={home.name} />
-          <p className="small">{home.floorsNote}</p>
+          {/* 16 Dec 2026: plans folded away by default so the page stays short
+              and warm (Nusrat), but kept for professionals who want them. */}
+          <details className="plans-fold">
+            <summary>
+              <span id="plans-title" className="plans-fold-title">Floor plans</span>
+              <span className="plans-fold-hint">View the layout of each floor</span>
+            </summary>
+            {home.floors.some((f) => f.rooms) && <p>Choose a floor, then a room, to find out more and see its photos.</p>}
+            <FloorPlans floors={home.floors} photos={home.photos} homeName={home.name} />
+            <p className="small">{home.floorsNote}</p>
+          </details>
         </div>
       </section>
       )}
@@ -162,37 +174,31 @@ export default async function HomeDetail({ params }) {
       )}
 
       <section className="section section-tint" aria-labelledby="who-title">
-        <div className="wrap split">
-          <div>
-            <h2 id="who-title">Who {home.name} is for</h2>
-            <ul className="tick-list">
-              {home.whoFor.map((w) => (
-                <li key={w}>{w}</li>
-              ))}
-            </ul>
-            <h3 className="sub-head-plain">How placements work</h3>
-            <p>
-              Every placement plan is agreed in full with the placing authority, and every{' '}
-              {home.service === 'supported-accommodation' ? 'young person' : 'child'} has a key worker. Before we offer a
-              place, we think carefully about the{' '}
-              {home.places > 1 ? `mix of ${home.service === 'supported-accommodation' ? 'young people' : 'children'} already living there` : 'young person’s needs and the support around them'}, so
-              that everyone can feel safe and settled.
-            </p>
-            {home.soloText && <p>{home.soloText}</p>}
-            <p>
+        <div className="wrap">
+          <h2 id="who-title">Who {home.name} is for</h2>
+          <div className="who-cols">
+            <div className="who-card">
+              <ul className="tick-list">
+                {home.whoFor.map((w) => (
+                  <li key={w}>{w}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="who-card">
+              <h3>How placements work</h3>
+              <p>
+                Every placement plan is agreed in full with the placing authority, and every{' '}
+                {home.service === 'supported-accommodation' ? 'young person' : 'child'} has a key worker. Before we offer a
+                place, we think carefully about the{' '}
+                {home.places > 1 ? `mix of ${home.service === 'supported-accommodation' ? 'young people' : 'children'} already living there` : 'young person’s needs and the support around them'}, so
+                that everyone can feel safe and settled.
+              </p>
+              {home.soloText && <p>{home.soloText}</p>}
               <Link href="/how-we-care" className="text-link">
                 How we care
               </Link>
-            </p>
+            </div>
           </div>
-          <aside className="panel" aria-labelledby="ofsted-panel-title">
-            <h2 id="ofsted-panel-title" className="panel-title">
-              Ofsted
-            </h2>
-            <OfstedStatus home={home} />
-            {home.ofsted.urn && <p className="small">Ofsted reference (URN): {home.ofsted.urn}</p>}
-            {/* Manager names no longer shown (Sam, 5 Dec 2026: other providers do not name staff). */}
-          </aside>
         </div>
       </section>
 
@@ -230,22 +236,42 @@ export default async function HomeDetail({ params }) {
         </div>
       </section>
 
+      {/* 16 Dec 2026: Ofsted as its own section after location, as Nusrat and
+          Lyndsay's version, so the grade has room to be explained. */}
+      <section className="section section-tint" aria-labelledby="ofsted-title">
+        <div className="wrap ofsted-home">
+          <div>
+            <p className="kicker">Ofsted</p>
+            <h2 id="ofsted-title">{home.ofsted.urn ? 'What inspectors said' : 'Registration with Ofsted'}</h2>
+            {home.ofsted.urn && <p className="small">Ofsted reference (URN): {home.ofsted.urn}</p>}
+          </div>
+          <div className="ofsted-home-card">
+            <OfstedStatus home={home} />
+          </div>
+        </div>
+      </section>
+
       <TrustBand />
 
-      <section className="cta-band" id="refer">
-        <div className="wrap cta-band-inner">
+      {/* Referral box as Nusrat and Lyndsay's version (16 Dec 2026). */}
+      <section className="refer-box-band" id="refer" aria-labelledby="refer-title">
+        <div className="wrap refer-box-grid">
           <div>
-            <h2>Considering {home.name} for a young person?</h2>
+            <h2 id="refer-title">Considering {home.name} for a young person?</h2>
             <p>
               Our referrals team will talk you through current availability, matching and the support package we can offer.
               {home.solo && ' Ask for our Responsible Individual if you would like to talk through a complex or solo referral.'}
             </p>
           </div>
-          <div className="cta-band-actions">
-            <a className="btn btn-primary" href={`tel:${CONTACT.referrals.tel}`}>
-              Call {CONTACT.referrals.phone}
+          <div className="refer-box">
+            <p className="refer-box-kicker">Referrals team</p>
+            <a className="refer-box-phone" href={`tel:${CONTACT.referrals.tel}`}>
+              {CONTACT.referrals.phone}
             </a>
-            <Link className="btn btn-light" href="/referrals#refer-form">
+            <a className="refer-box-email" href={`mailto:${CONTACT.referrals.email}`}>
+              {CONTACT.referrals.email}
+            </a>
+            <Link className="btn btn-secondary" href="/referrals#refer-form">
               Make a referral online
             </Link>
           </div>
@@ -257,14 +283,15 @@ export default async function HomeDetail({ params }) {
           <h2 id="others-title" className="glance-title">
             Our other homes
           </h2>
-          <ul className="other-homes">
+          <ul className="other-cards">
             {others.map((o) => (
               <li key={o.slug}>
-                <Link href={`/our-homes/${o.slug}`} className="other-home">
-                  <span className="other-home-name">{o.name}</span>
-                  <span className="other-home-meta">
+                <Link href={`/our-homes/${o.slug}`} className="other-card">
+                  <Photo src={o.hero.src} alt="" sizes="(max-width: 600px) 50vw, 20vw" />
+                  <span className="other-card-meta">
                     {o.serviceLabel} · {o.town}
                   </span>
+                  <span className="other-card-name">{o.name}</span>
                 </Link>
               </li>
             ))}

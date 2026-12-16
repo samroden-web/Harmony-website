@@ -13,26 +13,22 @@ export const metadata = {
     'Harmony runs therapeutic children’s homes, solo homes and 16+ supported accommodation in Staffordshire. Who we care for, what we believe and how we are organised.',
 };
 
-// Rebuilt 5 Dec 2026 (Sam: too much blank space, little design; bring in the
-// homepage content; drop named staff if other providers do not name them).
-//
-// Named staff removed. Checked 5 Dec 2026: Amegreen, Heart & Home and Stepping
-// Stones name only founders or directors, never managers or care staff. Roles
-// are described instead. data/people.js is kept, unused, in case Sam wants
-// named directors back later. Registered Managers' names are also no longer
-// shown on the home pages (they are in each home's Ofsted report).
-//
-// This page is the "who we are" page; practice detail stays on How we care, so
-// the two do not repeat each other or the homepage word for word.
+// Rebuilt 5 Dec 2026 (Sam: too much blank space, little design).
+// 16 Dec 2026, Sam chose after comparing with Nusrat and Lyndsay's version:
+// follow their order (who we care for, pathway, leadership, care model,
+// beliefs, organisation), use their needs cards and callout, keep the full
+// model of care and PACE on How we care with a short version here, and keep
+// our photo strip, "Our story" and registration block. The story is
+// Nusrat and Lyndsay's homepage story in full (homepage has a short version).
+// Directors are named with their own bios (Sam happy to name them).
 
-// Needs list widened from Nusrat and Lyndsay's version (16 Dec 2026).
 const NEEDS = [
-  'Children who have experienced trauma, neglect or loss',
-  'Children who have had several placement moves and need a home that lasts',
-  'Emotional and behavioural needs, and difficulty managing big feelings',
-  'Moderate learning difficulties, special educational needs and mental health needs',
-  'Complex needs that call for a home of their own and one-to-one care',
-  'Young people aged 16 to 17 building the skills to live on their own',
+  { title: 'Trauma, neglect or loss', text: 'Children who have had a difficult start and need to feel safe again.' },
+  { title: 'Several placement moves', text: 'Children whose previous placements have ended, who need a home that lasts.' },
+  { title: 'Emotional and behavioural needs', text: 'Children who find big feelings hard to manage and need calm, consistent adults.' },
+  { title: 'Learning and mental health needs', text: 'Moderate learning difficulties, special educational needs and mental health needs.' },
+  { title: 'Complex needs', text: 'Children who need a home of their own and one-to-one care, at Cherry Blossom House.' },
+  { title: 'Ready for independence', text: 'Young people aged 16 to 17 building the skills to live on their own.' },
 ];
 
 const STRIP = [
@@ -59,6 +55,7 @@ const ROLES = [
   { icon: 'steps', title: '16+ service management', text: 'Our supported accommodation has its own Service Manager, so young people aged 16 to 17 get support built for their stage.' },
   { icon: 'shield', title: 'Senior oversight', text: 'Our Responsible Individual and operations team oversee care quality, safeguarding and placements across every home, and our link with Ofsted.' },
 ];
+
 
 export default function AboutPage() {
   return (
@@ -110,24 +107,35 @@ export default function AboutPage() {
       </section>
 
       <section className="section section-tint" aria-labelledby="who-title">
-        <div className="wrap ab-split">
-          <div>
-            <h2 id="who-title">Who we care for</h2>
-            <p>
-              Most of the children we look after have had a difficult start in life. Many come to us after other
-              placements have broken down. We take care over who lives together, and we only offer a place when we believe
-              it is right for the child and for the children already living in the home.
-            </p>
-            <p>
-              We offer medium and long-term homes, and we plan for moving on from the start.
-            </p>
-            <Link href="/referrals" className="text-link">
-              How referrals work
-            </Link>
+        <div className="wrap">
+          <div className="ab-who-head">
+            <div>
+              <p className="kicker">Who we care for</p>
+              <h2 id="who-title">Children who need someone to stay</h2>
+              <p>
+                Most of the children and young people we look after have had a difficult start in life, and many come to
+                us after other placements have ended. We take care over who lives together, and we only offer a place
+                when it is right for the child and for the children already living in the home.
+              </p>
+              <Link href="/referrals" className="text-link">
+                How referrals work
+              </Link>
+            </div>
+            <aside className="ab-callout">
+              <span className="ab-callout-big">3</span>
+              <span className="ab-callout-label">children at most in a shared home</span>
+              <p>
+                Small on purpose, so our teams have the time to really know each child and help them feel safe enough to
+                move forward. We offer medium and long-term homes, and plan for moving on from the start.
+              </p>
+            </aside>
           </div>
-          <ul className="ab-needs">
+          <ul className="ab-need-cards">
             {NEEDS.map((n) => (
-              <li key={n}>{n}</li>
+              <li key={n.title}>
+                <h3>{n.title}</h3>
+                <p>{n.text}</p>
+              </li>
             ))}
           </ul>
         </div>
@@ -161,7 +169,76 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section ab-values-band" aria-labelledby="values-title">
+      {/* Our story and leadership: from Nusrat and Lyndsay's version (16 Dec
+          2026). Sam: happy to name the directors. Each director's agreement to
+          their bio is to be confirmed. No headshots yet, so initials. */}
+      <section className="section section-tint" aria-labelledby="story-title">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="kicker">Our story</p>
+            <h2 id="story-title">A family business, since {SITE.founded}</h2>
+            <p>
+              Richard founded Harmony in {SITE.founded} with his son, Will. The people involved in Harmony bring decades of
+              experience in residential children’s homes between them, and too often they had seen children placed in
+              large, busy homes, moved on when things got hard, and asked to start again with strangers. They wanted to do
+              it differently.
+            </p>
+            <p>
+              So we started small. Our first home was an ordinary family house with a garden, where a handful of children
+              could be known properly, by a team who were not going anywhere. That idea still shapes everything we do: no
+              more than three children in a children’s home, and the same familiar faces day after day.
+            </p>
+            <p>
+              We have grown carefully since then, opening a new home only when we have the right people to run it.
+              Alongside our children’s homes we now have a solo home for children who need one-to-one care, and supported
+              accommodation where young people aged 16 to 17 learn the skills for independent life. A clinical psychology
+              service works with every children’s home team, so how we care is shaped by what each child needs.
+            </p>
+            <p>
+              Today we care for children placed by local authorities from across England. We are still an independent,
+              Staffordshire-based provider, run from our office in Stafford, and still guided by the belief we started
+              with.
+            </p>
+          </div>
+          <h3 className="ab-sub" id="leaders-title">Our leadership</h3>
+          <div className="people-grid" role="list" aria-labelledby="leaders-title">
+            {PEOPLE.filter((p) => p.group === 'leadership').map((p) => (
+              <div role="listitem" key={p.id}>
+                <PersonCard person={p} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Sam, 16 Dec 2026: the full model of care and PACE live on How we care;
+          About gives a short version and links there, so the pages do not repeat. */}
+      <section className="section care-band" aria-labelledby="model-title">
+        <div className="wrap ab-model">
+          <div>
+            <p className="care-kicker">Our model of care</p>
+            <h2 id="model-title">Therapeutic, trauma-informed and led by PACE</h2>
+            <p className="care-lead">
+              We understand each child through a trauma-informed lens, we make everyday life in the home therapeutic, and
+              we use PACE (playfulness, acceptance, curiosity and empathy) in every interaction. Clinical psychology
+              supports every children’s home team.
+            </p>
+            <Link href="/how-we-care" className="btn btn-light">
+              How we care
+            </Link>
+          </div>
+          <ul className="ab-pace-mini" aria-label="PACE">
+            {['Playfulness', 'Acceptance', 'Curiosity', 'Empathy'].map((w) => (
+              <li key={w}>
+                <span aria-hidden="true">{w[0]}</span>
+                {w}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section section-tint" aria-labelledby="values-title">
         <div className="wrap">
           <div className="section-head">
             <h2 id="values-title">What we believe</h2>
@@ -177,32 +254,6 @@ export default function AboutPage() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      {/* Our story and leadership: from Nusrat and Lyndsay's version (16 Dec
-          2026). Sam: happy to name the directors. Each director's agreement to
-          their bio is to be confirmed. No headshots yet, so initials. */}
-      <section className="section section-tint" aria-labelledby="story-title">
-        <div className="wrap">
-          <div className="section-head">
-            <p className="kicker">Our story</p>
-            <h2 id="story-title">A family business, since {SITE.founded}</h2>
-            <p>
-              Richard founded Harmony in {SITE.founded} with his son, Will, on one belief: every child deserves a home
-              where they feel safe, cared for and able to thrive. Harmony has grown steadily since, one home at a time,
-              keeping the focus on small homes, the right people and decisions made in children’s best interests. We are
-              proud of the young people who have gone on to college, work and homes of their own.
-            </p>
-          </div>
-          <h3 className="ab-sub" id="leaders-title">Our leadership</h3>
-          <div className="people-grid" role="list" aria-labelledby="leaders-title">
-            {PEOPLE.filter((p) => p.group === 'leadership').map((p) => (
-              <div role="listitem" key={p.id}>
-                <PersonCard person={p} />
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

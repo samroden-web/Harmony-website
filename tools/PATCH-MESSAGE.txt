@@ -1,54 +1,85 @@
-Bring Nusrat and Lyndsay's content into the site (16 Dec 2026)
+Bring in Nusrat and Lyndsay's version, page by page (16 Dec 2026)
 
-Nusrat and Lyndsay rebuilt the site in their own Claude version. Sam: "lets try
-and move everything from theirs onto ours that we think should move", then
-discuss the rest with them.
+Nusrat and Lyndsay rebuilt the site in their own Claude version instead of
+sending comments. Sam first moved their content across, then compared the two
+versions page by page and chose what to keep. Their content is good but
+text-heavy, so the aim throughout was their content with less on screen.
 
-Moved across
-- Home pages: their richer copy (summary, at a glance, about, key features, who
-  it's for, area), a "Meet the manager" note, young people's stories (Hollies,
-  Brook, Willows) or illustrations (others), a trust band, a fact sheet PDF and
-  "Make a referral online". Layout is a hybrid: ours (hero, gallery, plans,
-  Ofsted) plus their sections.
-- Online forms: referral (initials and case ref only), contact and CV. They open
-  the visitor's own email with the answers filled in; nothing is stored or
-  posted by the site.
-- Careers rebuilt with their content: stats, training, support, a day on shift,
-  career path, role finder, how to apply, CV form, FAQs. New printable job
-  description pages at /careers/<role>.
-- Application form: their PDF, rebuilt in Harmony branding as a fillable PDF
-  (tools/appform.py). Changes: Attendance section removed (absence history is a
-  health question, barred before offer by Equality Act s.60; belongs in the
-  post-offer questionnaire); "guaranteed interview" line left out; disqualification cites the Disqualification from
-  Caring for Children (England) Regulations 2002, not the Childcare 2018
-  regulations; return address enquiries@harmonycrh.co.uk.
-- Fact sheets: one-page PDFs built from our own data (tools/factsheets.mjs), not
-  their PDFs, which name the clinical provider.
-- Homepage: "since 2017" line, outcomes band, "We only run Ofsted-registered
-  homes" note, trust band.
-- About: our story, leadership (Richard, Sam, Nusrat, Lyndsay, their bios), wider
-  needs list, 16 to 17 facts.
-- How we care: model of care and PACE; clinical service described in full.
-- Ages now 6 to 17 and 16 to 17; all emails enquiries@harmonycrh.co.uk; Cherry
-  Blossom House "Awaiting registration"; privacy, complaints, safeguarding and
-  accessibility wording merged.
+Site-wide
+- Ages 6 to 17 and 16 to 17; every email address is enquiries@harmonycrh.co.uk.
+- Email-based forms (referral, contact, CV): the visitor's own email opens with
+  their answers filled in; nothing is stored or posted by the site.
+- Council logo band (their scrolling band) on the homepage and home pages, with
+  a Pause button, pause on hover and focus, and no motion for reduced-motion
+  users.
+- Fillable, Harmony-branded application form PDF (tools/appform.py), from their
+  form, with three fixes: Attendance section removed (absence history is a
+  health question, barred before offer by Equality Act s.60); disqualification
+  cites the Disqualification from Caring for Children (England) Regulations
+  2002, not the Childcare 2018 regulations; return address filled in. Their
+  "guaranteed interview" line is left out (implies Disability Confident).
+- One-page fact sheet PDF per home (tools/factsheets.mjs), from our own data.
+- Cherry Blossom House "Awaiting registration".
 
-Held back or changed, to discuss with Nusrat and Lyndsay
-- Abacus Psychology not named (Sam's view, to discuss).
-- Council logos shown as text names only.
-- Hollies story initials replaced with changed first names.
-- CV upload: a mailto link cannot attach a file, so the visitor attaches it.
+Homepage (hybrid)
+- Hero, route boxes, their story (two paragraphs), outcomes with their intro,
+  homes in two groups (Burton card kept), council logo band, pathway,
+  therapeutic care, Ofsted, their careers band, their yellow referral box.
 
-To confirm before go-live
-- Evidence for each outcome figure (50+, 15 months, 70%, 100%).
-- Consent for each story; the Willows story may be identifiable.
-- Managers' and directors' agreement to being named with their bios.
-- En-suites claimed at The Willows and Oak House (Sam checking).
+About (their order)
+- Who we care for (their cards and "3 children at most"), photo strip,
+  pathway, our story (their full story) and the four directors, short care
+  model with a link to How we care, what we believe, organisation,
+  registration.
+
+How we care
+- Their model of care and PACE; clinical service described without naming the
+  provider.
+
+Home pages
+- Five chosen photos with "See all photos"; floor plans folded away.
+- "Medium to long-term" chip; Ofsted as its own section; their yellow referral
+  box; other homes as photo cards.
+- Meet the manager, using each Registered Manager's own words (Hollies,
+  Willows, Cherry Blossom, Brook and Poppy; Oak unchanged). Light edits only.
+- Young people's stories, with "Read the full story" for the rest.
+
+Referrals: form first, with their "Prefer to talk first?" box beside it, a
+slim next-steps strip, then what we offer and the referral pack.
+
+Careers: six sections in their order (from nine); application form download,
+CV form and job description pages.
+
+Contact: their layout, form with contact details beside it; "Worried about a
+child?" kept as a highlighted line.
+
+Ofsted reports: their version and title; Statement of Purpose and children's
+guide offered once at the end. Kept despite only one home rated Good: honest,
+expected by commissioners, and right as grades improve.
+
+For families and young people (was Questions and answers): six questions for
+families, with a pointer to Referrals for professionals. Their version has no
+FAQs page; kept for now.
+
+Policy pages: privacy (forms, tours), complaints, safeguarding and
+accessibility wording merged from theirs.
+
+Checks: check:site now opens folded sections before checking images; check:final
+allows links to /factsheets/; check:data expects 6 FAQs.
+
+To discuss with Nusrat and Lyndsay before go-live
+- Naming the clinical psychology provider (Sam's view: not to).
+- Council logos: each council's permission (logos shown for now).
+- Evidence for the outcome figures (50+, 15 months, 70%, 100%).
+- Consent for each young person's story; the Willows story may be identifiable.
+- Each manager's and director's agreement to being named.
+- En-suites at Oak House (The Willows confirmed by its manager).
 - Framework memberships (West Midlands, D2N2, CRRAG).
 - Specialist assessment and therapy: their wording is wider than data room 5.1.
-- Application form: their "guaranteed interview" line for disabled applicants
-  is left out, as it implies Disability Confident membership. Add back if
-  Harmony is a member.
+- Cherry Blossom House note says moves are "never at short notice".
+- Whether the FAQs page was dropped on purpose.
+- Disability Confident membership (for the "guaranteed interview" line).
 
-Also
-- check:final now allows links to /factsheets/.
+Still open from before: official Ofsted logo artwork for The Willows,
+Statements of Purpose, stock photo and font licences, redirects from the old
+site, and SITE_LIVE when the domain moves.

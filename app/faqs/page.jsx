@@ -1,23 +1,25 @@
 import Link from 'next/link';
 import PageHero from '@/components/PageHero';
-import CtaBand from '@/components/CtaBand';
 import { FAQS } from '@/data/faqs';
+import { CONTACT } from '@/data/site';
 
 export const metadata = {
-  title: 'Questions and answers',
+  title: 'For families and young people',
   description:
-    'Answers for families, young people and social workers: referrals, ages, school, staying in touch, and how children have a say at Harmony.',
+    'Answers for families and young people: how many children live in each home, school, staying in touch, having a say, and cost.',
 };
 
-// Answers are in the HTML and use native <details>, so they work without
+// 16 Dec 2026 (Sam): kept for now as the page for families and young people,
+// to discuss with Nusrat, whose version has no FAQs page. Social workers are
+// pointed to Referrals. Answers use native <details>, so they work without
 // JavaScript and with a keyboard or screen reader.
 export default function FaqsPage() {
   return (
     <>
-      <PageHero kicker="Questions and answers" title="Common questions">
+      <PageHero kicker="For families and young people" title="Your questions, answered">
         <p>
-          For families, young people and professionals. If your question is not here, please{' '}
-          <Link href="/contact">get in touch</Link>.
+          Moving to a new home is a big step. Here are answers to the questions families and young people ask us most. If
+          yours is not here, please <Link href="/contact">get in touch</Link>.
         </p>
       </PageHero>
       <section className="section">
@@ -32,9 +34,12 @@ export default function FaqsPage() {
               </details>
             ))}
           </div>
+          <p className="ct-alert faq-pro">
+            <strong>Social worker or placement officer?</strong> See <Link href="/referrals">making a referral</Link>, or call
+            our referrals team on <a href={`tel:${CONTACT.referrals.tel}`}>{CONTACT.referrals.phone}</a>.
+          </p>
         </div>
       </section>
-      <CtaBand />
     </>
   );
 }
