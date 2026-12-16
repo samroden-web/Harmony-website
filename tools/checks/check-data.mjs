@@ -17,7 +17,7 @@ import { HOME_DOCUMENTS } from '../../data/documents.js';
 import { IMAGE_SIZES } from '../../data/images.js';
 import { CONTACT, SITE, NAV, FOOTER_NAV } from '../../data/site.js';
 
-const EXPECTED = { homes: 6, quotes: 5, proQuotes: 3, people: 4, faqs: 6, roles: 4, documents: 6 };
+const EXPECTED = { homes: 6, quotes: 5, proQuotes: 3, people: 4, faqs: 7, roles: 4, documents: 6 };
 const sets = { homes: HOMES, quotes: QUOTES, proQuotes: PRO_QUOTES, people: PEOPLE, faqs: FAQS, roles: ROLES, documents: HOME_DOCUMENTS };
 
 for (const [k, n] of Object.entries(EXPECTED)) {

@@ -8,8 +8,9 @@ export default function ProQuotes({ home }) {
     <section className="section" aria-labelledby="pro-title">
       <div className="wrap">
         <div className="section-head">
-          <p className="kicker">In their words</p>
-          <h2 id="pro-title">What professionals say about {home.name}</h2>
+          <h2 id="pro-title" className="bv-title">
+            <span className="oc-tag oc-tag-dark">In their words</span> What professionals say about {home.name}
+          </h2>
         </div>
         <ul className="pro-quotes">
           {quotes.map((q) => (

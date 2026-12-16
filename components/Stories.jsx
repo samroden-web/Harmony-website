@@ -10,8 +10,9 @@ export default function Stories({ stories, illustrations }) {
       <section className="section section-tint" aria-labelledby="stories-title">
         <div className="wrap">
           <div className="section-head">
-            <p className="kicker">Young people’s stories</p>
-            <h2 id="stories-title">{stories.title}</h2>
+            <h2 id="stories-title" className="bv-title">
+              <span className="oc-tag oc-tag-dark">Young people’s stories</span> {stories.title}
+            </h2>
             <p>{stories.intro}</p>
           </div>
           <ul className="st-list">
@@ -45,8 +46,9 @@ export default function Stories({ stories, illustrations }) {
       <section className="section section-tint" aria-labelledby="illus-title">
         <div className="wrap">
           <div className="section-head">
-            <p className="kicker">Who this home is for</p>
-            <h2 id="illus-title">{illustrations.title}</h2>
+            <h2 id="illus-title" className="bv-title">
+              <span className="oc-tag oc-tag-dark">Who this home is for</span> {illustrations.title}
+            </h2>
             <p>{illustrations.intro}</p>
           </div>
           <ul className="st-list st-list-3">

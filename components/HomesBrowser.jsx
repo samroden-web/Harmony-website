@@ -35,10 +35,10 @@ export default function HomesBrowser() {
       </p>
       <div className="home-grid home-grid-4">
         {homes.map((h) => (
-          <HomeCard key={h.slug} home={h} headingLevel={2} showOfsted={false} />
+          <HomeCard key={h.slug} home={h} headingLevel={2} showOfsted={false} short withAges />
         ))}
         {planned.map((p) => (
-          <PlannedCard key={p.key} plan={p} headingLevel={2} />
+          <PlannedCard key={p.key} plan={p} headingLevel={2} short withAges />
         ))}
       </div>
     </>

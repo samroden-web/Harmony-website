@@ -196,7 +196,7 @@ export default function HomePage() {
       <TrustBand />
 
       {/* Sam, 16 Dec 2026: pathway kept as our point of difference, slimmed to
-          the four stages; the reasons and the note live on How we care. */}
+          the four stages, with the three short reasons (How we care was removed). */}
       <section className="section" aria-labelledby="pathway-title">
         <div className="wrap">
           <div className="section-head hp-path-head">
@@ -205,10 +205,25 @@ export default function HomePage() {
             </h2>
             <p>
               A child can move on with us as their needs change, to a team who already know them, when they are ready
-              and their placing authority agrees. <Link href="/how-we-care#pathway">How the pathway works</Link>
+              and their placing authority agrees.
             </p>
           </div>
           <Pathway />
+          {/* How we care removed: the "why it matters" points now sit here. */}
+          <ul className="pw-why">
+            <li>
+              <h3>For the child</h3>
+              <p>Fewer moves to unfamiliar places, relationships that carry on, and progress that is not lost at each move.</p>
+            </li>
+            <li>
+              <h3>For families</h3>
+              <p>One provider to stay in touch with, and a clear plan for what comes next.</p>
+            </li>
+            <li>
+              <h3>For local authorities</h3>
+              <p>Planned step-downs as needs reduce, with the child’s history and clinical picture moving with them.</p>
+            </li>
+          </ul>
         </div>
       </section>
 

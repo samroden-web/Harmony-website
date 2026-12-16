@@ -49,6 +49,25 @@ Review round (Sam, after pack 16j went live), packs 16k and 16l
 - About, fewer walls of text: director bios open on two sentences with "Read
   more"; How we are organised sits beside a Willows dining photo; Registration
   is one slim line (company number and office are in the footer).
+- About: "Our clinical service" panel under the model of care (their wording,
+  provider unnamed): the multidisciplinary team, and what it does for teams,
+  for each child, and for the professionals around them.
+- How we care removed (Sam, as Nusrat's version). Its unique parts moved:
+  the four PACE cards and the monthly clinical cycle to About; how we decide
+  and keeping you informed to Referrals; health to the families page; the
+  pathway's "why it matters" points to the homepage pathway. /how-we-care now
+  redirects to /about; menu, footer and sitemap updated.
+- Menu: "Referrals" removed; the yellow "Make a referral" button covers it.
+  Menu is now About us, Our homes, Careers, Contact.
+- Site-wide design pass (Sam: presentation on every page): one heading style
+  (gold label with the title) on every page, page-top labels in the same gold,
+  icons as small rounded tiles everywhere. Home pages gain the labels "The
+  home", "Photos", "Placements" and "Location", as Nusrat's version had.
+- Our homes: short cards with ages (as on the homepage), the Ofsted tick pill,
+  stats cut to two.
+- Menu: "Our homes" opens a list of the six homes (as Nusrat's version): on
+  hover, keyboard focus or the arrow button on desktop; listed underneath in
+  the phone menu.
 - About consistency: hero label in the homepage's gold style; Who we care
   for uses the same section label as the rest.
 - Nusrat's bio: "nearly eight years" (was ten; Harmony was founded in 2017).

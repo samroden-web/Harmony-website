@@ -112,8 +112,9 @@ export default function CareersPage() {
       <section className="section section-tint" aria-labelledby="why-title">
         <div className="wrap">
           <div className="section-head">
-            <p className="kicker">Why work at Harmony</p>
-            <h2 id="why-title">An experienced provider that invests in the people who care</h2>
+            <h2 id="why-title" className="bv-title">
+              <span className="oc-tag oc-tag-dark">Why work at Harmony</span> An experienced provider that invests in the people who care
+            </h2>
             <p>
               Since {SITE.founded} we have cared for children with some of the most complex needs in residential care. Great
               care depends on great teams, so we keep homes small, put clinical expertise behind every team, and train and
@@ -166,8 +167,9 @@ export default function CareersPage() {
       <section className="section" aria-labelledby="day-title">
         <div className="wrap ab-split">
           <div>
-            <p className="kicker">No two days are the same</p>
-            <h2 id="day-title">Small homes where you really make a difference</h2>
+            <h2 id="day-title" className="bv-title">
+              <span className="oc-tag oc-tag-dark oc-tag-stack">No two days are the same</span> Small homes where you really make a difference
+            </h2>
             <p>
               Our homes are ordinary family houses with no more than three children. That means time to cook together, help
               with homework and really get to know each child. Because children stay with us, you see the change you help
@@ -188,8 +190,9 @@ export default function CareersPage() {
       <section className="section section-tint" aria-labelledby="path-title">
         <div className="wrap">
           <div className="section-head">
-            <p className="kicker">Where you could go</p>
-            <h2 id="path-title">Start with us. Grow with us.</h2>
+            <h2 id="path-title" className="bv-title">
+              <span className="oc-tag oc-tag-dark">Where you could go</span> Start with us. Grow with us.
+            </h2>
           </div>
           <ol className="hw-cycle">
             {PATH.map((p, i) => (
@@ -208,8 +211,9 @@ export default function CareersPage() {
       <section className="section" aria-labelledby="roles-title" id="roles">
         <div className="wrap">
           <div className="section-head">
-            <p className="kicker">Roles we recruit for</p>
-            <h2 id="roles-title">Find your role</h2>
+            <h2 id="roles-title" className="bv-title">
+              <span className="oc-tag oc-tag-dark">Roles we recruit for</span> Find your role
+            </h2>
             <p>Experience helps, but the right attitude matters most. Pay is competitive for the area.</p>
           </div>
           <RoleFinder roles={ROLES} />
@@ -219,8 +223,9 @@ export default function CareersPage() {
       <section className="section section-tint" id="apply-cv" aria-labelledby="apply-title">
         <div className="wrap">
           <div className="section-head">
-            <p className="kicker">Ready to make a lasting difference?</p>
-            <h2 id="apply-title">Apply</h2>
+            <h2 id="apply-title" className="bv-title">
+              <span className="oc-tag oc-tag-dark">Apply</span> Ready to make a lasting difference?
+            </h2>
           </div>
           <ul className="cr-ways">
             <li>

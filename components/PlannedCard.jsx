@@ -1,7 +1,7 @@
 // A planned home with no property yet (see PLANNED in data/homes.js). No photo
 // and no link, because there is no house to show. Styled to sit in the same
 // grid as HomeCard.
-export default function PlannedCard({ plan, headingLevel = 3, short = false }) {
+export default function PlannedCard({ plan, headingLevel = 3, short = false, withAges = false }) {
   const H = `h${headingLevel}`;
   return (
     <article className="home-card planned-card">
@@ -13,7 +13,10 @@ export default function PlannedCard({ plan, headingLevel = 3, short = false }) {
         <p className="home-card-kicker">{plan.serviceLabel}</p>
         <H className="home-card-title">{plan.name}</H>
         {short ? (
-          <p className="home-card-summary">{plan.cardLine}</p>
+          <>
+            {withAges && <p className="home-card-meta">Ages {plan.ages}</p>}
+            <p className="home-card-summary">{plan.cardLine}</p>
+          </>
         ) : (
           <>
             <p className="home-card-meta">

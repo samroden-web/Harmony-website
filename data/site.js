@@ -67,8 +67,8 @@ export const OUTSIDE_HELP = {
 export const NAV = [
   { href: '/about', label: 'About us' },
   { href: '/our-homes', label: 'Our homes' },
-  { href: '/how-we-care', label: 'How we care' },
-  { href: '/referrals', label: 'Referrals' },
+  // Referrals removed from the menu (Sam, 16 Dec 2026): the yellow "Make a
+  // referral" button beside it goes to the same page.
   { href: '/careers', label: 'Careers' },
   { href: '/contact', label: 'Contact' },
 ];
@@ -78,7 +78,6 @@ export const FOOTER_NAV = [
     heading: 'Harmony',
     links: [
       { href: '/about', label: 'About us' },
-      { href: '/how-we-care', label: 'How we care' },
       { href: '/careers', label: 'Careers' },
     ],
   },

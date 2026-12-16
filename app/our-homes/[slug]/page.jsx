@@ -107,7 +107,10 @@ export default async function HomeDetail({ params }) {
       <section className="section" aria-labelledby="about-title">
         <div className="wrap split">
           <div className="prose-block">
-            <h2 id="about-title">{home.aboutTitle}</h2>
+            <h2 id="about-title">
+              <span className="oc-tag oc-tag-dark oc-tag-stack">The home</span>
+              {home.aboutTitle}
+            </h2>
             {home.about.map((p) => (
               <p key={p.slice(0, 30)}>{p}</p>
             ))}
@@ -125,7 +128,9 @@ export default async function HomeDetail({ params }) {
 
       <section className="section section-tint" id="gallery" aria-labelledby="gallery-title">
         <div className="wrap">
-          <h2 id="gallery-title">Take a look inside</h2>
+          <h2 id="gallery-title" className="bv-title">
+            <span className="oc-tag oc-tag-dark">Photos</span> Take a look inside
+          </h2>
           <HomeGallery photos={home.photos} homeName={home.name} />
           {home.photosNote && <p className="small hg-note">{home.photosNote}</p>}
         </div>
@@ -176,7 +181,9 @@ export default async function HomeDetail({ params }) {
 
       <section className="section section-tint" aria-labelledby="who-title">
         <div className="wrap">
-          <h2 id="who-title">Who {home.name} is for</h2>
+          <h2 id="who-title" className="bv-title">
+            <span className="oc-tag oc-tag-dark">Placements</span> Who {home.name} is for
+          </h2>
           <div className="who-cols">
             <div className="who-card">
               <ul className="tick-list">
@@ -195,8 +202,8 @@ export default async function HomeDetail({ params }) {
                 that everyone can feel safe and settled.
               </p>
               {home.soloText && <p>{home.soloText}</p>}
-              <Link href="/how-we-care" className="text-link">
-                How we care
+              <Link href="/about#model-title" className="text-link">
+                Our model of care
               </Link>
             </div>
           </div>
@@ -226,7 +233,10 @@ export default async function HomeDetail({ params }) {
       <section className="section" aria-labelledby="area-title">
         <div className="wrap split">
           <div className="prose-block">
-            <h2 id="area-title">{home.area.title}</h2>
+            <h2 id="area-title">
+              <span className="oc-tag oc-tag-dark oc-tag-stack">Location</span>
+              {home.area.title}
+            </h2>
             <p>{home.area.text}</p>
             <ul className="tick-list">
               {home.area.points.map((p) => (
@@ -244,8 +254,9 @@ export default async function HomeDetail({ params }) {
       <section className="section section-tint" aria-labelledby="ofsted-title">
         <div className="wrap ofsted-home">
           <div>
-            <p className="kicker">Ofsted</p>
-            <h2 id="ofsted-title">{home.ofsted.urn ? 'What inspectors said' : 'Registration with Ofsted'}</h2>
+            <h2 id="ofsted-title" className="bv-title">
+              <span className="oc-tag oc-tag-dark oc-tag-stack">Ofsted</span> {home.ofsted.urn ? 'What inspectors said' : 'Registration with Ofsted'}
+            </h2>
             {home.ofsted.urn && <p className="small">Ofsted reference (URN): {home.ofsted.urn}</p>}
           </div>
           <div className="ofsted-home-card">

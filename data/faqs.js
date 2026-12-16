@@ -22,6 +22,11 @@ export const FAQS = [
     a: 'Yes. Education is part of every child’s placement plan. We work with schools and with the local authority’s virtual school to help each child attend, settle and make progress, and we celebrate every achievement.',
   },
   {
+    id: 'health',
+    q: 'What about health and appointments?',
+    a: 'We register children with local health services, support them to appointments and help them understand and look after their own health. Where a child needs specialist assessment or therapy, we arrange it through our clinical psychology service or refer to CAMHS.',
+  },
+  {
     id: 'family',
     q: 'Can we stay in touch?',
     a: 'Yes. We encourage children to keep in touch with the people who matter to them. Visits, calls and messages are arranged in line with each child’s care plan and agreed with their social worker.',

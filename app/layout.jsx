@@ -1,6 +1,7 @@
 import '@fontsource-variable/nunito';
 import './globals.css';
 import Header from '@/components/Header';
+import { HOMES } from '@/data/homes';
 import Footer from '@/components/Footer';
 import { SITE } from '@/data/site';
 
@@ -26,7 +27,7 @@ export default function RootLayout({ children }) {
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <Header />
+        <Header homes={HOMES.map((h) => ({ slug: h.slug, name: h.name, town: h.town }))} />
         <main id="main">{children}</main>
         <Footer />
       </body>

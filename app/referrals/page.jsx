@@ -102,6 +102,42 @@ export default function ReferralsPage() {
         </div>
       </section>
 
+      {/* How we care removed (Sam, 16 Dec 2026): careful matching and "working
+          with you" moved here, where placing authorities look. */}
+      <section className="section" aria-labelledby="decide-title">
+        <div className="wrap rf-info">
+          <div>
+            <h2 id="decide-title">How we decide</h2>
+            <p>
+              Before a child moves in, we look closely at their needs and risks and at the children already living in
+              the home. We only offer a place when we believe it is right for everyone, and each child’s assessments
+              shape their placement plan.
+            </p>
+            <ul className="hw-checks">
+              <li>
+                <Icon name="file" /> We read the referral paperwork in full
+              </li>
+              <li>
+                <Icon name="team" /> We think about the children already at home
+              </li>
+              <li>
+                <Icon name="chat" /> We ask questions before we decide
+              </li>
+              <li>
+                <Icon name="check" /> We tell you clearly, and why
+              </li>
+            </ul>
+          </div>
+          <div className="rf-pack">
+            <h2 id="informed-title">Keeping you informed</h2>
+            <p>
+              We keep social workers updated, give clinical input to PEP meetings, placement planning and multi-agency
+              reviews, write reports for reviews, and tell the local authority straight away about anything significant.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className="section section-tint" aria-labelledby="types-title">
         <div className="wrap rf-info">
           <div>

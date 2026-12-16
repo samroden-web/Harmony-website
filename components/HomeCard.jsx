@@ -8,7 +8,7 @@ import OfstedStatus from './OfstedStatus';
 // home page and the Our homes page instead.
 // short: the homepage's one-line version (Sam, 16 Dec 2026, from the team's
 // version).
-export default function HomeCard({ home, headingLevel = 3, showOfsted = true, short = false }) {
+export default function HomeCard({ home, headingLevel = 3, showOfsted = true, short = false, withAges = false }) {
   const H = `h${headingLevel}`;
   return (
     <article className="home-card">
@@ -27,7 +27,10 @@ export default function HomeCard({ home, headingLevel = 3, showOfsted = true, sh
           </Link>
         </H>
         {short ? (
-          <p className="home-card-summary">{home.cardLine}</p>
+          <>
+            {withAges && <p className="home-card-meta">Ages {home.ages}</p>}
+            <p className="home-card-summary">{home.cardLine}</p>
+          </>
         ) : (
           <>
             <p className="home-card-meta">

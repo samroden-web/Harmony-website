@@ -4810,3 +4810,214 @@ dl.bv-grid {
   width: 96px;
   min-width: 96px;
 }
+
+/* About: clinical service panel (16 Dec 2026) */
+.cs-panel {
+  margin-top: 40px;
+  background: var(--tint);
+  border-radius: 28px;
+  padding: clamp(24px, 4vw, 40px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: clamp(20px, 4vw, 40px);
+}
+.cs-head h3 {
+  font-size: 1.45rem;
+  line-height: 1.25;
+  margin: 0 0 10px;
+  color: var(--purple-ink);
+}
+.cs-head p {
+  margin: 0;
+  color: var(--muted);
+}
+.cs-points {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+.cs-points li {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 16px 18px;
+  border-left: 4px solid var(--yellow);
+}
+.cs-points strong {
+  display: block;
+  color: var(--purple-ink);
+  margin-bottom: 2px;
+}
+.cs-points span {
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+@media (max-width: 900px) {
+  .cs-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* About: PACE cards and the monthly cycle (moved from How we care, 16 Dec 2026) */
+.ab-pace {
+  margin-top: 36px;
+}
+.cs-cycle {
+  grid-column: 1 / -1;
+  border-top: 1px solid rgba(46, 36, 64, 0.12);
+  padding-top: 20px;
+}
+.cs-cycle h4 {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  color: var(--purple-ink);
+}
+.cs-cycle h5 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  color: var(--purple-ink);
+}
+.cs-cycle .rf-strip {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 960px) {
+  .cs-cycle .rf-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .cs-cycle .rf-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Site-wide design pass (Sam, 16 Dec 2026) */
+/* Page-top labels: the homepage's gold style everywhere. */
+.kicker {
+  color: #7d6200;
+  letter-spacing: 0.12em;
+}
+.kicker a {
+  color: inherit;
+}
+/* Section titles with a label: same size and spacing on every page. */
+.bv-title {
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  line-height: 1.2;
+}
+/* Icons: small rounded tiles, as on About, instead of round blobs. */
+.ab-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--yellow-soft);
+}
+.ab-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.oh-pill {
+  margin-top: 16px;
+}
+
+/* Our homes dropdown (16 Dec 2026) */
+.has-sub {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.sub-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  min-height: 44px;
+  margin-left: -8px;
+  border: 0;
+  background: transparent;
+  color: var(--purple-ink);
+  cursor: pointer;
+  border-radius: 999px;
+}
+.sub-toggle svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s;
+}
+.has-sub.is-open .sub-toggle svg {
+  transform: rotate(180deg);
+}
+.site-nav .sub-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 50;
+  min-width: 260px;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: 0 14px 34px rgba(46, 36, 64, 0.18);
+}
+@media (min-width: 1081px) {
+  .has-sub:hover .sub-menu,
+  .has-sub:focus-within .sub-menu,
+  .has-sub.is-open .sub-menu {
+    display: flex;
+  }
+}
+.site-nav .sub-menu a:not(.btn) {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 16px;
+  border-radius: 10px;
+}
+.sub-town {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+@media (max-width: 1080px) {
+  .has-sub {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sub-toggle {
+    display: none;
+  }
+  .site-nav .sub-menu {
+    display: flex;
+    position: static;
+    box-shadow: none;
+    padding: 0 0 4px 16px;
+    min-width: 0;
+    background: transparent;
+  }
+  .site-nav .sub-menu a:not(.btn) {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sub-toggle svg {
+    transition: none;
+  }
+}
+@media (min-width: 1081px) {
+  .site-nav .sub-menu {
+    min-width: 310px;
+  }
+  .site-nav .sub-menu a:not(.btn) {
+    white-space: nowrap;
+  }
+}
+.sub-toggle {
+  width: 44px;
+  margin-left: -12px;
+}

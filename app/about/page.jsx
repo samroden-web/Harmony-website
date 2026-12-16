@@ -33,6 +33,20 @@ const NEEDS = [
   { title: 'Ready for independence', text: 'Young people aged 16 to 17 building the skills to live on their own.' },
 ];
 
+const PACE = [
+  { letter: 'P', title: 'Playfulness', text: 'A light, warm tone and shared fun that help a child feel close to the adults around them, without pressure.' },
+  { letter: 'A', title: 'Acceptance', text: 'Accepting a child’s feelings and who they are, without judgement, while still setting clear and kind limits on behaviour.' },
+  { letter: 'C', title: 'Curiosity', text: 'Wondering what might sit behind a behaviour, such as “I wonder if today felt hard?”, before reaching for consequences.' },
+  { letter: 'E', title: 'Empathy', text: 'Staying alongside a child in difficult feelings, so they know they do not have to manage them on their own.' },
+];
+
+const CYCLE = [
+  { title: 'Understand', text: 'A psychological formulation for each child: what has happened to them, and what they need from the adults around them.' },
+  { title: 'Plan', text: 'Placement and behaviour support plans reviewed with that understanding, so the team knows how to respond.' },
+  { title: 'Support the team', text: 'Reflective practice, debriefs after incidents, and training in trauma, attachment, regulation and neurodiversity.' },
+  { title: 'Review', text: 'Every child’s progress reviewed, and the plan changed when the child does.' },
+];
+
 const STRIP = [
   { src: '/images/homes/the-hollies/photo-8569.webp', alt: 'The Hollies and its large back garden', cap: 'The Hollies, Rugeley' },
   { src: '/images/homes/cherry-blossom-house/photo-a56c73.webp', alt: 'Open-plan living and dining room at Cherry Blossom House', cap: 'Cherry Blossom House, Cannock' },
@@ -215,11 +229,65 @@ export default function AboutPage() {
               Acceptance, Curiosity and Empathy. It is a way of being with a child rather than a technique, and it builds
               the trust and sense of safety that everything else depends on.
             </p>
-            <Link href="/how-we-care" className="btn btn-secondary">
-              How we care
-            </Link>
           </div>
           <ModelDiagram />
+        </div>
+        {/* How we care removed (Sam, 16 Dec 2026, as Nusrat's version): the four
+            PACE cards and the monthly clinical cycle moved here. */}
+        <div className="wrap">
+          <ul className="hw-pace ab-pace">
+            {PACE.map((p) => (
+              <li key={p.letter}>
+                <span className="hw-pace-letter" aria-hidden="true">{p.letter}</span>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {/* Sam, 16 Dec 2026: Nusrat and Lyndsay's clinical service wording kept
+            as a panel, without naming the provider. Its "specialist assessment
+            and therapy" goes further than data room 5.1; on the list to confirm. */}
+        <div className="wrap">
+          <div className="cs-panel" aria-labelledby="cs-title">
+            <div className="cs-head">
+              <h3 id="cs-title">
+                <span className="oc-tag oc-tag-dark oc-tag-stack">Our clinical service</span>
+                Clinical support for our children’s homes
+              </h3>
+              <p>
+                An independent specialist psychology practice whose multidisciplinary team brings together clinical,
+                educational and counselling psychologists with occupational, speech and language, play and art
+                therapists.
+              </p>
+            </div>
+            <ul className="cs-points">
+              <li>
+                <strong>For our teams</strong>
+                <span>Regular consultation, professional supervision and reflective practice, so staff understand what lies behind a child’s behaviour and respond in a trauma-informed way.</span>
+              </li>
+              <li>
+                <strong>For each child</strong>
+                <span>Where a child needs more, specialist assessment and therapy, including trauma and attachment work, play therapy and occupational therapy for sensory needs.</span>
+              </li>
+              <li>
+                <strong>For the professionals around them</strong>
+                <span>Independent reports and recommendations that inform care plans, education and reviews.</span>
+              </li>
+            </ul>
+            <div className="cs-cycle">
+              <h4>Every month, in every children’s home</h4>
+              <ol className="rf-strip">
+                {CYCLE.map((c, i) => (
+                  <li key={c.title}>
+                    <span className="rf-strip-num" aria-hidden="true">{i + 1}</span>
+                    <h5>{c.title}</h5>
+                    <p>{c.text}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -257,8 +325,7 @@ export default function AboutPage() {
               <span className="oc-tag oc-tag-dark">How we are organised</span> Every home has its own team
             </h2>
             <p>
-              Each team is backed by clinical and senior support, so no home works alone.{' '}
-              <Link href="/how-we-care">See how we care</Link>
+              Each team is backed by clinical and senior support, so no home works alone.
             </p>
           </div>
           <div className="org-split">
