@@ -11,6 +11,7 @@ import { CONTACT } from '@/data/site';
 import TrustBand from '@/components/TrustBand';
 import Stories from '@/components/Stories';
 import { PHOTO_PLAN, photoBy } from '@/data/photo-plan';
+import { AI_NOTE } from '@/data/ai-photos';
 import { glanceIcon } from '@/lib/glance-icon';
 import Icon from '@/components/Icon';
 import PageJump from '@/components/PageJump';
@@ -158,7 +159,14 @@ export default async function HomeDetail({ params }) {
             </div>
             {aboutPhoto && (
               <figure className="hm-photo">
-                <Photo src={aboutPhoto.src} alt={aboutPhoto.cap} sizes="(max-width: 900px) 100vw, 45vw" />
+                {aboutPhoto.ai ? (
+                  <div className="ai-wrap">
+                    <Photo src={aboutPhoto.src} alt={aboutPhoto.cap} sizes="(max-width: 900px) 100vw, 45vw" />
+                    <span className="ai-badge">{AI_NOTE}</span>
+                  </div>
+                ) : (
+                  <Photo src={aboutPhoto.src} alt={aboutPhoto.cap} sizes="(max-width: 900px) 100vw, 45vw" />
+                )}
                 <figcaption>{aboutPhoto.cap}</figcaption>
               </figure>
             )}
@@ -234,7 +242,14 @@ export default async function HomeDetail({ params }) {
             </figure>
             {mgrPhoto && (
               <figure className="hm-photo hm-photo-tall">
-                <Photo src={mgrPhoto.src} alt={mgrPhoto.cap} sizes="(max-width: 900px) 100vw, 40vw" />
+                {mgrPhoto.ai ? (
+                  <div className="ai-wrap">
+                    <Photo src={mgrPhoto.src} alt={mgrPhoto.cap} sizes="(max-width: 900px) 100vw, 40vw" />
+                    <span className="ai-badge">{AI_NOTE}</span>
+                  </div>
+                ) : (
+                  <Photo src={mgrPhoto.src} alt={mgrPhoto.cap} sizes="(max-width: 900px) 100vw, 40vw" />
+                )}
                 <figcaption>{mgrPhoto.cap}</figcaption>
               </figure>
             )}
@@ -250,7 +265,14 @@ export default async function HomeDetail({ params }) {
           <div className={whoPhoto ? 'hm-who hm-who-photo' : 'hm-who'}>
             {whoPhoto && (
               <figure className="hm-photo">
-                <Photo src={whoPhoto.src} alt={whoPhoto.cap} sizes="(max-width: 900px) 100vw, 33vw" />
+                {whoPhoto.ai ? (
+                  <div className="ai-wrap">
+                    <Photo src={whoPhoto.src} alt={whoPhoto.cap} sizes="(max-width: 900px) 100vw, 33vw" />
+                    <span className="ai-badge">{AI_NOTE}</span>
+                  </div>
+                ) : (
+                  <Photo src={whoPhoto.src} alt={whoPhoto.cap} sizes="(max-width: 900px) 100vw, 33vw" />
+                )}
                 <figcaption>{whoPhoto.cap}</figcaption>
               </figure>
             )}
@@ -316,7 +338,14 @@ export default async function HomeDetail({ params }) {
             </div>
             {areaPhoto && (
               <figure className="hm-photo">
-                <Photo src={areaPhoto.src} alt={areaPhoto.cap} sizes="(max-width: 900px) 100vw, 33vw" />
+                {areaPhoto.ai ? (
+                  <div className="ai-wrap">
+                    <Photo src={areaPhoto.src} alt={areaPhoto.cap} sizes="(max-width: 900px) 100vw, 33vw" />
+                    <span className="ai-badge">{AI_NOTE}</span>
+                  </div>
+                ) : (
+                  <Photo src={areaPhoto.src} alt={areaPhoto.cap} sizes="(max-width: 900px) 100vw, 33vw" />
+                )}
                 <figcaption>{areaPhoto.cap}</figcaption>
               </figure>
             )}

@@ -1,6 +1,22 @@
 // Generated from public/images by tools/image-sizes (width and height of every image).
 // Re-generate after adding or replacing a photo, or next/image will distort it.
 export const IMAGE_SIZES = {
+  "/images/ai/hollies-garden-football.webp": {
+    "w": 1448,
+    "h": 1086
+  },
+  "/images/ai/hollies-pizza.webp": {
+    "w": 1110,
+    "h": 740
+  },
+  "/images/ai/willows-board-game.webp": {
+    "w": 1448,
+    "h": 1086
+  },
+  "/images/ai/willows-painting.webp": {
+    "w": 1448,
+    "h": 1086
+  },
   "/images/homes/brook-house/photo-8230.webp": {
     "w": 1600,
     "h": 1067
@@ -348,6 +364,94 @@ export const IMAGE_SIZES = {
   "/images/homes/the-willows/photo-8912.webp": {
     "w": 1600,
     "h": 1067
+  },
+  "/images/la/birmingham.webp": {
+    "w": 429,
+    "h": 120
+  },
+  "/images/la/bury.webp": {
+    "w": 220,
+    "h": 120
+  },
+  "/images/la/coventry.webp": {
+    "w": 184,
+    "h": 120
+  },
+  "/images/la/derbyshire.webp": {
+    "w": 353,
+    "h": 120
+  },
+  "/images/la/dudley.webp": {
+    "w": 213,
+    "h": 120
+  },
+  "/images/la/herefordshire.webp": {
+    "w": 431,
+    "h": 120
+  },
+  "/images/la/lincolnshire.webp": {
+    "w": 481,
+    "h": 120
+  },
+  "/images/la/norfolk.webp": {
+    "w": 360,
+    "h": 120
+  },
+  "/images/la/nottinghamshire.webp": {
+    "w": 604,
+    "h": 120
+  },
+  "/images/la/oxfordshire.webp": {
+    "w": 468,
+    "h": 120
+  },
+  "/images/la/sandwell.webp": {
+    "w": 379,
+    "h": 120
+  },
+  "/images/la/shropshire.webp": {
+    "w": 425,
+    "h": 120
+  },
+  "/images/la/solihull.webp": {
+    "w": 279,
+    "h": 120
+  },
+  "/images/la/staffordshire.webp": {
+    "w": 418,
+    "h": 120
+  },
+  "/images/la/sthelens.webp": {
+    "w": 328,
+    "h": 120
+  },
+  "/images/la/stoke.webp": {
+    "w": 160,
+    "h": 120
+  },
+  "/images/la/telford.webp": {
+    "w": 205,
+    "h": 120
+  },
+  "/images/la/trafford.webp": {
+    "w": 424,
+    "h": 120
+  },
+  "/images/la/walsall.webp": {
+    "w": 416,
+    "h": 120
+  },
+  "/images/la/warwickshire.webp": {
+    "w": 430,
+    "h": 120
+  },
+  "/images/la/wolverhampton.webp": {
+    "w": 358,
+    "h": 120
+  },
+  "/images/la/worcestershire.webp": {
+    "w": 380,
+    "h": 120
   },
   "/images/plans/brook-house-1st-floor.webp": {
     "w": 422,

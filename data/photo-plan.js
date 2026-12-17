@@ -5,10 +5,15 @@
 // Sam (16 Dec 2026): set every home's photos by hand, not automatically.
 // Sam's choices: Front of The Hollies beside the manager's note; Front of The
 // Willows removed from the site.
+// 17 Dec 2026: 'ai:<key>' places an AI-generated image from data/ai-photos.js
+// (labelled on the page). Only beside the text, never in the collage, the
+// gallery or the fact sheets, which stay real photos.
+import { AI_PHOTOS } from './ai-photos.js';
+
 export const PHOTO_PLAN = {
   'the-hollies': {
     side: ['Games room with pool and table football', 'Main lounge#2'],
-    about: 'Kitchen and dining room',
+    about: 'ai:hollies-pizza',
     mgr: 'Front of The Hollies',
     who: 'Bedroom',
     area: 'Large lawned garden',
@@ -17,9 +22,9 @@ export const PHOTO_PLAN = {
   },
   'the-willows': {
     side: ['Lounge with doors to the garden', 'Dining area with doors to the garden'],
-    about: 'Kitchen and dining area',
+    about: 'ai:willows-painting',
     mgr: 'Bedroom#2',
-    who: 'Kitchen',
+    who: 'ai:willows-board-game',
     area: 'Lawned back garden',
     // The five photos the gallery opens on, the first shown large.
     preview: ['Lounge', 'Kitchen and dining area', 'Bedroom', 'Shower room', 'Lawned back garden'],
@@ -66,6 +71,7 @@ export const PHOTO_PLAN = {
 // Finds a photo by caption ("Lounge#2" = second photo captioned "Lounge").
 export const photoBy = (home, ref) => {
   if (!ref) return null;
+  if (ref.startsWith('ai:')) return AI_PHOTOS[ref.slice(3)] || null;
   const [cap, n] = ref.split('#');
   return home.photos.filter((p) => p.cap === cap)[(Number(n) || 1) - 1] || null;
 };

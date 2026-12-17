@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Icon from '@/components/Icon';
 import Photo from '@/components/Photo';
+import { AI_PHOTOS, AI_NOTE } from '@/data/ai-photos';
 import HomeCard from '@/components/HomeCard';
 import { getQuote } from '@/data/quotes';
 import { PRO_QUOTES } from '@/data/professional-quotes';
@@ -70,14 +71,17 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <div className="hero-media">
+          {/* Sam, 17 Dec 2026: AI-generated kickabout at The Hollies replaces the
+              stock wellies photo, labelled (see data/ai-photos.js). */}
+          <figure className="hero-media">
             <Photo
-              src="/images/stock-wellies.webp"
-              alt="A row of children in colourful wellies"
+              src={AI_PHOTOS['hollies-garden-football'].src}
+              alt="Illustration: a member of staff and two children playing football in the garden at The Hollies"
               sizes="(max-width: 900px) 100vw, 50vw"
               priority
             />
-          </div>
+            <span className="ai-badge">{AI_NOTE}</span>
+          </figure>
         </div>
       </section>
 

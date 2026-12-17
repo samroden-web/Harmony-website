@@ -1,6 +1,7 @@
 import PhotoHero from '@/components/PhotoHero';
 import Icon from '@/components/Icon';
 import Photo from '@/components/Photo';
+import { AI_PHOTOS, AI_NOTE } from '@/data/ai-photos';
 import RoleFinder from '@/components/RoleFinder';
 import MailForm from '@/components/MailForm';
 import { ROLES } from '@/data/vacancies';
@@ -207,12 +208,15 @@ export default function CareersPage() {
                   help make, and many keep in touch through our lifelong links.
                 </p>
               </div>
-              <Photo
-                src="/images/homes/the-hollies/photo-8569.webp"
-                alt="The large back garden at The Hollies"
-                sizes="(max-width: 760px) 100vw, 40vw"
-                className="cr-day-photo"
-              />
+              <figure className="cr-day-fig">
+                <Photo
+                  src={AI_PHOTOS['hollies-pizza'].src}
+                  alt="Illustration: a member of staff and two children making pizzas in the kitchen at The Hollies"
+                  sizes="(max-width: 760px) 100vw, 40vw"
+                  className="cr-day-photo"
+                />
+                <span className="ai-badge">{AI_NOTE}</span>
+              </figure>
             </div>
             <h3 className="visually-hidden">A day on shift</h3>
             <ol className="cr-day-cards">

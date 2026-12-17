@@ -1,6 +1,6 @@
 Bring in Nusrat and Lyndsay's version, page by page (16 Dec 2026)
 
-Review round (Sam, after pack 16j went live), packs 16k to 16r
+Review round (Sam, after pack 16j went live), packs 16k to 17s
 - Referrals phone is now 07930 993668 (Lyndsay Miller, Responsible
   Individual), everywhere including the fact sheets.
 - What professionals say: three quotes on The Hollies page (social worker,
@@ -89,6 +89,16 @@ Review round (Sam, after pack 16j went live), packs 16k to 16r
   Aleisha's note.
 - Photo block on every home page: the four small photos now fill their rows,
   so the block ends level with the big photo, with no gap under it.
+- AI-generated images of everyday life (Sam, 17 Dec). Raised before adding:
+  they show children who don't live with us, in our real rooms. Sam chose to
+  use them, labelled. Homepage hero: a kickabout in The Hollies garden
+  (replaces the stock wellies). The Hollies: making pizzas in its kitchen.
+  The Willows: painting pots in the dining room, a board game in the lounge.
+  Careers: the pizza image beside A day on shift. Each carries a small label
+  on the corner, "AI image to protect children's privacy", and the families
+  page explains why. Rooms checked against the real photos (The Hollies
+  kitchen regenerated once). Never in the collage, gallery or fact sheets.
+  Lyndsay Miller (RI) to agree before go-live.
 - The Hollies' manager is Lyndsey Page, spelt with an e (Lyndsay Miller, RI,
   17 Dec). Fixed in her note and the FE social worker's quote; her record in
   homes.js already had it right. Lyndsay Miller keeps her spelling.
