@@ -241,7 +241,7 @@ export default function CareersPage() {
           </h2>
           <ul className="pro-quotes cr-voices">
             {STAFF_QUOTES.map((q) => (
-              <li key={q.id}>
+              <li key={q.id} className={q.featured ? 'cr-voice-featured' : undefined}>
                 <figure>
                   <blockquote>
                     <p>{q.text}</p>

@@ -6128,3 +6128,10 @@ dl.bv-grid {
 /* Six staff voices: three across, two rows. */
 .cr-voices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 960px) { .cr-voices { grid-template-columns: 1fr; } }
+/* Featured staff voice: full width across the top (Jack, 16+, 17 Dec 2026). */
+.cr-voices .cr-voice-featured { grid-column: 1 / -1; max-width: none; }
+.cr-voices .cr-voice-featured blockquote p { font-size: 1.12rem; line-height: 1.6; max-width: 70ch; }
+.cr-voices .cr-voice-featured,
+.cr-voices .cr-voice-featured figure { width: 100%; justify-self: stretch; box-sizing: border-box; }
+/* Manager headshot in place of the initial (17 Dec 2026). */
+.mgr-photo { object-fit: cover; border: 4px solid var(--yellow); box-sizing: border-box; flex: none; }

@@ -9,7 +9,18 @@
 // Photos: Lyndsey attached some; not yet received here. Until then, initials.
 // The Willows (Sam, 17 Dec 2026, from the Willows team's statements): Laura,
 // Alison (second paragraph of two) and Stephanie, verbatim.
+// Brook House (Sam, 17 Dec 2026): Jack, deputy manager of the supported
+// accommodation. First two of his four paragraphs, verbatim, shown first as
+// a wide card so the 16+ service has a voice and the grid stays even.
 export const STAFF_QUOTES = [
+  {
+    id: 'jack',
+    name: 'Jack',
+    where: 'Deputy Manager, Harmony 16+ supported accommodation',
+    featured: true,
+    text: 'I work for Harmony 16+ because I am passionate about supporting young people to develop their independence, realise their potential and achieve their personal goals. What keeps me at Harmony is the people, the culture, and the shared commitment to improving outcomes for young people. Harmony genuinely invests in its staff, recognising their individual strengths and encouraging them to grow both personally and professionally.',
+    photo: null,
+  },
   {
     id: 'nathan',
     name: 'Nathan',

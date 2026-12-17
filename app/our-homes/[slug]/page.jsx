@@ -230,9 +230,13 @@ export default async function HomeDetail({ params }) {
             <figure className="mgr hm-mgr-card">
               <div>
                 <h2 id="mgr-title" className="bv-title hm-mgr-title">
-                  <span className="mgr-initial" aria-hidden="true">
-                    {home.managerNote.name[0]}
-                  </span>
+                  {home.managerNote.photo ? (
+                    <img className="mgr-initial mgr-photo" src={home.managerNote.photo} alt="" width="72" height="72" />
+                  ) : (
+                    <span className="mgr-initial" aria-hidden="true">
+                      {home.managerNote.name[0]}
+                    </span>
+                  )}
                   <span>
                     <span className="oc-tag oc-tag-dark oc-tag-stack">Meet the manager</span>
                     {home.managerNote.name}, {home.managerNote.role.replace(/, .*$/, '')}

@@ -431,6 +431,7 @@ export const HOME_CONTENT = {
     ],
     "managerNote": {
       "name": "Aleisha",
+      "photo": "/images/people/aleisha.webp",
       "role": "Service Manager, Brook House",
       "text": [
         "For me, Brook House is so much more than a place for young people to live. It is about creating a sense of belonging, building meaningful and trusting relationships, and giving young people the opportunities and encouragement to recognise their own potential.",
@@ -542,6 +543,7 @@ export const HOME_CONTENT = {
     ],
     "managerNote": {
       "name": "Aleisha",
+      "photo": "/images/people/aleisha.webp",
       "role": "Service Manager, Poppy House",
       "text": [
         "For me, Poppy House is so much more than a place for young people to live. It is about creating a sense of belonging, building meaningful and trusting relationships, and giving young people the opportunities and encouragement to recognise their own potential.",
