@@ -52,7 +52,7 @@ export const HOMES = [
     placesLabel: 'Up to 3 children',
     manager: { name: 'Lyndsey Page', role: 'Registered Manager' },
     // Sam (5 Dec 2026): the garden view leads, on the card and the home page.
-    hero: { src: '/images/homes/the-hollies/photo-8569.webp', alt: 'The Hollies seen from its large back garden' },
+    hero: { src: '/images/homes/the-hollies/photo-blurred-8569.webp', alt: 'The Hollies seen from its large back garden' },
     summary:
       'A large detached family house with a big garden, for up to three children aged 6 to 17 who need a settled, medium to long-term home.',
     glance: [
@@ -94,13 +94,13 @@ export const HOMES = [
     photos: [
       {
         "id": "8534",
-        "src": "/images/homes/the-hollies/photo-8534.webp",
+        "src": "/images/homes/the-hollies/photo-blurred-8534.webp",
         "cap": "Front of The Hollies",
         "cat": "Outside"
       },
       {
         "id": "8569",
-        "src": "/images/homes/the-hollies/photo-8569.webp",
+        "src": "/images/homes/the-hollies/photo-blurred-8569.webp",
         "cap": "The house from the back garden",
         "cat": "Outside"
       },
@@ -394,13 +394,13 @@ export const HOMES = [
     photos: [
       {
         "id": "8627",
-        "src": "/images/homes/oak-house/photo-8627.webp",
+        "src": "/images/homes/oak-house/photo-blurred-8627.webp",
         "cap": "Front of Oak House",
         "cat": "Outside"
       },
       {
         "id": "8719",
-        "src": "/images/homes/oak-house/photo-8719.webp",
+        "src": "/images/homes/oak-house/photo-blurred-8719.webp",
         "cap": "Detached home with off-road parking",
         "cat": "Outside"
       },
@@ -1102,7 +1102,7 @@ export const HOMES = [
       },
       {
         "id": "8261",
-        "src": "/images/homes/brook-house/photo-8261.webp",
+        "src": "/images/homes/brook-house/photo-blurred-8261.webp",
         "cap": "Front and off-road parking",
         "cat": "Outside"
       },
@@ -1259,7 +1259,7 @@ export const HOMES = [
     tour: null,
     ofsted: SUPPORTED_OFSTED,
     photos: [
-      { id: 'front', src: '/images/homes/poppy-house/front.webp', cap: 'Front of Poppy House', cat: 'Outside' },
+      { id: 'front', src: '/images/homes/poppy-house/front-blurred.webp', cap: 'Front of Poppy House', cat: 'Outside' },
       { id: 'ddeck', src: '/images/homes/poppy-house/dressed-decking.webp', cap: 'Decking and patio off the kitchen, shown furnished', cat: 'Outside' },
       { id: '21', src: '/images/homes/poppy-house/photo-21.webp', cap: 'Long rear garden', cat: 'Outside' },
       { id: '03', src: '/images/homes/poppy-house/photo-03.webp', cap: 'Rear garden', cat: 'Outside' },
@@ -1288,6 +1288,10 @@ export const HOMES = [
 // 16 Dec 2026: their shorter tiles are better). Oak House's line avoids the
 // team's "each with an en-suite" until that is confirmed.
 // Front of The Willows removed from its photos (Sam, 16 Dec 2026).
+// 17 Dec 2026 (Sam): number plates blurred on every photo that showed one
+// (The Hollies front and garden, Oak House front and parking, Brook House
+// parking, Poppy House front), and the house numbers on Brook House and
+// Poppy House. New file names include "blurred" so no cache serves the originals.
 // Brook House plans (Sam, 17 Dec 2026): the old plans were wrong. New ground
 // and second floor plans from Sam; the original first floor plan was right
 // and is kept (renamed so the deploy's clean-up doesn't remove it).

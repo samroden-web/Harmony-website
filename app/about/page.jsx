@@ -49,7 +49,7 @@ const CYCLE = [
 ];
 
 const STRIP = [
-  { src: '/images/homes/the-hollies/photo-8569.webp', alt: 'The Hollies and its large back garden', cap: 'The Hollies, Rugeley' },
+  { src: '/images/homes/the-hollies/photo-blurred-8569.webp', alt: 'The Hollies and its large back garden', cap: 'The Hollies, Rugeley' },
   { src: '/images/homes/cherry-blossom-house/photo-a56c73.webp', alt: 'Open-plan living and dining room at Cherry Blossom House', cap: 'Cherry Blossom House, Cannock' },
   { src: '/images/homes/the-willows/photo-8848.webp', alt: 'Lounge at The Willows with doors to the garden', cap: 'The Willows, Stafford' },
   { src: '/images/homes/poppy-house/dressed-family-room.webp', alt: 'Family room at Poppy House, shown furnished', cap: 'Poppy House, Stafford (shown furnished)' },

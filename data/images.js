@@ -33,10 +33,6 @@ export const IMAGE_SIZES = {
     "w": 1600,
     "h": 1067
   },
-  "/images/homes/brook-house/photo-8261.webp": {
-    "w": 1600,
-    "h": 1067
-  },
   "/images/homes/brook-house/photo-8272.webp": {
     "w": 1600,
     "h": 1067
@@ -74,6 +70,10 @@ export const IMAGE_SIZES = {
     "h": 1067
   },
   "/images/homes/brook-house/photo-8366.webp": {
+    "w": 1600,
+    "h": 1067
+  },
+  "/images/homes/brook-house/photo-blurred-8261.webp": {
     "w": 1600,
     "h": 1067
   },
@@ -145,10 +145,6 @@ export const IMAGE_SIZES = {
     "w": 1400,
     "h": 746
   },
-  "/images/homes/oak-house/photo-8627.webp": {
-    "w": 1400,
-    "h": 746
-  },
   "/images/homes/oak-house/photo-8643.webp": {
     "w": 1600,
     "h": 1067
@@ -166,10 +162,6 @@ export const IMAGE_SIZES = {
     "h": 1067
   },
   "/images/homes/oak-house/photo-8666.webp": {
-    "w": 1600,
-    "h": 1067
-  },
-  "/images/homes/oak-house/photo-8719.webp": {
     "w": 1600,
     "h": 1067
   },
@@ -225,6 +217,14 @@ export const IMAGE_SIZES = {
     "w": 1600,
     "h": 1067
   },
+  "/images/homes/oak-house/photo-blurred-8627.webp": {
+    "w": 1400,
+    "h": 746
+  },
+  "/images/homes/oak-house/photo-blurred-8719.webp": {
+    "w": 1600,
+    "h": 1067
+  },
   "/images/homes/poppy-house/dressed-bedroom-1.webp": {
     "w": 1448,
     "h": 1086
@@ -241,7 +241,7 @@ export const IMAGE_SIZES = {
     "w": 1448,
     "h": 1086
   },
-  "/images/homes/poppy-house/front.webp": {
+  "/images/homes/poppy-house/front-blurred.webp": {
     "w": 1024,
     "h": 652
   },
@@ -289,10 +289,6 @@ export const IMAGE_SIZES = {
     "w": 1600,
     "h": 1067
   },
-  "/images/homes/the-hollies/photo-8534.webp": {
-    "w": 1600,
-    "h": 1067
-  },
   "/images/homes/the-hollies/photo-8546.webp": {
     "w": 1600,
     "h": 1067
@@ -305,7 +301,11 @@ export const IMAGE_SIZES = {
     "w": 1600,
     "h": 1067
   },
-  "/images/homes/the-hollies/photo-8569.webp": {
+  "/images/homes/the-hollies/photo-blurred-8534.webp": {
+    "w": 1600,
+    "h": 1067
+  },
+  "/images/homes/the-hollies/photo-blurred-8569.webp": {
     "w": 1600,
     "h": 1067
   },
