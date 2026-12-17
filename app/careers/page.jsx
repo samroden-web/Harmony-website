@@ -1,7 +1,8 @@
 import PhotoHero from '@/components/PhotoHero';
 import Icon from '@/components/Icon';
 import Photo from '@/components/Photo';
-import { AI_PHOTOS, AI_NOTE } from '@/data/ai-photos';
+import { STAFF_QUOTES } from '@/data/staff-quotes';
+import { AI_PHOTOS } from '@/data/ai-photos';
 import RoleFinder from '@/components/RoleFinder';
 import MailForm from '@/components/MailForm';
 import { ROLES } from '@/data/vacancies';
@@ -210,13 +211,13 @@ export default function CareersPage() {
                 </p>
               </div>
               <figure className="cr-day-fig">
+                {/* Sam, 17 Dec 2026: a real photo from The Willows replaces the AI image. */}
                 <Photo
-                  src={AI_PHOTOS['hollies-pizza'].src}
-                  alt="Illustration: a member of staff and two children making pizzas in the kitchen at The Hollies"
+                  src="/images/homes/the-willows/life/cookies.webp"
+                  alt="Homemade cookies, fresh out of the oven, at The Willows"
                   sizes="(max-width: 760px) 100vw, 40vw"
                   className="cr-day-photo"
                 />
-                <span className="ai-badge">{AI_NOTE}</span>
               </figure>
             </div>
             <h3 className="visually-hidden">A day on shift</h3>
@@ -229,6 +230,39 @@ export default function CareersPage() {
               ))}
             </ol>
           </div>
+        </div>
+      </section>
+
+      {/* Sam, 17 Dec 2026: staff in their own words (data/staff-quotes.js). */}
+      <section className="section" aria-labelledby="team-title">
+        <div className="wrap">
+          <h2 id="team-title" className="bv-title">
+            <span className="oc-tag oc-tag-dark">From our team</span> What it’s like to work here
+          </h2>
+          <ul className="pro-quotes cr-voices">
+            {STAFF_QUOTES.map((q) => (
+              <li key={q.id}>
+                <figure>
+                  <blockquote>
+                    <p>{q.text}</p>
+                  </blockquote>
+                  <figcaption>
+                    {q.photo ? (
+                      <img className="cr-voice-photo" src={q.photo} alt="" width="48" height="48" />
+                    ) : (
+                      <span className="cr-voice-initial" aria-hidden="true">
+                        {q.name[0]}
+                      </span>
+                    )}
+                    <span>
+                      {q.name}
+                      <small>{q.where}</small>
+                    </span>
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

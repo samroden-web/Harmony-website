@@ -6057,3 +6057,74 @@ dl.bv-grid {
 .pro-quotes.pro-quotes-one blockquote p { font-size: 1.12rem; line-height: 1.6; }
 /* Headshots get the same yellow ring as the initials. */
 .person-photo { border: 4px solid var(--yellow); border-radius: 50%; object-fit: cover; box-sizing: border-box; }
+/* Careers: staff voices (17 Dec 2026). Same cards as the professionals'
+   quotes, with a name and initial (or photo) underneath. */
+.cr-voices figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+.cr-voices figcaption small {
+  display: block;
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.cr-voice-initial,
+.cr-voice-photo {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 3px solid var(--yellow);
+  object-fit: cover;
+  box-sizing: border-box;
+}
+.cr-voice-initial {
+  display: grid;
+  place-items: center;
+  background: var(--purple);
+  color: #fff;
+  font-weight: 800;
+}
+.cr-voices figcaption .cr-voice-initial { display: grid; place-items: center; font-size: 1.05rem; line-height: 1; color: #fff; }
+/* Life at a home: real everyday photos (17 Dec 2026). */
+.hm-life {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.hm-life figure { margin: 0; position: relative; }
+.hm-life img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+.hm-life figcaption {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  width: fit-content;
+  max-width: calc(100% - 16px);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--purple-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.3;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+@media (max-width: 760px) {
+  .hm-life { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Six staff voices: three across, two rows. */
+.cr-voices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 960px) { .cr-voices { grid-template-columns: 1fr; } }

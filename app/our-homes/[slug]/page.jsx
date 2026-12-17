@@ -15,6 +15,8 @@ import { AI_NOTE } from '@/data/ai-photos';
 import { glanceIcon } from '@/lib/glance-icon';
 import Icon from '@/components/Icon';
 import PageJump from '@/components/PageJump';
+import HomeLife from '@/components/HomeLife';
+import { HOME_LIFE } from '@/data/home-life';
 import ProQuotes from '@/components/ProQuotes';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -69,6 +71,7 @@ export default async function HomeDetail({ params }) {
     // Sam, 17 Dec 2026: no example outcomes on homes that are not open yet;
     // only real stories show. The illustrations stay in data/homes.js unused.
     home.stories && { id: 'stories', label: 'Stories' },
+    HOME_LIFE[home.slug] && { id: 'life', label: 'Everyday life' },
     { id: 'area', label: 'Location' },
     { id: 'ofsted', label: 'Ofsted' },
     { id: 'refer', label: 'Make a referral' },
@@ -304,6 +307,8 @@ export default async function HomeDetail({ params }) {
       </section>
 
       {home.stories && <Stories stories={home.stories} />}
+
+      <HomeLife home={home} />
 
       <ProQuotes home={home} />
 

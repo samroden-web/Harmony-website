@@ -309,6 +309,38 @@ export const IMAGE_SIZES = {
     "w": 1600,
     "h": 1067
   },
+  "/images/homes/the-willows/life/beach.webp": {
+    "w": 800,
+    "h": 800
+  },
+  "/images/homes/the-willows/life/cookies.webp": {
+    "w": 800,
+    "h": 800
+  },
+  "/images/homes/the-willows/life/crafts.webp": {
+    "w": 800,
+    "h": 800
+  },
+  "/images/homes/the-willows/life/day-out.webp": {
+    "w": 800,
+    "h": 800
+  },
+  "/images/homes/the-willows/life/jumpers.webp": {
+    "w": 800,
+    "h": 800
+  },
+  "/images/homes/the-willows/life/pancakes-2.webp": {
+    "w": 800,
+    "h": 800
+  },
+  "/images/homes/the-willows/life/pumpkins-2.webp": {
+    "w": 800,
+    "h": 800
+  },
+  "/images/homes/the-willows/life/sensory.webp": {
+    "w": 800,
+    "h": 800
+  },
   "/images/homes/the-willows/photo-8618.webp": {
     "w": 1600,
     "h": 1067
