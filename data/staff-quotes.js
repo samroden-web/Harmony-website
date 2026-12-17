@@ -63,4 +63,16 @@ export const STAFF_QUOTES = [
     text: 'I love working here, the satisfaction of being the reason a young person reaches their full potential is an amazing feeling, and working within the team of very special people.',
     photo: null,
   },
+  {
+    // Fionuala (Sam, 17 Dec 2026). Senior support worker; home not given.
+    // Shortened by whole sentences only (shown with …). She gave written
+    // permission for her photograph to be used; the photo itself is still to
+    // come. Shown as a wide card at the end so the grid stays even.
+    id: 'fionuala',
+    name: 'Fionuala',
+    where: 'Senior support worker',
+    featured: true,
+    text: 'I absolutely love working with children at Harmony. Every day brings something different, and knowing that I can make a positive difference in a child’s life makes my job so rewarding. … Harmony is a brilliant company to be part of, and I feel privileged to work alongside a team who shares the same passion for helping children achieve their full potential. There is nothing more rewarding than knowing that even the smallest thing I do can make a big difference to a child’s day.',
+    photo: null,
+  },
 ];

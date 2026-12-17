@@ -259,6 +259,7 @@ export const HOME_CONTENT = {
     ],
     "managerNote": {
       "name": "Mel",
+      "photo": "/images/people/mel.webp",
       "role": "Registered Manager, Oak House",
       "text": [
         "I’ve worked in residential childcare for 12 years, starting as a care worker and working my way up to Registered Manager, so I know what a good day in a children’s home looks like from every side. Oak House is a calm, well-kept family home with three en-suite bedrooms, a big lawned garden and plenty of room to breathe.",
