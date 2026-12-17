@@ -3,7 +3,6 @@ import Icon from '@/components/Icon';
 import MailForm from '@/components/MailForm';
 import { REFERRAL_FORM } from '@/data/forms';
 import { CONTACT } from '@/data/site';
-import { CHILDRENS_HOMES, SUPPORTED, HOMES } from '@/data/homes';
 
 export const metadata = {
   title: 'Make a referral',
@@ -22,6 +21,13 @@ export const metadata = {
 // Nusrat and Lyndsay's form-first page): short intro, the form with their
 // "Prefer to talk first?" box beside it, a slim strip of next steps, then what
 // we offer and the referral pack in one short section.
+//
+// Later 16 Dec 2026 (Sam: too much space at the top; Nusrat removed the extra
+// content): their header, with the title and the dark "Prefer to talk first?"
+// card side by side, and the form centred below. Below the form one compact
+// section: the five steps, then how we decide (with keeping you informed) and
+// the referral pack. "What we can offer" removed: it repeated Our homes and
+// the form's own placement question.
 const STEPS = [
   { title: 'We reply', text: 'Within one working day, and we say early on if a home might be right.' },
   { title: 'Referral pack', text: 'We arrange a secure way to share it. Your own LA form is fine.' },
@@ -39,39 +45,21 @@ const WHAT_TO_SEND = [
   'Details of any court orders',
 ];
 
-const names = (list) => list.map((h) => h.name);
-const join = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}` : a[0]);
 
 export default function ReferralsPage() {
-  const shared = CHILDRENS_HOMES.filter((h) => h.places > 1);
-  const solo = HOMES.filter((h) => h.solo);
-  const TYPES = [
-    { icon: 'home', title: 'Shared children’s homes', who: 'Ages 6 to 17, up to three children', homes: join(names(shared)) },
-    { icon: 'heart', title: 'Solo placements', who: 'Ages 6 to 17, one child with complex needs', homes: join(names(solo)) },
-    { icon: 'steps', title: '16+ supported accommodation', who: 'Ages 16 to 17, looked after or leaving care', homes: join(names(SUPPORTED)) },
-  ];
   return (
     <>
-      <section className="rf-top">
-        <div className="wrap">
-          <p className="kicker">Make a referral</p>
-          <h1>Refer a child or young person</h1>
-          <p className="rf-lead">
-            For local authorities across England. Tell us a little about the child or young person and the placement you
-            need, and our referrals team will be in touch within one working day. You do not need to choose a home.
-          </p>
-        </div>
-      </section>
-
-      <section className="section section-tint rf-form-section" id="refer-form" aria-labelledby="form-title">
-        <div className="wrap rf-form-grid">
+      <section className="rf-top rf-head">
+        <div className="wrap rf-head-grid">
           <div>
-            <h2 id="form-title" className="visually-hidden">
-              Referral form
-            </h2>
-            <MailForm to={CONTACT.referrals.email} {...REFERRAL_FORM} />
+            <p className="kicker">Make a referral</p>
+            <h1>Refer a child or young person</h1>
+            <p className="rf-lead">
+              For local authorities across England. Tell us a little about the child or young person and the placement you
+              need, and our referrals team will be in touch within one working day. You do not need to choose a home.
+            </p>
           </div>
-          <aside className="rf-talk" aria-labelledby="talk-title">
+          <aside className="rf-talk rf-talk-dark" aria-labelledby="talk-title">
             <h2 id="talk-title">Prefer to talk first?</h2>
             <a className="rf-talk-phone" href={`tel:${CONTACT.referrals.tel}`}>
               <Icon name="phone" /> {CONTACT.referrals.phone}
@@ -80,16 +68,25 @@ export default function ReferralsPage() {
               <Icon name="mail" /> {CONTACT.referrals.email}
             </a>
             <p>Our referrals team will talk through availability, matching and the support package we can offer.</p>
-            <p className="small">
-              Parent or family member? Please speak to your child’s social worker, who can make a referral.
-            </p>
+            <p className="small">Parent or family member? Please speak to your child’s social worker, who can make a referral.</p>
           </aside>
         </div>
       </section>
 
-      <section className="section section-tight" aria-labelledby="process-title">
+      <section className="section section-tint rf-form-section" id="refer-form" aria-labelledby="form-title">
+        <div className="wrap rf-form-narrow">
+          <h2 id="form-title" className="visually-hidden">
+            Referral form
+          </h2>
+          <MailForm to={CONTACT.referrals.email} {...REFERRAL_FORM} />
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="process-title">
         <div className="wrap">
-          <h2 id="process-title" className="rf-strip-title">What happens next</h2>
+          <h2 id="process-title" className="bv-title">
+            <span className="oc-tag oc-tag-dark">After you refer</span> What happens next
+          </h2>
           <ol className="rf-strip">
             {STEPS.map((st, i) => (
               <li key={st.title}>
@@ -99,75 +96,42 @@ export default function ReferralsPage() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      {/* How we care removed (Sam, 16 Dec 2026): careful matching and "working
-          with you" moved here, where placing authorities look. */}
-      <section className="section" aria-labelledby="decide-title">
-        <div className="wrap rf-info">
-          <div>
-            <h2 id="decide-title">How we decide</h2>
-            <p>
-              Before a child moves in, we look closely at their needs and risks and at the children already living in
-              the home. We only offer a place when we believe it is right for everyone, and each child’s assessments
-              shape their placement plan.
-            </p>
-            <ul className="hw-checks">
-              <li>
-                <Icon name="file" /> We read the referral paperwork in full
-              </li>
-              <li>
-                <Icon name="team" /> We think about the children already at home
-              </li>
-              <li>
-                <Icon name="chat" /> We ask questions before we decide
-              </li>
-              <li>
-                <Icon name="check" /> We tell you clearly, and why
-              </li>
-            </ul>
-          </div>
-          <div className="rf-pack">
-            <h2 id="informed-title">Keeping you informed</h2>
-            <p>
-              We keep social workers updated, give clinical input to PEP meetings, placement planning and multi-agency
-              reviews, write reports for reviews, and tell the local authority straight away about anything significant.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-tint" aria-labelledby="types-title">
-        <div className="wrap rf-info">
-          <div>
-            <h2 id="types-title">What we can offer</h2>
-            <ul className="rf-types rf-types-list">
-              {TYPES.map((t) => (
-                <li key={t.title}>
-                  <span className="ab-icon">
-                    <Icon name={t.icon} />
-                  </span>
-                  <div>
-                    <h3>{t.title}</h3>
-                    <p className="rf-type-who">{t.who}</p>
-                    <p>{t.homes}</p>
-                  </div>
+          <div className="rf-info rf-after">
+            <div>
+              <h3 id="decide-title">How we decide</h3>
+              <p>
+                Before a child moves in, we look closely at their needs and risks and at the children already living in the
+                home. We only offer a place when we believe it is right for everyone, and each child’s assessments shape
+                their placement plan. Once a child is with us, we keep social workers updated, give clinical input to PEP
+                meetings and reviews, and tell the local authority straight away about anything significant.
+              </p>
+              <ul className="hw-checks">
+                <li>
+                  <Icon name="file" /> We read the referral paperwork in full
                 </li>
-              ))}
-            </ul>
-            <Link href="/our-homes" className="text-link">
-              See all our homes
-            </Link>
-          </div>
-          <div className="rf-pack">
-            <h2 id="send-title">The referral pack</h2>
-            <p>Once we have spoken, we will arrange a secure way to share it. Please include as much as you can of:</p>
-            <ul className="tick-list">
-              {WHAT_TO_SEND.map((w) => (
-                <li key={w}>{w}</li>
-              ))}
-            </ul>
+                <li>
+                  <Icon name="team" /> We think about the children already at home
+                </li>
+                <li>
+                  <Icon name="chat" /> We ask questions before we decide
+                </li>
+                <li>
+                  <Icon name="check" /> We tell you clearly, and why
+                </li>
+              </ul>
+              <Link href="/our-homes" className="text-link">
+                See our homes
+              </Link>
+            </div>
+            <div className="rf-pack">
+              <h3 id="send-title">The referral pack</h3>
+              <p>Once we have spoken, we will arrange a secure way to share it. Please include as much as you can of:</p>
+              <ul className="tick-list">
+                {WHAT_TO_SEND.map((w) => (
+                  <li key={w}>{w}</li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>

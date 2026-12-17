@@ -28,7 +28,7 @@ export const PRO_QUOTES = [
     id: 'hollies-iro',
     home: 'the-hollies',
     role: 'Independent Reviewing Officer',
-    text: '[Lyndsay] and her team offer consistent, predictable care that is nurturing and warm, supporting [him] to feel safe and secure with a sense of belonging. … [He] is flourishing in their care; he is like a different boy.',
+    text: '[Lyndsey] and her team offer consistent, predictable care that is nurturing and warm, supporting [him] to feel safe and secure with a sense of belonging. … [He] is flourishing in their care; he is like a different boy.',
     consent: 'confirmed (Sam, 16 Dec 2026)',
   },
 ];

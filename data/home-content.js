@@ -13,6 +13,8 @@
 //   en-suite (her own write-up, 16 Dec 2026). Oak House's is still to check.
 // - Managers are named with Sam's agreement; each manager's permission is to
 //   be confirmed.
+// - 17 Dec 2026: The Hollies' manager is Lyndsey Page, spelt with an e
+//   (Lyndsay Miller, RI, via Sam). Lyndsay Miller keeps her spelling.
 // - 16 Dec 2026: Lyndsay asked each Registered Manager to personalise their
 //   note. New wording from The Hollies, The Willows, Cherry Blossom House and
 //   Brook House (also used for Poppy House, same manager), lightly edited for
@@ -59,7 +61,7 @@ export const HOME_CONTENT = {
       "Bedrooms they are encouraged to make their own"
     ],
     "managerNote": {
-      "name": "Lyndsay",
+      "name": "Lyndsey",
       "role": "Registered Manager, The Hollies",
       "text": [
         "The Hollies is a real family home where every child and young person is made to feel safe, valued and cared for. We provide a warm, nurturing and consistent environment, built on strong relationships, familiar faces and adults who never give up.",

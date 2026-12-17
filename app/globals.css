@@ -5932,3 +5932,47 @@ dl.bv-grid {
   .cr-why-cols { grid-template-columns: 1fr; }
 }
 .cr-step-link { display: flex; width: fit-content; }
+/* Contact: dark phone card (Sam, 16 Dec 2026) */
+.ct-dark {
+  background: var(--purple-ink);
+  color: #fff;
+  border-top: 0;
+}
+.ct-dark h2 { color: #f5d867; }
+.ct-dark a { color: #fff; }
+.ct-dark .ct-phone { color: #fff; }
+.ct-dark-next {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+/* Referrals header and form, after their layout (Sam, 16 Dec 2026) */
+.rf-head {
+  padding: clamp(20px, 3vw, 36px) 0 clamp(20px, 3vw, 32px);
+}
+.rf-head h1 { margin-bottom: 12px; }
+.rf-head-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 48px);
+  align-items: center;
+}
+.rf-talk-dark {
+  position: static;
+  background: var(--purple-ink);
+  border-bottom: 0;
+}
+.rf-talk-dark h2 { color: #f5d867; }
+.rf-form-narrow {
+  max-width: 880px;
+}
+.rf-after {
+  margin-top: clamp(28px, 4vw, 44px);
+}
+.rf-after h3 { font-size: 1.3rem; margin: 0 0 10px; }
+@media (max-width: 860px) {
+  .rf-head-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .rf-head .rf-talk-dark { order: 2; }
+}

@@ -41,15 +41,14 @@ export default function ContactPage() {
             <MailForm to={CONTACT.general.email} {...CONTACT_FORM} />
           </div>
           <aside className="ct-side" aria-label="Phone and email">
-            <div className="ct-block">
+            {/* Phone numbers in one dark card, after their design (Sam, 16 Dec 2026). */}
+            <div className="ct-block ct-dark">
               <h2>Referrals</h2>
               <a className="ct-phone" href={`tel:${CONTACT.referrals.tel}`}>
                 {CONTACT.referrals.phone}
               </a>
               <a href={`mailto:${CONTACT.referrals.email}`}>{CONTACT.referrals.email}</a>
-            </div>
-            <div className="ct-block">
-              <h2>Careers</h2>
+              <h2 className="ct-dark-next">Careers</h2>
               <a className="ct-phone" href={`tel:${CONTACT.careers.tel}`}>
                 {CONTACT.careers.phone}
               </a>

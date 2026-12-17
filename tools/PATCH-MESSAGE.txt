@@ -1,6 +1,6 @@
 Bring in Nusrat and Lyndsay's version, page by page (16 Dec 2026)
 
-Review round (Sam, after pack 16j went live), packs 16k to 16p
+Review round (Sam, after pack 16j went live), packs 16k to 16r
 - Referrals phone is now 07930 993668 (Lyndsay Miller, Responsible
   Individual), everywhere including the fact sheets.
 - What professionals say: three quotes on The Hollies page (social worker,
@@ -80,7 +80,7 @@ Review round (Sam, after pack 16j went live), packs 16k to 16p
   (data/photo-plan.js, checked by check:data): the best two rooms in the hero
   collage, then one each beside The home, the manager's note (always a photo
   now, on the right), Who it's for and Location. Sam's picks: Front of The
-  Hollies beside Lyndsay's note, the games room in The Hollies' collage. Front
+  Hollies beside Lyndsey's note, the games room in The Hollies' collage. Front
   of The Willows removed from the site.
 - Each home page's five-photo gallery preview is also set by hand, mostly
   rooms not already shown higher up (Poppy House has only nine photos, so a
@@ -89,6 +89,9 @@ Review round (Sam, after pack 16j went live), packs 16k to 16p
   Aleisha's note.
 - Photo block on every home page: the four small photos now fill their rows,
   so the block ends level with the big photo, with no gap under it.
+- The Hollies' manager is Lyndsey Page, spelt with an e (Lyndsay Miller, RI,
+  17 Dec). Fixed in her note and the FE social worker's quote; her record in
+  homes.js already had it right. Lyndsay Miller keeps her spelling.
 - Careers: wording brought back towards Nusrat's version (Sam). Their
   linking sentences restored (joining a team that will back you; you don't
   need all the answers; this work can be tough; key worker and lifelong links;
@@ -104,6 +107,13 @@ Review round (Sam, after pack 16j went live), packs 16k to 16p
   an icon header and the two lists folded behind "What you'll do and need".
   Kept ours: photo hero, inline titles, the apply section. Left out their
   house drawing and the children's photo.
+- Contact: referrals and careers numbers together in one dark card, after
+  their design (Sam). "Within two working days" to confirm with Lyndsay.
+- Referrals: their header (title beside the dark "Prefer to talk first?"
+  card, less space at the top), the form centred below. Under the form one
+  compact section instead of four: the five steps, then how we decide (keeping
+  you informed folded in) beside the referral pack. "What we can offer"
+  removed (Sam): it repeated Our homes and the form's placement question.
 - Fact sheets: the main photo plus the same two rooms as the hero collage, as
   taller captioned tiles, replacing three thin slices (Oak showed strips of
   the front). All six regenerated.
