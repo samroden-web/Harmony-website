@@ -31,4 +31,14 @@ export const PRO_QUOTES = [
     text: '[Lyndsey] and her team offer consistent, predictable care that is nurturing and warm, supporting [him] to feel safe and secure with a sense of belonging. … [He] is flourishing in their care; he is like a different boy.',
     consent: 'confirmed (Sam, 16 Dec 2026)',
   },
+  {
+    // Sam, 17 Dec 2026: from a local authority deputy manager (children in
+    // care) about several young people at Brook House. Verbatim, including
+    // "inline"; "YP" written out and "House" capitalised in brackets. Attributed by role only. Consent: to confirm (HAR-010).
+    id: 'brook-la',
+    home: 'brook-house',
+    role: 'Deputy Manager, local authority children in care team',
+    text: 'I have worked with Brook [House] with several of my young people. They have been instrumental in supporting them to prepare for independence in a restorative way. Staff have built positive relationships with my [young people] and really took the time to understand their holistic needs. They have communicated well with myself and always worked inline with the care plan.',
+    consent: 'to confirm',
+  },
 ];

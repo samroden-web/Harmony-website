@@ -12,7 +12,7 @@ export default function ProQuotes({ home }) {
             <span className="oc-tag oc-tag-dark">In their words</span> What professionals say about {home.name}
           </h2>
         </div>
-        <ul className="pro-quotes">
+        <ul className={`pro-quotes${quotes.length === 1 ? ' pro-quotes-one' : ''}`}>
           {quotes.map((q) => (
             <li key={q.id}>
               <figure>

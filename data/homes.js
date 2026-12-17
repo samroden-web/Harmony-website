@@ -1189,19 +1189,13 @@ export const HOMES = [
       {
         "name": "Ground floor",
         "img": {
-          "src": "/images/plans/brook-house-ground-floor.webp"
-        }
-      },
-      {
-        "name": "First floor",
-        "img": {
-          "src": "/images/plans/brook-house-1st-floor.webp"
+          "src": "/images/plans/brook-house-ground-floor-2026-12.webp"
         }
       },
       {
         "name": "Second floor",
         "img": {
-          "src": "/images/plans/brook-house-2nd-floor.webp"
+          "src": "/images/plans/brook-house-2nd-floor-2026-12.webp"
         }
       }
     ],
@@ -1288,6 +1282,9 @@ export const HOMES = [
 // 16 Dec 2026: their shorter tiles are better). Oak House's line avoids the
 // team's "each with an en-suite" until that is confirmed.
 // Front of The Willows removed from its photos (Sam, 16 Dec 2026).
+// Brook House plans (Sam, 17 Dec 2026): the old plans were wrong. New ground
+// and second floor plans from Sam; the first floor is left out until its
+// correct plan arrives.
 
 const CARD_LINES = {
   'the-hollies': 'Up to 3 children and young people, with a big garden.',

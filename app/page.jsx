@@ -35,11 +35,13 @@ const SAY = (() => {
     const q = getQuote(id);
     return { id, text: q.text, who: 'Ofsted inspector', where: `${q.source.replace(/^Ofsted /, '').replace(/^./, (c) => c.toUpperCase())}, ${q.date}` };
   };
-  const sw = PRO_QUOTES.find((q) => q.id === 'hollies-sw');
+  // Sam, 17 Dec 2026: the Brook House quote replaces the Hollies social
+  // worker's, so the three voices cover three homes and the 16+ service.
+  const brook = PRO_QUOTES.find((q) => q.id === 'brook-la');
   const iro = PRO_QUOTES.find((q) => q.id === 'hollies-iro');
   return [
     { id: iro.id, text: iro.text, who: iro.role, where: 'about a young person at The Hollies' },
-    { id: sw.id, text: sw.text, who: sw.role, where: 'about a young person at The Hollies' },
+    { id: brook.id, text: brook.text, who: brook.role, where: 'about young people at Brook House' },
     o('willows-relationships'),
   ];
 })();

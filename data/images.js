@@ -453,17 +453,29 @@ export const IMAGE_SIZES = {
     "w": 380,
     "h": 120
   },
-  "/images/plans/brook-house-1st-floor.webp": {
-    "w": 422,
-    "h": 581
+  "/images/people/lyndsay.webp": {
+    "w": 320,
+    "h": 320
   },
-  "/images/plans/brook-house-2nd-floor.webp": {
-    "w": 276,
-    "h": 416
+  "/images/people/nusrat.webp": {
+    "w": 320,
+    "h": 320
   },
-  "/images/plans/brook-house-ground-floor.webp": {
+  "/images/people/richard.webp": {
+    "w": 320,
+    "h": 320
+  },
+  "/images/people/sam.webp": {
+    "w": 200,
+    "h": 200
+  },
+  "/images/plans/brook-house-2nd-floor-2026-12.webp": {
+    "w": 395,
+    "h": 385
+  },
+  "/images/plans/brook-house-ground-floor-2026-12.webp": {
     "w": 903,
-    "h": 993
+    "h": 860
   },
   "/images/plans/oak-house-floor0.webp": {
     "w": 791,

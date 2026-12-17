@@ -66,7 +66,9 @@ export default async function HomeDetail({ params }) {
     { id: 'gallery', label: 'Photos' },
     home.floors.length > 0 && { id: 'plans', label: 'Floor plans' },
     { id: 'who', label: 'Who it’s for' },
-    (home.stories || home.illustrations) && { id: 'stories', label: home.stories ? 'Stories' : 'Examples' },
+    // Sam, 17 Dec 2026: no example outcomes on homes that are not open yet;
+    // only real stories show. The illustrations stay in data/homes.js unused.
+    home.stories && { id: 'stories', label: 'Stories' },
     { id: 'area', label: 'Location' },
     { id: 'ofsted', label: 'Ofsted' },
     { id: 'refer', label: 'Make a referral' },
@@ -301,7 +303,7 @@ export default async function HomeDetail({ params }) {
         </div>
       </section>
 
-      <Stories stories={home.stories} illustrations={home.illustrations} />
+      {home.stories && <Stories stories={home.stories} />}
 
       <ProQuotes home={home} />
 

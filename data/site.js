@@ -24,9 +24,10 @@ export const SITE = {
 export const CONTACT = {
   referrals: {
     // Sam, 16 Dec 2026: referrals go to Lyndsay Miller, our Responsible
-    // Individual (was 07874 846292).
-    phone: '07930 993668',
-    tel: '+447930993668',
+    // Individual (was 07874 846292). 17 Dec 2026: Lyndsay's work mobile is
+    // 07526 565748 (was 07930 993668), the same number as careers.
+    phone: '07526 565748',
+    tel: '+447526565748',
     // One inbox for everything (team version, Dec 2026). Referrers are asked to
     // send from secure work email and use initials only.
     email: 'enquiries@harmonycrh.co.uk',

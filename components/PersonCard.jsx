@@ -21,9 +21,11 @@ export default function PersonCard({ person }) {
         {/* Sam, 16 Dec 2026: bios open on their first two sentences, with "Read
             more" for the rest, until headshots break the section up. */}
         {(() => {
+          // Hand-written lead and more where given (17 Dec 2026); otherwise
+          // the first two sentences.
           const parts = person.about.match(/[^.!?]+[.!?]+(\s|$)/g) || [person.about];
-          const lead = parts.slice(0, 2).join('').trim();
-          const rest = parts.slice(2).join('').trim();
+          const lead = person.lead || parts.slice(0, 2).join('').trim();
+          const rest = person.lead ? person.more || '' : parts.slice(2).join('').trim();
           return (
             <>
               <p className="person-about">{lead}</p>
