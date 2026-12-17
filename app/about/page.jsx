@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Photo from '@/components/Photo';
+import { AI_PHOTOS, AI_NOTE } from '@/data/ai-photos';
 import CtaBand from '@/components/CtaBand';
 import Icon from '@/components/Icon';
 import PersonCard from '@/components/PersonCard';
@@ -91,13 +92,16 @@ export default function AboutPage() {
               to understand each child and help them feel safe enough to move forward.
             </p>
           </div>
+          {/* Sam, 17 Dec 2026: warmer AI images, labelled, in place of empty rooms
+              (the same rooms at The Willows). */}
           <div className="ab-hero-photo">
             <Photo
-              src="/images/homes/the-willows/photo-8848.webp"
-              alt="A bright lounge at The Willows with doors to the garden"
+              src={AI_PHOTOS['willows-board-game'].src}
+              alt="Illustration: a member of staff and two children playing a board game in the lounge at The Willows"
               sizes="(max-width: 900px) 100vw, 45vw"
               priority
             />
+            <span className="ai-badge">{AI_NOTE}</span>
           </div>
         </div>
         <div className="wrap">
@@ -330,11 +334,14 @@ export default function AboutPage() {
           </div>
           <div className="org-split">
           <figure className="org-photo">
-            <Photo
-              src="/images/homes/the-willows/photo-8802.webp"
-              alt="The dining area at The Willows, with doors to the garden"
-              sizes="(max-width: 900px) 100vw, 40vw"
-            />
+            <div className="ai-wrap">
+              <Photo
+                src={AI_PHOTOS['willows-painting'].src}
+                alt="Illustration: a member of staff and a child painting plant pots at the dining table at The Willows"
+                sizes="(max-width: 900px) 100vw, 40vw"
+              />
+              <span className="ai-badge">{AI_NOTE}</span>
+            </div>
             <figcaption>The dining table at The Willows, where most of the day happens</figcaption>
           </figure>
           <ul className="bv-grid bv-grid-2">

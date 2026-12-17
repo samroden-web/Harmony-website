@@ -111,8 +111,9 @@ export default function CareersPage() {
       <PhotoHero
         kicker="Careers at Harmony"
         title="Build a career, not just a job"
-        photo="/images/homes/oak-house/photo-8721.webp"
-        alt="The dining room at Oak House, opening to the garden"
+        photo={AI_PHOTOS['willows-painting'].src}
+        alt="Illustration: a member of staff and a child painting plant pots at the dining table at The Willows"
+        ai
       >
         <p>
           Help children who have had a difficult start feel safe, settled and cared for. We’ll train you, support you and

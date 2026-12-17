@@ -6016,3 +6016,32 @@ dl.bv-grid {
 .ai-wrap { position: relative; }
 .ai-badge { top: auto; left: auto; bottom: 10px; right: 10px; }
 .hero-media .ai-badge { top: auto; left: auto; bottom: 12px; right: 12px; }
+/* AI label softened (Sam, 17 Dec 2026): pale frosted glass with plum text,
+   quieter than the dark pill. Still 7:1 or better over any photo. */
+.ai-badge {
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--purple-ink);
+  font-weight: 500;
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+/* Homepage hero photo fills its column (Sam, 17 Dec 2026: looked small). */
+@media (min-width: 901px) {
+  .hero-grid { grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .hero-media { margin-top: 0; display: flex; }
+  .hero-media img { aspect-ratio: auto; height: 100%; min-height: 380px; object-position: 50% 60%; }
+}
+/* Smaller and tucked into the corner (Sam, 17 Dec 2026). */
+.ai-badge,
+.hero-media .ai-badge {
+  bottom: 6px;
+  right: 6px;
+  font-size: 0.62rem;
+  padding: 1px 7px;
+  line-height: 1.4;
+}
+@media (min-width: 901px) {
+  .hero-media::before { top: -10%; }
+}
