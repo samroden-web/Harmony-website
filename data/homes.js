@@ -82,7 +82,11 @@ export const HOMES = [
       text: 'The Hollies is in an established residential area of Rugeley, with schools, clubs and activities within easy reach and Cannock Chase close by for time outdoors.',
       points: ['Good bus links into and around Staffordshire', 'Schools, clubs and leisure facilities nearby', 'Cannock Chase close by for walks and outdoor activities'],
     },
-    tour: 'https://app.immoviewer.com/portal/tour/3167843?accessKey=6afc',
+    // 17 Dec 2026: tour link hidden. Immoviewer shows the street name (and
+    // for most, the postcode or full address) as the tour's title. Restore
+    // once Immoviewer has retitled it and the tour has been checked:
+    // https://app.immoviewer.com/portal/tour/3167843?accessKey=6afc
+    tour: null,
     ofsted: {
       urn: '2495967',
       grade: 'Requires improvement to be good',
@@ -229,7 +233,11 @@ export const HOMES = [
       text: 'The Willows is in a residential area of Stafford, with the town centre, schools and community activities within easy reach.',
       points: ['Good bus routes into and around Stafford', 'Schools, colleges and leisure facilities nearby', 'Easy access to the M6 for family time and visiting professionals'],
     },
-    tour: 'https://app.immoviewer.com/portal/tour/3168107?accessKey=6bf1',
+    // 17 Dec 2026: tour link hidden. Immoviewer shows the street name (and
+    // for most, the postcode or full address) as the tour's title. Restore
+    // once Immoviewer has retitled it and the tour has been checked:
+    // https://app.immoviewer.com/portal/tour/3168107?accessKey=6bf1
+    tour: null,
     ofsted: { urn: '2799023', grade: 'Good', tone: 'good', date: 'July 2026', url: OFSTED_PROVIDER('2799023'), note: 'Inspectors found that children speak positively about living in the home and about their relationships with staff.' },
     photos: [
       {
@@ -389,7 +397,11 @@ export const HOMES = [
       text: 'Oak House sits in an established residential area of Stafford, with the town centre, schools and community activities within easy reach by bus or a short drive.',
       points: ['Good bus routes into and around Stafford', 'Schools, colleges and leisure facilities nearby', 'Clubs and activities that promote positive social inclusion', 'Easy access to the M6 for family time and visiting professionals'],
     },
-    tour: 'https://app.immoviewer.com/portal/tour/3168096?accessKey=6b49',
+    // 17 Dec 2026: tour link hidden. Immoviewer shows the street name (and
+    // for most, the postcode or full address) as the tour's title. Restore
+    // once Immoviewer has retitled it and the tour has been checked:
+    // https://app.immoviewer.com/portal/tour/3168096?accessKey=6b49
+    tour: null,
     ofsted: { urn: null, grade: 'Registration in progress', tone: 'pending', date: null, url: null, note: 'Oak House is going through registration with Ofsted. We will add its inspection reports here once it is registered.' },
     photos: [
       {
@@ -1091,7 +1103,11 @@ export const HOMES = [
       text: 'Brook House is in a residential area of Stafford with good bus routes, so young people can get to college, work and activities on their own.',
       points: ['Good bus routes into and around Stafford', 'Colleges, training and leisure facilities nearby', 'Clubs and activities within walking distance or a short bus ride'],
     },
-    tour: 'https://app.immoviewer.com/portal/tour/3167845?accessKey=6a88',
+    // 17 Dec 2026: tour link hidden. Immoviewer shows the street name (and
+    // for most, the postcode or full address) as the tour's title. Restore
+    // once Immoviewer has retitled it and the tour has been checked:
+    // https://app.immoviewer.com/portal/tour/3167845?accessKey=6a88
+    tour: null,
     ofsted: SUPPORTED_OFSTED,
     photos: [
       {

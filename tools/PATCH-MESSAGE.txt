@@ -1,6 +1,6 @@
 Bring in Nusrat and Lyndsay's version, page by page (16 Dec 2026)
 
-Review round (Sam, after pack 16j went live), packs 16k to 17ze
+Review round (Sam, after pack 16j went live), packs 16k to 17zf
 - Referrals phone is now 07930 993668 (Lyndsay Miller, Responsible
   Individual), everywhere including the fact sheets.
 - What professionals say: three quotes on The Hollies page (social worker,
@@ -119,6 +119,11 @@ Review round (Sam, after pack 16j went live), packs 16k to 17ze
   - Careers: Fionuala, senior support worker, added as a wide card at the
     end of "From our team" (shortened by whole sentences). She has given
     written permission for her photo; the photo is still to come.
+  - 360 tours hidden on all four homes. Each Immoviewer tour shows the street
+    name as its title on the loading screen and in the browser tab, three
+    with the postcode and Brook House with the full address. To restore once
+    Immoviewer retitles them and the tours have been checked for number
+    plates, house numbers and anything personal.
   - Number plates blurred on every photo that showed one (The Hollies front
     and garden, Oak House front and parking, Brook House parking, Poppy House
     front), plus the house numbers on Brook House and Poppy House. All 84

@@ -30,8 +30,8 @@ export default function OurHomesPage() {
           </h1>
           <div className="oh-head-row">
             <p className="oh-lead">
-              Normal family houses in residential areas, each with its own team. Choose a home to see photos, floor plans
-              and, for most, a 360° tour. To keep children safe, we do not publish addresses; placing authorities can ask us
+              Normal family houses in residential areas, each with its own team. Choose a home to see photos and floor plans.
+              To keep children safe, we do not publish addresses; placing authorities can ask us
               for full details.
             </p>
             <div className="oh-head-side">
