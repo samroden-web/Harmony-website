@@ -1193,6 +1193,12 @@ export const HOMES = [
         }
       },
       {
+        "name": "First floor",
+        "img": {
+          "src": "/images/plans/brook-house-1st-floor-2026-12.webp"
+        }
+      },
+      {
         "name": "Second floor",
         "img": {
           "src": "/images/plans/brook-house-2nd-floor-2026-12.webp"
@@ -1283,8 +1289,8 @@ export const HOMES = [
 // team's "each with an en-suite" until that is confirmed.
 // Front of The Willows removed from its photos (Sam, 16 Dec 2026).
 // Brook House plans (Sam, 17 Dec 2026): the old plans were wrong. New ground
-// and second floor plans from Sam; the first floor is left out until its
-// correct plan arrives.
+// and second floor plans from Sam; the original first floor plan was right
+// and is kept (renamed so the deploy's clean-up doesn't remove it).
 
 const CARD_LINES = {
   'the-hollies': 'Up to 3 children and young people, with a big garden.',

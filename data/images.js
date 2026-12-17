@@ -485,9 +485,21 @@ export const IMAGE_SIZES = {
     "w": 380,
     "h": 120
   },
+  "/images/people/aleisha.webp": {
+    "w": 320,
+    "h": 320
+  },
   "/images/people/lyndsay.webp": {
     "w": 320,
     "h": 320
+  },
+  "/images/people/lyndsey.webp": {
+    "w": 320,
+    "h": 320
+  },
+  "/images/people/mel.webp": {
+    "w": 160,
+    "h": 160
   },
   "/images/people/nusrat.webp": {
     "w": 320,
@@ -500,6 +512,14 @@ export const IMAGE_SIZES = {
   "/images/people/sam.webp": {
     "w": 200,
     "h": 200
+  },
+  "/images/people/steph.webp": {
+    "w": 320,
+    "h": 320
+  },
+  "/images/plans/brook-house-1st-floor-2026-12.webp": {
+    "w": 422,
+    "h": 581
   },
   "/images/plans/brook-house-2nd-floor-2026-12.webp": {
     "w": 395,
