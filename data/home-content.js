@@ -62,6 +62,7 @@ export const HOME_CONTENT = {
     ],
     "managerNote": {
       "name": "Lyndsey",
+      "photo": "/images/people/lyndsey.webp",
       "role": "Registered Manager, The Hollies",
       "text": [
         "The Hollies is a real family home where every child and young person is made to feel safe, valued and cared for. We provide a warm, nurturing and consistent environment, built on strong relationships, familiar faces and adults who never give up.",
@@ -166,6 +167,7 @@ export const HOME_CONTENT = {
     ],
     "managerNote": {
       "name": "Steph",
+      "photo": "/images/people/steph.webp",
       "role": "Registered Manager, The Willows",
       "text": [
         "The Willows is a warm, welcoming home where children are cared for in a nurturing, therapeutic way. Life centres on the dining table under the big skylight, with breakfast before school, homework after it and long chats over tea. These everyday moments help children feel safe and build trust. Every child has their own en-suite bedroom, decorated their way, and every child is heard, valued and involved in decisions about their care.",
@@ -347,6 +349,7 @@ export const HOME_CONTENT = {
     ],
     "managerNote": {
       "name": "Steph",
+      "photo": "/images/people/steph.webp",
       "role": "Registered Manager, Cherry Blossom House",
       "text": [
         "Cherry Blossom House is a therapeutic home for one child or young person at a time, so everything here is built around them. A small, familiar team, staffed to their assessed needs, gives them the consistent, nurturing relationships they need to feel safe. They have the full attention, care and patience of the adults around them, in a peaceful home without the pressures of group living. The house sits in a quiet residential area, with a private garden and a calm sensory room where they can find comfort and regulate when things feel too much.",
