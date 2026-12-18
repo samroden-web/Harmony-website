@@ -10,7 +10,7 @@
 // Managers are named on their home pages (data/home-content.js).
 // 17 Dec 2026 (Sam: "do what reads best"): each bio has a hand-written `lead`
 // (role, experience, one standout) shown first and `more` behind Read more.
-// Richard: "with his son, Will" dropped (Sam earlier: no need to name them).
+// Richard: "with his son, Will" restored at Richard's request (18 Dec 2026).
 // Nusrat: rewritten for commissioners from his public record (Bryn Melyn
 // Care, New Life Fostering NED, his consultancy); "23 years ... two decades
 // in leadership" became "14 years' senior experience in children's social
@@ -27,9 +27,9 @@ export const PEOPLE = [
     "name": "Richard",
     "role": "Founder and Director",
     "group": "leadership",
-    "about": "Richard founded Harmony in 2017 and has grown it as a family business to six homes across Staffordshire. An experienced business leader who has owned and run a number of businesses, he is driven by the belief Harmony was founded on: every child deserves a home where they feel safe, cared for and able to thrive. He keeps the focus on small homes, the right people and decisions made in children’s best interests, and is proud of the young people who have gone on to college, work and homes of their own.",
+    "about": "Richard founded Harmony in 2017 with his son, Will, and has grown it as a family business to six homes across Staffordshire. An experienced business leader who has owned and run a number of businesses, he is driven by the belief Harmony was founded on: every child deserves a home where they feel safe, cared for and able to thrive. He keeps the focus on small homes, the right people and decisions made in children’s best interests, and is proud of the young people who have gone on to college, work and homes of their own.",
     "photo": "/images/people/richard.webp",
-    "lead": "Richard founded Harmony in 2017 and has grown it as a family business to six homes across Staffordshire.",
+    "lead": "Richard founded Harmony in 2017 with his son, Will, and has grown it as a family business to six homes across Staffordshire.",
     "more": "An experienced business leader who has owned and run a number of businesses, he is driven by the belief Harmony was founded on: every child deserves a home where they feel safe, cared for and able to thrive. He keeps the focus on small homes, the right people and decisions made in children’s best interests, and is proud of the young people who have gone on to college, work and homes of their own."
   },
   {
