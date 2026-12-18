@@ -38,7 +38,10 @@ export const FRAMEWORKS = ['West Midlands Residential Framework', 'D2N2 Framewor
 export const OUTCOMES = [
   { big: '50+', label: 'children and young people cared for since 2017' },
   { big: '15', unit: 'months', label: 'average length of a placement in our children’s homes' },
-  { big: '70%', label: 'stayed with us until they turned 18, instead of moving from placement to placement' },
+  // Sam, 18 Dec 2026: the 70% is young people in supported accommodation
+  // (16+), so the label says so, matching how the 15 months names the
+  // children's homes.
+  { big: '70%', label: 'of young people in our 16+ supported accommodation stayed with us until 18' },
   { big: '100%', label: 'of our young people engaged in education or employment' },
   { big: 'For life', label: 'we keep in touch long after a young person leaves, through our lifelong links' },
 ];
